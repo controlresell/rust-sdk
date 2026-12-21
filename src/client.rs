@@ -190,73 +190,162 @@ macro_rules! list_all {
 
 list_all!(
     /// Every account of the seller, page after page.
-    list_all_accounts, list_accounts, ListAccounts, Account
+    list_all_accounts,
+    list_accounts,
+    ListAccounts,
+    Account
 );
 list_all!(
     /// Every item of the seller's stock, page after page.
-    list_all_items, list_items, ListItems, Item
+    list_all_items,
+    list_items,
+    ListItems,
+    Item
 );
 list_all!(
     /// Every buyer who favorited the listings of one item (`items:read`), page after page.
-    list_all_item_favorites, list_item_favorites, ListItemFavorites, Favorite
+    list_all_item_favorites,
+    list_item_favorites,
+    ListItemFavorites,
+    Favorite
 );
 list_all!(
     /// Every favorite of the seller's listings (`items:read`), page after page.
-    list_all_favorites, list_favorites, ListFavorites, Favorite
+    list_all_favorites,
+    list_favorites,
+    ListFavorites,
+    Favorite
 );
 list_all!(
     /// Every conversation, page after page.
-    list_all_conversations, list_conversations, ListConversations, Conversation
+    list_all_conversations,
+    list_conversations,
+    ListConversations,
+    Conversation
 );
 list_all!(
     /// Every message of one conversation, page after page.
-    list_all_conversation_messages, list_conversation_messages, ListConversationMessages, Message
+    list_all_conversation_messages,
+    list_conversation_messages,
+    ListConversationMessages,
+    Message
 );
 list_all!(
     /// Every customer, page after page.
-    list_all_customers, list_customers, ListCustomers, Customer
+    list_all_customers,
+    list_customers,
+    ListCustomers,
+    Customer
 );
 list_all!(
     /// Every order, page after page.
-    list_all_orders, list_orders, ListOrders, Order
+    list_all_orders,
+    list_orders,
+    ListOrders,
+    Order
 );
 list_all!(
     /// Every label of the orders to ship, page after page.
-    list_all_labels_to_ship, list_labels_to_ship, ListLabelsToShip, OrderLabel
+    list_all_labels_to_ship,
+    list_labels_to_ship,
+    ListLabelsToShip,
+    OrderLabel
 );
 list_all!(
     /// Every catalog category, page after page.
-    list_all_catalog_categories, list_catalog_categories, ListCatalogCategories, CatalogCategory
+    list_all_catalog_categories,
+    list_catalog_categories,
+    ListCatalogCategories,
+    CatalogCategory
 );
 list_all!(
     /// Every catalog brand (the identifiers an item is written with), page after page.
-    list_all_catalog_brands, list_catalog_brands, ListCatalogBrands, CatalogBrand
+    list_all_catalog_brands,
+    list_catalog_brands,
+    ListCatalogBrands,
+    CatalogBrand
 );
 list_all!(
     /// Every catalog size, page after page.
-    list_all_catalog_sizes, list_catalog_sizes, ListCatalogSizes, CatalogSize
+    list_all_catalog_sizes,
+    list_catalog_sizes,
+    ListCatalogSizes,
+    CatalogSize
 );
 list_all!(
     /// Every catalog color, page after page.
-    list_all_catalog_colors, list_catalog_colors, ListCatalogColors, CatalogValue
+    list_all_catalog_colors,
+    list_catalog_colors,
+    ListCatalogColors,
+    CatalogValue
 );
 list_all!(
     /// Every catalog condition, page after page.
-    list_all_catalog_conditions, list_catalog_conditions, ListCatalogConditions, CatalogValue
+    list_all_catalog_conditions,
+    list_catalog_conditions,
+    ListCatalogConditions,
+    CatalogValue
 );
 list_all!(
     /// Every catalog package size, page after page.
-    list_all_catalog_package_sizes, list_catalog_package_sizes, ListCatalogPackageSizes, CatalogValue
+    list_all_catalog_package_sizes,
+    list_catalog_package_sizes,
+    ListCatalogPackageSizes,
+    CatalogValue
 );
 list_all!(
     /// Every catalog material, page after page.
-    list_all_catalog_materials, list_catalog_materials, ListCatalogMaterials, CatalogValue
+    list_all_catalog_materials,
+    list_catalog_materials,
+    ListCatalogMaterials,
+    CatalogValue
 );
 list_all!(
     /// Every delivery of one webhook endpoint over the last 7 days, page after page.
-    list_all_webhook_deliveries, list_webhook_deliveries, ListWebhookDeliveries, WebhookDelivery
+    list_all_webhook_deliveries,
+    list_webhook_deliveries,
+    ListWebhookDeliveries,
+    WebhookDelivery
 );
 list_all!(
     /// Every event of the last 7 days, the oldest first: what a client that was offline catches up.
-    list_all_webhook_events, list_webhook_events, ListWebhookEvents, WebhookEvent
+    list_all_webhook_events,
+    list_webhook_events,
+    ListWebhookEvents,
+    WebhookEvent
+);
+list_all!(
+    /// Every entry of the history of one item (`items:read`), page after page.
+    list_all_item_history,
+    list_item_history,
+    ListItemHistory,
+    ItemHistoryEntry
+);
+list_all!(
+    /// Every event of the seller's activity (publications, price drops...), page after page.
+    list_all_activity,
+    list_activity,
+    ListActivity,
+    ActivityEvent
+);
+list_all!(
+    /// Every saved filter of the seller, page after page.
+    list_all_saved_filters,
+    list_saved_filters,
+    ListSavedFilters,
+    SavedFilter
+);
+list_all!(
+    /// Every AI photo of one item (`item_id` is required), page after page.
+    list_all_ai_photos,
+    list_ai_photos,
+    ListAiPhotos,
+    AiPhoto
+);
+list_all!(
+    /// Every background offered to republish with AI photos, page after page.
+    list_all_ai_republication_backgrounds,
+    list_ai_republication_backgrounds,
+    ListAiRepublicationBackgrounds,
+    AiRepublicationBackground
 );

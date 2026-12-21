@@ -74,6 +74,386 @@ pub mod types {
             Default::default()
         }
     }
+    ///`ActionFailure`
+    #[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug)]
+    pub struct ActionFailure {
+        pub code: ::std::string::String,
+        #[serde(skip_serializing_if = "::std::option::Option::is_none")]
+        pub detail: ::std::option::Option<::std::string::String>,
+        #[serde(
+            rename = "retryPending",
+            skip_serializing_if = "::std::option::Option::is_none"
+        )]
+        pub retry_pending: ::std::option::Option<bool>,
+    }
+    impl ActionFailure {
+        pub fn builder() -> builder::ActionFailure {
+            Default::default()
+        }
+    }
+    ///`ActivityEvent`
+    #[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug)]
+    pub struct ActivityEvent {
+        #[serde(
+            rename = "accountId",
+            skip_serializing_if = "::std::option::Option::is_none"
+        )]
+        pub account_id: ::std::option::Option<::uuid::Uuid>,
+        #[serde(
+            rename = "asDraft",
+            skip_serializing_if = "::std::option::Option::is_none"
+        )]
+        pub as_draft: ::std::option::Option<bool>,
+        pub at: ::chrono::DateTime<::chrono::offset::Utc>,
+        #[serde(
+            rename = "blockedUntil",
+            skip_serializing_if = "::std::option::Option::is_none"
+        )]
+        pub blocked_until: ::std::option::Option<
+            ::chrono::DateTime<::chrono::offset::Utc>,
+        >,
+        #[serde(
+            rename = "cancelReason",
+            skip_serializing_if = "::std::option::Option::is_none"
+        )]
+        pub cancel_reason: ::std::option::Option<::std::string::String>,
+        #[serde(skip_serializing_if = "::std::option::Option::is_none")]
+        pub failure: ::std::option::Option<ActionFailure>,
+        pub id: ::std::string::String,
+        #[serde(skip_serializing_if = "::std::option::Option::is_none")]
+        pub item: ::std::option::Option<ActivityItem>,
+        pub kind: ::std::string::String,
+        #[serde(
+            rename = "lateReason",
+            skip_serializing_if = "::std::option::Option::is_none"
+        )]
+        pub late_reason: ::std::option::Option<::std::string::String>,
+        #[serde(skip_serializing_if = "::std::option::Option::is_none")]
+        pub message: ::std::option::Option<ActivityMessage>,
+        #[serde(
+            rename = "offerStatus",
+            skip_serializing_if = "::std::option::Option::is_none"
+        )]
+        pub offer_status: ::std::option::Option<::std::string::String>,
+        #[serde(skip_serializing_if = "::std::option::Option::is_none")]
+        pub origin: ::std::option::Option<::std::string::String>,
+        #[serde(
+            rename = "plannedAt",
+            skip_serializing_if = "::std::option::Option::is_none"
+        )]
+        pub planned_at: ::std::option::Option<::chrono::DateTime<::chrono::offset::Utc>>,
+        #[serde(skip_serializing_if = "::std::option::Option::is_none")]
+        pub platform: ::std::option::Option<::std::string::String>,
+        #[serde(
+            rename = "priceChange",
+            skip_serializing_if = "::std::option::Option::is_none"
+        )]
+        pub price_change: ::std::option::Option<ActivityPriceChange>,
+        #[serde(skip_serializing_if = "::std::option::Option::is_none")]
+        pub retrieval: ::std::option::Option<ActivityRetrieval>,
+        #[serde(skip_serializing_if = "::std::option::Option::is_none")]
+        pub scenario: ::std::option::Option<ActivityScenario>,
+        pub status: ::std::string::String,
+    }
+    impl ActivityEvent {
+        pub fn builder() -> builder::ActivityEvent {
+            Default::default()
+        }
+    }
+    ///`ActivityItem`
+    #[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug)]
+    pub struct ActivityItem {
+        pub id: i64,
+        #[serde(skip_serializing_if = "::std::option::Option::is_none")]
+        pub price: ::std::option::Option<Money>,
+        pub title: ::std::string::String,
+    }
+    impl ActivityItem {
+        pub fn builder() -> builder::ActivityItem {
+            Default::default()
+        }
+    }
+    ///`ActivityMessage`
+    #[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug, Default)]
+    pub struct ActivityMessage {
+        #[serde(
+            rename = "buyerLogin",
+            skip_serializing_if = "::std::option::Option::is_none"
+        )]
+        pub buyer_login: ::std::option::Option<::std::string::String>,
+        #[serde(
+            rename = "conversationId",
+            skip_serializing_if = "::std::option::Option::is_none"
+        )]
+        pub conversation_id: ::std::option::Option<::uuid::Uuid>,
+        #[serde(skip_serializing_if = "::std::option::Option::is_none")]
+        pub preview: ::std::option::Option<::std::string::String>,
+    }
+    impl ActivityMessage {
+        pub fn builder() -> builder::ActivityMessage {
+            Default::default()
+        }
+    }
+    ///`ActivityPage`
+    #[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug)]
+    pub struct ActivityPage {
+        pub data: ::std::vec::Vec<ActivityEvent>,
+        #[serde(
+            rename = "nextCursor",
+            skip_serializing_if = "::std::option::Option::is_none"
+        )]
+        pub next_cursor: ::std::option::Option<::std::string::String>,
+    }
+    impl ActivityPage {
+        pub fn builder() -> builder::ActivityPage {
+            Default::default()
+        }
+    }
+    ///`ActivityPriceChange`
+    #[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug, Default)]
+    pub struct ActivityPriceChange {
+        #[serde(skip_serializing_if = "::std::option::Option::is_none")]
+        pub from: ::std::option::Option<Money>,
+        #[serde(skip_serializing_if = "::std::option::Option::is_none")]
+        pub to: ::std::option::Option<Money>,
+    }
+    impl ActivityPriceChange {
+        pub fn builder() -> builder::ActivityPriceChange {
+            Default::default()
+        }
+    }
+    ///`ActivityRetrieval`
+    #[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug)]
+    pub struct ActivityRetrieval {
+        #[serde(rename = "fetchedCount")]
+        pub fetched_count: i64,
+        #[serde(rename = "processedCount")]
+        pub processed_count: i64,
+    }
+    impl ActivityRetrieval {
+        pub fn builder() -> builder::ActivityRetrieval {
+            Default::default()
+        }
+    }
+    ///`ActivityScenario`
+    #[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug)]
+    pub struct ActivityScenario {
+        pub id: ::uuid::Uuid,
+        pub name: ::std::string::String,
+    }
+    impl ActivityScenario {
+        pub fn builder() -> builder::ActivityScenario {
+            Default::default()
+        }
+    }
+    ///`AiAnalysisSettings`
+    #[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug)]
+    pub struct AiAnalysisSettings {
+        #[serde(rename = "descriptionExamples")]
+        pub description_examples: ::std::vec::Vec<::std::string::String>,
+        #[serde(rename = "examplesSource")]
+        pub examples_source: ::std::string::String,
+        pub instructions: ::std::string::String,
+        #[serde(rename = "leboncoinShortDescription")]
+        pub leboncoin_short_description: bool,
+        #[serde(rename = "titleExamples")]
+        pub title_examples: ::std::vec::Vec<::std::string::String>,
+    }
+    impl AiAnalysisSettings {
+        pub fn builder() -> builder::AiAnalysisSettings {
+            Default::default()
+        }
+    }
+    ///`AiAnalysisSettingsUpdateRequest`
+    #[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug)]
+    pub struct AiAnalysisSettingsUpdateRequest {
+        #[serde(
+            rename = "descriptionExamples",
+            default,
+            skip_serializing_if = "::std::vec::Vec::is_empty"
+        )]
+        pub description_examples: ::std::vec::Vec<::std::string::String>,
+        #[serde(rename = "examplesSource")]
+        pub examples_source: ::std::string::String,
+        pub instructions: ::std::string::String,
+        #[serde(
+            rename = "leboncoinShortDescription",
+            skip_serializing_if = "::std::option::Option::is_none"
+        )]
+        pub leboncoin_short_description: ::std::option::Option<bool>,
+        #[serde(
+            rename = "titleExamples",
+            default,
+            skip_serializing_if = "::std::vec::Vec::is_empty"
+        )]
+        pub title_examples: ::std::vec::Vec<::std::string::String>,
+    }
+    impl AiAnalysisSettingsUpdateRequest {
+        pub fn builder() -> builder::AiAnalysisSettingsUpdateRequest {
+            Default::default()
+        }
+    }
+    ///`AiPhoto`
+    #[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug)]
+    pub struct AiPhoto {
+        #[serde(rename = "aiGenerated")]
+        pub ai_generated: bool,
+        #[serde(
+            rename = "backgroundId",
+            skip_serializing_if = "::std::option::Option::is_none"
+        )]
+        pub background_id: ::std::option::Option<::std::string::String>,
+        #[serde(
+            rename = "closedAt",
+            skip_serializing_if = "::std::option::Option::is_none"
+        )]
+        pub closed_at: ::std::option::Option<::chrono::DateTime<::chrono::offset::Utc>>,
+        #[serde(rename = "conditionChecked")]
+        pub condition_checked: bool,
+        #[serde(rename = "createdAt")]
+        pub created_at: ::chrono::DateTime<::chrono::offset::Utc>,
+        pub credits: i64,
+        #[serde(
+            rename = "failureReason",
+            skip_serializing_if = "::std::option::Option::is_none"
+        )]
+        pub failure_reason: ::std::option::Option<::std::string::String>,
+        pub id: ::uuid::Uuid,
+        #[serde(skip_serializing_if = "::std::option::Option::is_none")]
+        pub instructions: ::std::option::Option<::std::string::String>,
+        #[serde(
+            rename = "itemId",
+            skip_serializing_if = "::std::option::Option::is_none"
+        )]
+        pub item_id: ::std::option::Option<i64>,
+        #[serde(skip_serializing_if = "::std::option::Option::is_none")]
+        pub photo: ::std::option::Option<File>,
+        #[serde(rename = "sourceFileId")]
+        pub source_file_id: ::uuid::Uuid,
+        pub status: ::std::string::String,
+        #[serde(rename = "type")]
+        pub type_: ::std::string::String,
+    }
+    impl AiPhoto {
+        pub fn builder() -> builder::AiPhoto {
+            Default::default()
+        }
+    }
+    ///`AiPhotoCreateRequest`
+    #[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug)]
+    pub struct AiPhotoCreateRequest {
+        #[serde(
+            rename = "backgroundId",
+            skip_serializing_if = "::std::option::Option::is_none"
+        )]
+        pub background_id: ::std::option::Option<::std::string::String>,
+        #[serde(skip_serializing_if = "::std::option::Option::is_none")]
+        pub instructions: ::std::option::Option<::std::string::String>,
+        #[serde(rename = "itemId")]
+        pub item_id: i64,
+        #[serde(
+            rename = "requestId",
+            skip_serializing_if = "::std::option::Option::is_none"
+        )]
+        pub request_id: ::std::option::Option<::uuid::Uuid>,
+        #[serde(rename = "sourceFileId")]
+        pub source_file_id: ::uuid::Uuid,
+        #[serde(rename = "type")]
+        pub type_: ::std::string::String,
+    }
+    impl AiPhotoCreateRequest {
+        pub fn builder() -> builder::AiPhotoCreateRequest {
+            Default::default()
+        }
+    }
+    ///`AiPhotoOffer`
+    #[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug)]
+    pub struct AiPhotoOffer {
+        #[serde(rename = "consentGiven")]
+        pub consent_given: bool,
+        pub types: ::std::vec::Vec<AiPhotoTypeOffer>,
+    }
+    impl AiPhotoOffer {
+        pub fn builder() -> builder::AiPhotoOffer {
+            Default::default()
+        }
+    }
+    ///`AiPhotoPage`
+    #[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug)]
+    pub struct AiPhotoPage {
+        pub data: ::std::vec::Vec<AiPhoto>,
+        #[serde(
+            rename = "nextCursor",
+            skip_serializing_if = "::std::option::Option::is_none"
+        )]
+        pub next_cursor: ::std::option::Option<::std::string::String>,
+    }
+    impl AiPhotoPage {
+        pub fn builder() -> builder::AiPhotoPage {
+            Default::default()
+        }
+    }
+    ///`AiPhotoTypeOffer`
+    #[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug)]
+    pub struct AiPhotoTypeOffer {
+        #[serde(rename = "aiGenerated")]
+        pub ai_generated: bool,
+        pub available: bool,
+        pub credits: i64,
+        #[serde(rename = "type")]
+        pub type_: ::std::string::String,
+        pub worn: bool,
+    }
+    impl AiPhotoTypeOffer {
+        pub fn builder() -> builder::AiPhotoTypeOffer {
+            Default::default()
+        }
+    }
+    ///`AiRepublicationBackground`
+    #[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug)]
+    pub struct AiRepublicationBackground {
+        #[serde(skip_serializing_if = "::std::option::Option::is_none")]
+        pub category: ::std::option::Option<::std::string::String>,
+        pub id: ::std::string::String,
+        #[serde(rename = "imageUrl")]
+        pub image_url: ::std::string::String,
+        pub name: ::std::string::String,
+        #[serde(
+            rename = "thumbnailUrl",
+            skip_serializing_if = "::std::option::Option::is_none"
+        )]
+        pub thumbnail_url: ::std::option::Option<::std::string::String>,
+    }
+    impl AiRepublicationBackground {
+        pub fn builder() -> builder::AiRepublicationBackground {
+            Default::default()
+        }
+    }
+    ///`AiRepublicationBackgroundPage`
+    #[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug)]
+    pub struct AiRepublicationBackgroundPage {
+        pub data: ::std::vec::Vec<AiRepublicationBackground>,
+        #[serde(
+            rename = "nextCursor",
+            skip_serializing_if = "::std::option::Option::is_none"
+        )]
+        pub next_cursor: ::std::option::Option<::std::string::String>,
+    }
+    impl AiRepublicationBackgroundPage {
+        pub fn builder() -> builder::AiRepublicationBackgroundPage {
+            Default::default()
+        }
+    }
+    ///`AnswerOfferRequest`
+    #[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug)]
+    pub struct AnswerOfferRequest {
+        pub accept: bool,
+    }
+    impl AnswerOfferRequest {
+        pub fn builder() -> builder::AnswerOfferRequest {
+            Default::default()
+        }
+    }
     ///`ApiError`
     #[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug)]
     pub struct ApiError {
@@ -88,6 +468,33 @@ pub mod types {
     }
     impl ApiError {
         pub fn builder() -> builder::ApiError {
+            Default::default()
+        }
+    }
+    ///`CancelActionRequest`
+    #[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug)]
+    pub struct CancelActionRequest {
+        #[serde(rename = "accountIds")]
+        pub account_ids: ::std::vec::Vec<::uuid::Uuid>,
+        pub action: ::std::string::String,
+    }
+    impl CancelActionRequest {
+        pub fn builder() -> builder::CancelActionRequest {
+            Default::default()
+        }
+    }
+    ///`CanceledAction`
+    #[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug)]
+    pub struct CanceledAction {
+        #[serde(rename = "accountIds")]
+        pub account_ids: ::std::vec::Vec<::uuid::Uuid>,
+        pub action: ::std::string::String,
+        pub canceled: i64,
+        #[serde(rename = "itemId")]
+        pub item_id: i64,
+    }
+    impl CanceledAction {
+        pub fn builder() -> builder::CanceledAction {
             Default::default()
         }
     }
@@ -278,11 +685,103 @@ pub mod types {
             Default::default()
         }
     }
+    ///`ClosetPromotion`
+    #[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug)]
+    pub struct ClosetPromotion {
+        #[serde(rename = "accountId")]
+        pub account_id: ::uuid::Uuid,
+        #[serde(skip_serializing_if = "::std::option::Option::is_none")]
+        pub active: ::std::option::Option<bool>,
+        pub auto: bool,
+        #[serde(rename = "autoAllowed")]
+        pub auto_allowed: bool,
+        #[serde(
+            rename = "autoSuspendedAt",
+            skip_serializing_if = "::std::option::Option::is_none"
+        )]
+        pub auto_suspended_at: ::std::option::Option<
+            ::chrono::DateTime<::chrono::offset::Utc>,
+        >,
+        #[serde(rename = "canBuy")]
+        pub can_buy: bool,
+        #[serde(
+            rename = "endsAt",
+            skip_serializing_if = "::std::option::Option::is_none"
+        )]
+        pub ends_at: ::std::option::Option<::chrono::DateTime<::chrono::offset::Utc>>,
+        pub history: ::std::vec::Vec<ClosetPromotionRun>,
+        pub pending: bool,
+        #[serde(
+            rename = "readAt",
+            skip_serializing_if = "::std::option::Option::is_none"
+        )]
+        pub read_at: ::std::option::Option<::chrono::DateTime<::chrono::offset::Utc>>,
+    }
+    impl ClosetPromotion {
+        pub fn builder() -> builder::ClosetPromotion {
+            Default::default()
+        }
+    }
+    ///`ClosetPromotionAutoRequest`
+    #[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug)]
+    pub struct ClosetPromotionAutoRequest {
+        pub enabled: bool,
+    }
+    impl ClosetPromotionAutoRequest {
+        pub fn builder() -> builder::ClosetPromotionAutoRequest {
+            Default::default()
+        }
+    }
+    ///`ClosetPromotionRun`
+    #[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug)]
+    pub struct ClosetPromotionRun {
+        #[serde(
+            rename = "discountPercent",
+            skip_serializing_if = "::std::option::Option::is_none"
+        )]
+        pub discount_percent: ::std::option::Option<i64>,
+        #[serde(
+            rename = "endsAt",
+            skip_serializing_if = "::std::option::Option::is_none"
+        )]
+        pub ends_at: ::std::option::Option<::chrono::DateTime<::chrono::offset::Utc>>,
+        #[serde(
+            rename = "failureReason",
+            skip_serializing_if = "::std::option::Option::is_none"
+        )]
+        pub failure_reason: ::std::option::Option<::std::string::String>,
+        #[serde(
+            rename = "normalPrice",
+            skip_serializing_if = "::std::option::Option::is_none"
+        )]
+        pub normal_price: ::std::option::Option<Money>,
+        #[serde(
+            rename = "paidPrice",
+            skip_serializing_if = "::std::option::Option::is_none"
+        )]
+        pub paid_price: ::std::option::Option<Money>,
+        #[serde(rename = "requestedAt")]
+        pub requested_at: ::chrono::DateTime<::chrono::offset::Utc>,
+        pub source: ::std::string::String,
+        #[serde(
+            rename = "startedAt",
+            skip_serializing_if = "::std::option::Option::is_none"
+        )]
+        pub started_at: ::std::option::Option<::chrono::DateTime<::chrono::offset::Utc>>,
+        pub status: ::std::string::String,
+    }
+    impl ClosetPromotionRun {
+        pub fn builder() -> builder::ClosetPromotionRun {
+            Default::default()
+        }
+    }
     ///`Conversation`
     #[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug)]
     pub struct Conversation {
         #[serde(rename = "accountId")]
         pub account_id: ::uuid::Uuid,
+        #[serde(rename = "aiEnabled")]
+        pub ai_enabled: bool,
         #[serde(
             rename = "buyerId",
             skip_serializing_if = "::std::option::Option::is_none"
@@ -318,6 +817,56 @@ pub mod types {
             Default::default()
         }
     }
+    ///`ConversationAiRequest`
+    #[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug)]
+    pub struct ConversationAiRequest {
+        pub enabled: bool,
+    }
+    impl ConversationAiRequest {
+        pub fn builder() -> builder::ConversationAiRequest {
+            Default::default()
+        }
+    }
+    ///`ConversationItem`
+    #[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug)]
+    pub struct ConversationItem {
+        pub id: i64,
+        #[serde(skip_serializing_if = "::std::option::Option::is_none")]
+        pub link: ::std::option::Option<::std::string::String>,
+        #[serde(
+            rename = "listingId",
+            skip_serializing_if = "::std::option::Option::is_none"
+        )]
+        pub listing_id: ::std::option::Option<::uuid::Uuid>,
+        pub name: ::std::string::String,
+        #[serde(skip_serializing_if = "::std::option::Option::is_none")]
+        pub price: ::std::option::Option<Money>,
+        #[serde(skip_serializing_if = "::std::option::Option::is_none")]
+        pub sku: ::std::option::Option<::std::string::String>,
+        pub sold: bool,
+        #[serde(rename = "transactionIds")]
+        pub transaction_ids: ::std::vec::Vec<::uuid::Uuid>,
+    }
+    impl ConversationItem {
+        pub fn builder() -> builder::ConversationItem {
+            Default::default()
+        }
+    }
+    ///`ConversationItemPage`
+    #[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug)]
+    pub struct ConversationItemPage {
+        pub data: ::std::vec::Vec<ConversationItem>,
+        #[serde(
+            rename = "nextCursor",
+            skip_serializing_if = "::std::option::Option::is_none"
+        )]
+        pub next_cursor: ::std::option::Option<::std::string::String>,
+    }
+    impl ConversationItemPage {
+        pub fn builder() -> builder::ConversationItemPage {
+            Default::default()
+        }
+    }
     ///`ConversationPage`
     #[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug)]
     pub struct ConversationPage {
@@ -330,6 +879,19 @@ pub mod types {
     }
     impl ConversationPage {
         pub fn builder() -> builder::ConversationPage {
+            Default::default()
+        }
+    }
+    ///`CountRange`
+    #[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug, Default)]
+    pub struct CountRange {
+        #[serde(skip_serializing_if = "::std::option::Option::is_none")]
+        pub max: ::std::option::Option<i64>,
+        #[serde(skip_serializing_if = "::std::option::Option::is_none")]
+        pub min: ::std::option::Option<i64>,
+    }
+    impl CountRange {
+        pub fn builder() -> builder::CountRange {
             Default::default()
         }
     }
@@ -400,6 +962,19 @@ pub mod types {
             Default::default()
         }
     }
+    ///`DateRange`
+    #[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug, Default)]
+    pub struct DateRange {
+        #[serde(skip_serializing_if = "::std::option::Option::is_none")]
+        pub from: ::std::option::Option<::chrono::DateTime<::chrono::offset::Utc>>,
+        #[serde(skip_serializing_if = "::std::option::Option::is_none")]
+        pub to: ::std::option::Option<::chrono::DateTime<::chrono::offset::Utc>>,
+    }
+    impl DateRange {
+        pub fn builder() -> builder::DateRange {
+            Default::default()
+        }
+    }
     ///`ErrorResponse`
     #[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug)]
     pub struct ErrorResponse {
@@ -467,6 +1042,101 @@ pub mod types {
     }
     impl FavoritePage {
         pub fn builder() -> builder::FavoritePage {
+            Default::default()
+        }
+    }
+    ///`File`
+    #[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug)]
+    pub struct File {
+        #[serde(rename = "createdAt")]
+        pub created_at: ::chrono::DateTime<::chrono::offset::Utc>,
+        pub id: ::uuid::Uuid,
+        #[serde(skip_serializing_if = "::std::option::Option::is_none")]
+        pub status: ::std::option::Option<::std::string::String>,
+        pub url: ::std::string::String,
+    }
+    impl File {
+        pub fn builder() -> builder::File {
+            Default::default()
+        }
+    }
+    ///`FileImportRequest`
+    #[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug)]
+    pub struct FileImportRequest {
+        #[serde(skip_serializing_if = "::std::option::Option::is_none")]
+        pub filename: ::std::option::Option<::std::string::String>,
+        pub url: ::std::string::String,
+    }
+    impl FileImportRequest {
+        pub fn builder() -> builder::FileImportRequest {
+            Default::default()
+        }
+    }
+    ///`FileUpload`
+    #[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug)]
+    pub struct FileUpload {
+        pub id: ::uuid::Uuid,
+        #[serde(rename = "uploadUrl")]
+        pub upload_url: ::std::string::String,
+    }
+    impl FileUpload {
+        pub fn builder() -> builder::FileUpload {
+            Default::default()
+        }
+    }
+    ///`FileUploadRequest`
+    #[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug)]
+    pub struct FileUploadRequest {
+        #[serde(rename = "contentType")]
+        pub content_type: ::std::string::String,
+        pub filename: ::std::string::String,
+        pub size: i64,
+    }
+    impl FileUploadRequest {
+        pub fn builder() -> builder::FileUploadRequest {
+            Default::default()
+        }
+    }
+    ///`Goals`
+    #[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug, Default)]
+    pub struct Goals {
+        #[serde(
+            rename = "dailyPublications",
+            skip_serializing_if = "::std::option::Option::is_none"
+        )]
+        pub daily_publications: ::std::option::Option<i64>,
+        #[serde(
+            rename = "monthlyRevenue",
+            skip_serializing_if = "::std::option::Option::is_none"
+        )]
+        pub monthly_revenue: ::std::option::Option<Money>,
+        #[serde(
+            rename = "updatedAt",
+            skip_serializing_if = "::std::option::Option::is_none"
+        )]
+        pub updated_at: ::std::option::Option<::chrono::DateTime<::chrono::offset::Utc>>,
+    }
+    impl Goals {
+        pub fn builder() -> builder::Goals {
+            Default::default()
+        }
+    }
+    ///`GoalsUpdateRequest`
+    #[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug, Default)]
+    pub struct GoalsUpdateRequest {
+        #[serde(
+            rename = "dailyPublications",
+            skip_serializing_if = "::std::option::Option::is_none"
+        )]
+        pub daily_publications: ::std::option::Option<i64>,
+        #[serde(
+            rename = "monthlyRevenue",
+            skip_serializing_if = "::std::option::Option::is_none"
+        )]
+        pub monthly_revenue: ::std::option::Option<Money>,
+    }
+    impl GoalsUpdateRequest {
+        pub fn builder() -> builder::GoalsUpdateRequest {
             Default::default()
         }
     }
@@ -571,6 +1241,43 @@ pub mod types {
     }
     impl Item {
         pub fn builder() -> builder::Item {
+            Default::default()
+        }
+    }
+    ///`ItemAnalysis`
+    #[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug)]
+    pub struct ItemAnalysis {
+        #[serde(
+            rename = "analysisId",
+            skip_serializing_if = "::std::option::Option::is_none"
+        )]
+        pub analysis_id: ::std::option::Option<::uuid::Uuid>,
+        #[serde(skip_serializing_if = "::std::option::Option::is_none")]
+        pub item: ::std::option::Option<Item>,
+        #[serde(rename = "itemId")]
+        pub item_id: i64,
+        pub status: ::std::string::String,
+    }
+    impl ItemAnalysis {
+        pub fn builder() -> builder::ItemAnalysis {
+            Default::default()
+        }
+    }
+    ///`ItemAnalysisRequest`
+    #[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug, Default)]
+    pub struct ItemAnalysisRequest {
+        #[serde(
+            rename = "autoStyle",
+            skip_serializing_if = "::std::option::Option::is_none"
+        )]
+        pub auto_style: ::std::option::Option<bool>,
+        #[serde(skip_serializing_if = "::std::option::Option::is_none")]
+        pub information: ::std::option::Option<::std::string::String>,
+        #[serde(skip_serializing_if = "::std::option::Option::is_none")]
+        pub language: ::std::option::Option<::std::string::String>,
+    }
+    impl ItemAnalysisRequest {
+        pub fn builder() -> builder::ItemAnalysisRequest {
             Default::default()
         }
     }
@@ -734,6 +1441,88 @@ pub mod types {
             Default::default()
         }
     }
+    ///`ItemFromPhotosRequest`
+    #[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug)]
+    pub struct ItemFromPhotosRequest {
+        #[serde(
+            rename = "autoStyle",
+            skip_serializing_if = "::std::option::Option::is_none"
+        )]
+        pub auto_style: ::std::option::Option<bool>,
+        #[serde(skip_serializing_if = "::std::option::Option::is_none")]
+        pub information: ::std::option::Option<::std::string::String>,
+        #[serde(skip_serializing_if = "::std::option::Option::is_none")]
+        pub language: ::std::option::Option<::std::string::String>,
+        #[serde(rename = "photoIds")]
+        pub photo_ids: ::std::vec::Vec<::uuid::Uuid>,
+    }
+    impl ItemFromPhotosRequest {
+        pub fn builder() -> builder::ItemFromPhotosRequest {
+            Default::default()
+        }
+    }
+    ///`ItemHistoryEntry`
+    #[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug)]
+    pub struct ItemHistoryEntry {
+        #[serde(
+            rename = "accountId",
+            skip_serializing_if = "::std::option::Option::is_none"
+        )]
+        pub account_id: ::std::option::Option<::uuid::Uuid>,
+        #[serde(
+            rename = "cancelReason",
+            skip_serializing_if = "::std::option::Option::is_none"
+        )]
+        pub cancel_reason: ::std::option::Option<::std::string::String>,
+        #[serde(rename = "createdAt")]
+        pub created_at: ::chrono::DateTime<::chrono::offset::Utc>,
+        #[serde(skip_serializing_if = "::std::option::Option::is_none")]
+        pub failure: ::std::option::Option<ActionFailure>,
+        pub id: ::uuid::Uuid,
+        #[serde(rename = "itemId")]
+        pub item_id: i64,
+        #[serde(skip_serializing_if = "::std::option::Option::is_none")]
+        pub platform: ::std::option::Option<::std::string::String>,
+        #[serde(
+            rename = "platformListingId",
+            skip_serializing_if = "::std::option::Option::is_none"
+        )]
+        pub platform_listing_id: ::std::option::Option<::std::string::String>,
+        #[serde(
+            rename = "relatedEntryId",
+            skip_serializing_if = "::std::option::Option::is_none"
+        )]
+        pub related_entry_id: ::std::option::Option<::uuid::Uuid>,
+        #[serde(
+            rename = "scheduledFor",
+            skip_serializing_if = "::std::option::Option::is_none"
+        )]
+        pub scheduled_for: ::std::option::Option<
+            ::chrono::DateTime<::chrono::offset::Utc>,
+        >,
+        #[serde(rename = "type")]
+        pub type_: ::std::string::String,
+    }
+    impl ItemHistoryEntry {
+        pub fn builder() -> builder::ItemHistoryEntry {
+            Default::default()
+        }
+    }
+    ///`ItemHistoryPage`
+    #[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug)]
+    pub struct ItemHistoryPage {
+        pub data: ::std::vec::Vec<ItemHistoryEntry>,
+        #[serde(
+            rename = "nextCursor",
+            skip_serializing_if = "::std::option::Option::is_none"
+        )]
+        pub next_cursor: ::std::option::Option<::std::string::String>,
+    }
+    impl ItemHistoryPage {
+        pub fn builder() -> builder::ItemHistoryPage {
+            Default::default()
+        }
+    }
     ///`ItemPage`
     #[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug)]
     pub struct ItemPage {
@@ -760,6 +1549,74 @@ pub mod types {
     }
     impl ItemPhoto {
         pub fn builder() -> builder::ItemPhoto {
+            Default::default()
+        }
+    }
+    ///`ItemPriceEstimation`
+    #[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug)]
+    pub struct ItemPriceEstimation {
+        #[serde(skip_serializing_if = "::std::option::Option::is_none")]
+        pub estimation: ::std::option::Option<PriceEstimation>,
+        #[serde(rename = "itemId")]
+        pub item_id: i64,
+    }
+    impl ItemPriceEstimation {
+        pub fn builder() -> builder::ItemPriceEstimation {
+            Default::default()
+        }
+    }
+    ///`ItemPriceSimulationRequest`
+    #[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug, Default)]
+    pub struct ItemPriceSimulationRequest {
+        #[serde(
+            rename = "brandId",
+            skip_serializing_if = "::std::option::Option::is_none"
+        )]
+        pub brand_id: ::std::option::Option<i64>,
+        #[serde(
+            rename = "categoryId",
+            skip_serializing_if = "::std::option::Option::is_none"
+        )]
+        pub category_id: ::std::option::Option<i64>,
+        #[serde(
+            rename = "colorIds",
+            skip_serializing_if = "::std::option::Option::is_none"
+        )]
+        pub color_ids: ::std::option::Option<::std::vec::Vec<i64>>,
+        #[serde(skip_serializing_if = "::std::option::Option::is_none")]
+        pub description: ::std::option::Option<::std::string::String>,
+        #[serde(
+            rename = "estimatedPrice",
+            skip_serializing_if = "::std::option::Option::is_none"
+        )]
+        pub estimated_price: ::std::option::Option<Money>,
+        #[serde(skip_serializing_if = "::std::option::Option::is_none")]
+        pub name: ::std::option::Option<::std::string::String>,
+        #[serde(
+            rename = "packageSizeId",
+            skip_serializing_if = "::std::option::Option::is_none"
+        )]
+        pub package_size_id: ::std::option::Option<i64>,
+        #[serde(
+            rename = "photoCount",
+            skip_serializing_if = "::std::option::Option::is_none"
+        )]
+        pub photo_count: ::std::option::Option<i64>,
+        #[serde(
+            rename = "purchasePrice",
+            skip_serializing_if = "::std::option::Option::is_none"
+        )]
+        pub purchase_price: ::std::option::Option<Money>,
+        #[serde(
+            rename = "sizeId",
+            skip_serializing_if = "::std::option::Option::is_none"
+        )]
+        pub size_id: ::std::option::Option<i64>,
+        #[serde(skip_serializing_if = "::std::option::Option::is_none")]
+        pub state: ::std::option::Option<i64>,
+    }
+    impl ItemPriceSimulationRequest {
+        pub fn builder() -> builder::ItemPriceSimulationRequest {
             Default::default()
         }
     }
@@ -882,6 +1739,36 @@ pub mod types {
             Default::default()
         }
     }
+    ///`LabelSettings`
+    #[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug)]
+    pub struct LabelSettings {
+        #[serde(rename = "disableAutomaticLabelCreation")]
+        pub disable_automatic_label_creation: bool,
+        #[serde(rename = "dropOffType")]
+        pub drop_off_type: ::std::string::String,
+        #[serde(rename = "titleType")]
+        pub title_type: ::std::string::String,
+    }
+    impl LabelSettings {
+        pub fn builder() -> builder::LabelSettings {
+            Default::default()
+        }
+    }
+    ///`LabelSettingsUpdateRequest`
+    #[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug)]
+    pub struct LabelSettingsUpdateRequest {
+        #[serde(rename = "disableAutomaticLabelCreation")]
+        pub disable_automatic_label_creation: bool,
+        #[serde(rename = "dropOffType")]
+        pub drop_off_type: ::std::string::String,
+        #[serde(rename = "titleType")]
+        pub title_type: ::std::string::String,
+    }
+    impl LabelSettingsUpdateRequest {
+        pub fn builder() -> builder::LabelSettingsUpdateRequest {
+            Default::default()
+        }
+    }
     ///`Listing`
     #[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug)]
     pub struct Listing {
@@ -939,16 +1826,56 @@ pub mod types {
             Default::default()
         }
     }
+    ///`MarketPriceBin`
+    #[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug)]
+    pub struct MarketPriceBin {
+        pub count: i64,
+        pub from: Money,
+        pub to: Money,
+    }
+    impl MarketPriceBin {
+        pub fn builder() -> builder::MarketPriceBin {
+            Default::default()
+        }
+    }
+    ///`MarketPriceDistribution`
+    #[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug)]
+    pub struct MarketPriceDistribution {
+        pub bins: ::std::vec::Vec<MarketPriceBin>,
+        pub scope: ::std::string::String,
+        #[serde(rename = "totalSales")]
+        pub total_sales: i64,
+    }
+    impl MarketPriceDistribution {
+        pub fn builder() -> builder::MarketPriceDistribution {
+            Default::default()
+        }
+    }
     ///`Me`
     #[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug)]
     pub struct Me {
         #[serde(skip_serializing_if = "::std::option::Option::is_none")]
         pub currency: ::std::option::Option<::std::string::String>,
         pub id: i64,
+        #[serde(skip_serializing_if = "::std::option::Option::is_none")]
+        pub language: ::std::option::Option<::std::string::String>,
         pub username: ::std::string::String,
     }
     impl Me {
         pub fn builder() -> builder::Me {
+            Default::default()
+        }
+    }
+    ///`MeUpdateRequest`
+    #[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug, Default)]
+    pub struct MeUpdateRequest {
+        #[serde(skip_serializing_if = "::std::option::Option::is_none")]
+        pub language: ::std::option::Option<::std::string::String>,
+        #[serde(skip_serializing_if = "::std::option::Option::is_none")]
+        pub username: ::std::option::Option<::std::string::String>,
+    }
+    impl MeUpdateRequest {
+        pub fn builder() -> builder::MeUpdateRequest {
             Default::default()
         }
     }
@@ -1000,13 +1927,72 @@ pub mod types {
             Default::default()
         }
     }
+    ///`MoneyRange`
+    #[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug, Default)]
+    pub struct MoneyRange {
+        #[serde(skip_serializing_if = "::std::option::Option::is_none")]
+        pub max: ::std::option::Option<Money>,
+        #[serde(skip_serializing_if = "::std::option::Option::is_none")]
+        pub min: ::std::option::Option<Money>,
+    }
+    impl MoneyRange {
+        pub fn builder() -> builder::MoneyRange {
+            Default::default()
+        }
+    }
+    ///`NotificationSettings`
+    #[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug)]
+    pub struct NotificationSettings {
+        #[serde(
+            rename = "accountIds",
+            skip_serializing_if = "::std::option::Option::is_none"
+        )]
+        pub account_ids: ::std::option::Option<::std::vec::Vec<::uuid::Uuid>>,
+        #[serde(rename = "dailyRecapHour")]
+        pub daily_recap_hour: i64,
+        pub switches: ::std::collections::HashMap<::std::string::String, bool>,
+    }
+    impl NotificationSettings {
+        pub fn builder() -> builder::NotificationSettings {
+            Default::default()
+        }
+    }
+    ///`NotificationSettingsUpdateRequest`
+    #[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug, Default)]
+    pub struct NotificationSettingsUpdateRequest {
+        #[serde(
+            rename = "accountIds",
+            skip_serializing_if = "::std::option::Option::is_none"
+        )]
+        pub account_ids: ::std::option::Option<::std::vec::Vec<::uuid::Uuid>>,
+        #[serde(
+            rename = "dailyRecapHour",
+            skip_serializing_if = "::std::option::Option::is_none"
+        )]
+        pub daily_recap_hour: ::std::option::Option<i64>,
+        #[serde(skip_serializing_if = "::std::option::Option::is_none")]
+        pub switches: ::std::option::Option<
+            ::std::collections::HashMap<::std::string::String, bool>,
+        >,
+    }
+    impl NotificationSettingsUpdateRequest {
+        pub fn builder() -> builder::NotificationSettingsUpdateRequest {
+            Default::default()
+        }
+    }
     ///`Offer`
     #[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug)]
     pub struct Offer {
+        pub id: ::uuid::Uuid,
         #[serde(rename = "originalPrice")]
         pub original_price: Money,
         pub price: Money,
         pub status: ::std::string::String,
+        #[serde(
+            rename = "transactionId",
+            skip_serializing_if = "::std::option::Option::is_none"
+        )]
+        pub transaction_id: ::std::option::Option<::uuid::Uuid>,
     }
     impl Offer {
         pub fn builder() -> builder::Offer {
@@ -1071,6 +2057,28 @@ pub mod types {
     }
     impl Order {
         pub fn builder() -> builder::Order {
+            Default::default()
+        }
+    }
+    ///`OrderInvoice`
+    #[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug)]
+    pub struct OrderInvoice {
+        pub id: ::uuid::Uuid,
+        #[serde(rename = "issueDate")]
+        pub issue_date: ::chrono::DateTime<::chrono::offset::Utc>,
+        pub number: ::std::string::String,
+        #[serde(rename = "orderId")]
+        pub order_id: ::uuid::Uuid,
+        #[serde(
+            rename = "pdfUrl",
+            skip_serializing_if = "::std::option::Option::is_none"
+        )]
+        pub pdf_url: ::std::option::Option<::std::string::String>,
+        pub status: ::std::string::String,
+        pub total: Money,
+    }
+    impl OrderInvoice {
+        pub fn builder() -> builder::OrderInvoice {
             Default::default()
         }
     }
@@ -1146,6 +2154,29 @@ pub mod types {
             Default::default()
         }
     }
+    ///`PlatformListing`
+    #[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug)]
+    pub struct PlatformListing {
+        pub platform: ::std::string::String,
+        #[serde(skip_serializing_if = "::std::option::Option::is_none")]
+        pub price: ::std::option::Option<Money>,
+    }
+    impl PlatformListing {
+        pub fn builder() -> builder::PlatformListing {
+            Default::default()
+        }
+    }
+    ///`PlatformListingUpdateRequest`
+    #[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug, Default)]
+    pub struct PlatformListingUpdateRequest {
+        #[serde(skip_serializing_if = "::std::option::Option::is_none")]
+        pub price: ::std::option::Option<Money>,
+    }
+    impl PlatformListingUpdateRequest {
+        pub fn builder() -> builder::PlatformListingUpdateRequest {
+            Default::default()
+        }
+    }
     ///`PriceDropRequest`
     #[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug)]
     pub struct PriceDropRequest {
@@ -1180,6 +2211,66 @@ pub mod types {
             Default::default()
         }
     }
+    ///`PriceEstimation`
+    #[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug)]
+    pub struct PriceEstimation {
+        #[serde(skip_serializing_if = "::std::option::Option::is_none")]
+        pub curve: ::std::option::Option<::std::vec::Vec<PriceEstimationPoint>>,
+        #[serde(skip_serializing_if = "::std::option::Option::is_none")]
+        pub distribution: ::std::option::Option<MarketPriceDistribution>,
+        #[serde(rename = "evaluatedPrice")]
+        pub evaluated_price: Money,
+        #[serde(rename = "fromModel")]
+        pub from_model: bool,
+        #[serde(rename = "listingPrice")]
+        pub listing_price: Money,
+        #[serde(
+            rename = "medianBeyondDays",
+            skip_serializing_if = "::std::option::Option::is_none"
+        )]
+        pub median_beyond_days: ::std::option::Option<i64>,
+        #[serde(
+            rename = "medianDays",
+            skip_serializing_if = "::std::option::Option::is_none"
+        )]
+        pub median_days: ::std::option::Option<f64>,
+        #[serde(
+            rename = "modelVersion",
+            skip_serializing_if = "::std::option::Option::is_none"
+        )]
+        pub model_version: ::std::option::Option<::std::string::String>,
+        #[serde(rename = "netPrice")]
+        pub net_price: Money,
+        #[serde(rename = "priceRange")]
+        pub price_range: MoneyRange,
+        #[serde(
+            rename = "saleProbability30d",
+            skip_serializing_if = "::std::option::Option::is_none"
+        )]
+        pub sale_probability30d: ::std::option::Option<f64>,
+    }
+    impl PriceEstimation {
+        pub fn builder() -> builder::PriceEstimation {
+            Default::default()
+        }
+    }
+    ///`PriceEstimationPoint`
+    #[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug)]
+    pub struct PriceEstimationPoint {
+        #[serde(
+            rename = "medianDays",
+            skip_serializing_if = "::std::option::Option::is_none"
+        )]
+        pub median_days: ::std::option::Option<f64>,
+        pub price: Money,
+        #[serde(rename = "saleProbability30d")]
+        pub sale_probability30d: f64,
+    }
+    impl PriceEstimationPoint {
+        pub fn builder() -> builder::PriceEstimationPoint {
+            Default::default()
+        }
+    }
     ///`PublishRequest`
     #[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug)]
     pub struct PublishRequest {
@@ -1203,6 +2294,188 @@ pub mod types {
             Default::default()
         }
     }
+    ///`PurchasePriceApplication`
+    #[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug)]
+    pub struct PurchasePriceApplication {
+        pub errors: ::std::vec::Vec<PurchasePriceSkip>,
+        pub items: ::std::vec::Vec<PurchasePriceWrite>,
+        pub remaining: i64,
+        pub skipped: ::std::vec::Vec<PurchasePriceSkip>,
+        pub written: i64,
+    }
+    impl PurchasePriceApplication {
+        pub fn builder() -> builder::PurchasePriceApplication {
+            Default::default()
+        }
+    }
+    ///`PurchasePriceApplicationRequest`
+    #[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug)]
+    pub struct PurchasePriceApplicationRequest {
+        #[serde(
+            rename = "batchSize",
+            skip_serializing_if = "::std::option::Option::is_none"
+        )]
+        pub batch_size: ::std::option::Option<i64>,
+        #[serde(
+            rename = "itemIds",
+            skip_serializing_if = "::std::option::Option::is_none"
+        )]
+        pub item_ids: ::std::option::Option<::std::vec::Vec<i64>>,
+        pub rules: ::std::vec::Vec<PurchasePriceRule>,
+    }
+    impl PurchasePriceApplicationRequest {
+        pub fn builder() -> builder::PurchasePriceApplicationRequest {
+            Default::default()
+        }
+    }
+    ///`PurchasePriceCount`
+    #[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug)]
+    pub struct PurchasePriceCount {
+        pub sold: i64,
+        pub total: i64,
+        pub unsold: i64,
+    }
+    impl PurchasePriceCount {
+        pub fn builder() -> builder::PurchasePriceCount {
+            Default::default()
+        }
+    }
+    ///`PurchasePriceItem`
+    #[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug)]
+    pub struct PurchasePriceItem {
+        pub id: i64,
+        pub name: ::std::string::String,
+        pub rules: ::std::vec::Vec<i64>,
+        pub sold: bool,
+    }
+    impl PurchasePriceItem {
+        pub fn builder() -> builder::PurchasePriceItem {
+            Default::default()
+        }
+    }
+    ///`PurchasePriceRule`
+    #[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug)]
+    pub struct PurchasePriceRule {
+        #[serde(rename = "allOf")]
+        pub all_of: ::std::vec::Vec<::std::vec::Vec<::std::string::String>>,
+        #[serde(skip_serializing_if = "::std::option::Option::is_none")]
+        pub name: ::std::option::Option<::std::string::String>,
+        #[serde(
+            rename = "noneOf",
+            default,
+            skip_serializing_if = "::std::vec::Vec::is_empty"
+        )]
+        pub none_of: ::std::vec::Vec<::std::string::String>,
+        pub price: Money,
+    }
+    impl PurchasePriceRule {
+        pub fn builder() -> builder::PurchasePriceRule {
+            Default::default()
+        }
+    }
+    ///`PurchasePriceRuleOutcome`
+    #[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug)]
+    pub struct PurchasePriceRuleOutcome {
+        #[serde(rename = "alreadySet")]
+        pub already_set: i64,
+        pub examples: ::std::vec::Vec<PurchasePriceItem>,
+        #[serde(skip_serializing_if = "::std::option::Option::is_none")]
+        pub name: ::std::option::Option<::std::string::String>,
+        pub price: Money,
+        pub rule: i64,
+        #[serde(rename = "toWrite")]
+        pub to_write: PurchasePriceCount,
+    }
+    impl PurchasePriceRuleOutcome {
+        pub fn builder() -> builder::PurchasePriceRuleOutcome {
+            Default::default()
+        }
+    }
+    ///`PurchasePriceSimulation`
+    #[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug)]
+    pub struct PurchasePriceSimulation {
+        #[serde(rename = "alreadySet")]
+        pub already_set: PurchasePriceCount,
+        pub ambiguous: i64,
+        #[serde(rename = "ambiguousItems")]
+        pub ambiguous_items: ::std::vec::Vec<PurchasePriceItem>,
+        pub items: i64,
+        #[serde(
+            rename = "nextOffset",
+            skip_serializing_if = "::std::option::Option::is_none"
+        )]
+        pub next_offset: ::std::option::Option<i64>,
+        pub rules: ::std::vec::Vec<PurchasePriceRuleOutcome>,
+        #[serde(rename = "toWrite")]
+        pub to_write: PurchasePriceCount,
+        pub unmatched: PurchasePriceCount,
+        #[serde(rename = "unmatchedItems")]
+        pub unmatched_items: ::std::vec::Vec<PurchasePriceItem>,
+    }
+    impl PurchasePriceSimulation {
+        pub fn builder() -> builder::PurchasePriceSimulation {
+            Default::default()
+        }
+    }
+    ///`PurchasePriceSimulationRequest`
+    #[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug)]
+    pub struct PurchasePriceSimulationRequest {
+        #[serde(skip_serializing_if = "::std::option::Option::is_none")]
+        pub limit: ::std::option::Option<i64>,
+        #[serde(skip_serializing_if = "::std::option::Option::is_none")]
+        pub offset: ::std::option::Option<i64>,
+        pub rules: ::std::vec::Vec<PurchasePriceRule>,
+    }
+    impl PurchasePriceSimulationRequest {
+        pub fn builder() -> builder::PurchasePriceSimulationRequest {
+            Default::default()
+        }
+    }
+    ///`PurchasePriceSkip`
+    #[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug)]
+    pub struct PurchasePriceSkip {
+        pub id: i64,
+        pub reason: ::std::string::String,
+    }
+    impl PurchasePriceSkip {
+        pub fn builder() -> builder::PurchasePriceSkip {
+            Default::default()
+        }
+    }
+    ///`PurchasePriceWrite`
+    #[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug)]
+    pub struct PurchasePriceWrite {
+        #[serde(skip_serializing_if = "::std::option::Option::is_none")]
+        pub after: ::std::option::Option<Money>,
+        #[serde(skip_serializing_if = "::std::option::Option::is_none")]
+        pub before: ::std::option::Option<Money>,
+        pub id: i64,
+        pub name: ::std::string::String,
+        pub rule: i64,
+        pub sold: bool,
+    }
+    impl PurchasePriceWrite {
+        pub fn builder() -> builder::PurchasePriceWrite {
+            Default::default()
+        }
+    }
+    ///`RepublishAiPhotos`
+    #[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug)]
+    pub struct RepublishAiPhotos {
+        #[serde(
+            rename = "backgroundIds",
+            skip_serializing_if = "::std::option::Option::is_none"
+        )]
+        pub background_ids: ::std::option::Option<
+            ::std::vec::Vec<::std::string::String>,
+        >,
+        pub enabled: bool,
+    }
+    impl RepublishAiPhotos {
+        pub fn builder() -> builder::RepublishAiPhotos {
+            Default::default()
+        }
+    }
     ///`RepublishRequest`
     #[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug, Default)]
     pub struct RepublishRequest {
@@ -1211,6 +2484,11 @@ pub mod types {
             skip_serializing_if = "::std::option::Option::is_none"
         )]
         pub account_ids: ::std::option::Option<::std::vec::Vec<::uuid::Uuid>>,
+        #[serde(
+            rename = "aiPhotos",
+            skip_serializing_if = "::std::option::Option::is_none"
+        )]
+        pub ai_photos: ::std::option::Option<RepublishAiPhotos>,
         #[serde(
             rename = "allowIfDeleted",
             skip_serializing_if = "::std::option::Option::is_none"
@@ -1233,9 +2511,131 @@ pub mod types {
         pub scheduled_at: ::std::option::Option<
             ::chrono::DateTime<::chrono::offset::Utc>,
         >,
+        #[serde(
+            rename = "targetPrice",
+            skip_serializing_if = "::std::option::Option::is_none"
+        )]
+        pub target_price: ::std::option::Option<Money>,
     }
     impl RepublishRequest {
         pub fn builder() -> builder::RepublishRequest {
+            Default::default()
+        }
+    }
+    ///`SavedFilter`
+    #[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug)]
+    pub struct SavedFilter {
+        pub criteria: SavedFilterCriteria,
+        pub id: ::uuid::Uuid,
+    }
+    impl SavedFilter {
+        pub fn builder() -> builder::SavedFilter {
+            Default::default()
+        }
+    }
+    ///`SavedFilterCreateRequest`
+    #[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug)]
+    pub struct SavedFilterCreateRequest {
+        pub criteria: SavedFilterCriteria,
+    }
+    impl SavedFilterCreateRequest {
+        pub fn builder() -> builder::SavedFilterCreateRequest {
+            Default::default()
+        }
+    }
+    ///`SavedFilterCriteria`
+    #[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug, Default)]
+    pub struct SavedFilterCriteria {
+        #[serde(
+            rename = "accountIds",
+            skip_serializing_if = "::std::option::Option::is_none"
+        )]
+        pub account_ids: ::std::option::Option<::std::vec::Vec<::uuid::Uuid>>,
+        #[serde(
+            rename = "brandIds",
+            skip_serializing_if = "::std::option::Option::is_none"
+        )]
+        pub brand_ids: ::std::option::Option<::std::vec::Vec<i64>>,
+        #[serde(
+            rename = "categoryIds",
+            skip_serializing_if = "::std::option::Option::is_none"
+        )]
+        pub category_ids: ::std::option::Option<::std::vec::Vec<i64>>,
+        #[serde(
+            rename = "estimatedPrice",
+            skip_serializing_if = "::std::option::Option::is_none"
+        )]
+        pub estimated_price: ::std::option::Option<MoneyRange>,
+        #[serde(
+            rename = "favoritesCount",
+            skip_serializing_if = "::std::option::Option::is_none"
+        )]
+        pub favorites_count: ::std::option::Option<CountRange>,
+        #[serde(
+            rename = "labelIds",
+            skip_serializing_if = "::std::option::Option::is_none"
+        )]
+        pub label_ids: ::std::option::Option<::std::vec::Vec<i64>>,
+        #[serde(skip_serializing_if = "::std::option::Option::is_none")]
+        pub platforms: ::std::option::Option<::std::vec::Vec<::std::string::String>>,
+        #[serde(
+            rename = "purchaseDate",
+            skip_serializing_if = "::std::option::Option::is_none"
+        )]
+        pub purchase_date: ::std::option::Option<DateRange>,
+        #[serde(
+            rename = "sellingDate",
+            skip_serializing_if = "::std::option::Option::is_none"
+        )]
+        pub selling_date: ::std::option::Option<DateRange>,
+        #[serde(
+            rename = "sizeIds",
+            skip_serializing_if = "::std::option::Option::is_none"
+        )]
+        pub size_ids: ::std::option::Option<::std::vec::Vec<i64>>,
+        #[serde(
+            rename = "timeRanges",
+            skip_serializing_if = "::std::option::Option::is_none"
+        )]
+        pub time_ranges: ::std::option::Option<::std::vec::Vec<TimeRange>>,
+        #[serde(
+            rename = "transactionType",
+            skip_serializing_if = "::std::option::Option::is_none"
+        )]
+        pub transaction_type: ::std::option::Option<::std::string::String>,
+        #[serde(
+            rename = "viewsCount",
+            skip_serializing_if = "::std::option::Option::is_none"
+        )]
+        pub views_count: ::std::option::Option<CountRange>,
+    }
+    impl SavedFilterCriteria {
+        pub fn builder() -> builder::SavedFilterCriteria {
+            Default::default()
+        }
+    }
+    ///`SavedFilterPage`
+    #[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug)]
+    pub struct SavedFilterPage {
+        pub data: ::std::vec::Vec<SavedFilter>,
+        #[serde(
+            rename = "nextCursor",
+            skip_serializing_if = "::std::option::Option::is_none"
+        )]
+        pub next_cursor: ::std::option::Option<::std::string::String>,
+    }
+    impl SavedFilterPage {
+        pub fn builder() -> builder::SavedFilterPage {
+            Default::default()
+        }
+    }
+    ///`SavedFilterUpdateRequest`
+    #[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug)]
+    pub struct SavedFilterUpdateRequest {
+        pub criteria: SavedFilterCriteria,
+    }
+    impl SavedFilterUpdateRequest {
+        pub fn builder() -> builder::SavedFilterUpdateRequest {
             Default::default()
         }
     }
@@ -1277,6 +2677,198 @@ pub mod types {
     }
     impl SendOfferRequest {
         pub fn builder() -> builder::SendOfferRequest {
+            Default::default()
+        }
+    }
+    ///`ShippingExtension`
+    #[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug)]
+    pub struct ShippingExtension {
+        #[serde(
+            rename = "orderId",
+            skip_serializing_if = "::std::option::Option::is_none"
+        )]
+        pub order_id: ::std::option::Option<::uuid::Uuid>,
+        pub state: ::std::string::String,
+    }
+    impl ShippingExtension {
+        pub fn builder() -> builder::ShippingExtension {
+            Default::default()
+        }
+    }
+    ///`ShippingExtensionRequest`
+    #[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug)]
+    pub struct ShippingExtensionRequest {
+        #[serde(rename = "orderId")]
+        pub order_id: ::uuid::Uuid,
+    }
+    impl ShippingExtensionRequest {
+        pub fn builder() -> builder::ShippingExtensionRequest {
+            Default::default()
+        }
+    }
+    ///`Subscription`
+    #[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug)]
+    pub struct Subscription {
+        #[serde(
+            rename = "billingInterval",
+            skip_serializing_if = "::std::option::Option::is_none"
+        )]
+        pub billing_interval: ::std::option::Option<::std::string::String>,
+        #[serde(
+            rename = "cancelAt",
+            skip_serializing_if = "::std::option::Option::is_none"
+        )]
+        pub cancel_at: ::std::option::Option<::chrono::DateTime<::chrono::offset::Utc>>,
+        #[serde(
+            rename = "currentPeriodEnd",
+            skip_serializing_if = "::std::option::Option::is_none"
+        )]
+        pub current_period_end: ::std::option::Option<
+            ::chrono::DateTime<::chrono::offset::Utc>,
+        >,
+        pub features: ::std::vec::Vec<SubscriptionFeature>,
+        pub limits: ::std::vec::Vec<SubscriptionLimit>,
+        #[serde(
+            rename = "pauseStartsAt",
+            skip_serializing_if = "::std::option::Option::is_none"
+        )]
+        pub pause_starts_at: ::std::option::Option<
+            ::chrono::DateTime<::chrono::offset::Utc>,
+        >,
+        pub plans: ::std::vec::Vec<SubscriptionPlan>,
+        #[serde(
+            rename = "renewalAmount",
+            skip_serializing_if = "::std::option::Option::is_none"
+        )]
+        pub renewal_amount: ::std::option::Option<Money>,
+        #[serde(
+            rename = "resumesAt",
+            skip_serializing_if = "::std::option::Option::is_none"
+        )]
+        pub resumes_at: ::std::option::Option<::chrono::DateTime<::chrono::offset::Utc>>,
+        pub state: ::std::string::String,
+        #[serde(
+            rename = "trialDaysRemaining",
+            skip_serializing_if = "::std::option::Option::is_none"
+        )]
+        pub trial_days_remaining: ::std::option::Option<i64>,
+    }
+    impl Subscription {
+        pub fn builder() -> builder::Subscription {
+            Default::default()
+        }
+    }
+    ///`SubscriptionCancellationRequest`
+    #[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug)]
+    pub struct SubscriptionCancellationRequest {
+        #[serde(skip_serializing_if = "::std::option::Option::is_none")]
+        pub comment: ::std::option::Option<::std::string::String>,
+        #[serde(skip_serializing_if = "::std::option::Option::is_none")]
+        pub competitor: ::std::option::Option<::std::string::String>,
+        #[serde(
+            rename = "missingFeature",
+            skip_serializing_if = "::std::option::Option::is_none"
+        )]
+        pub missing_feature: ::std::option::Option<::std::string::String>,
+        pub reason: ::std::string::String,
+    }
+    impl SubscriptionCancellationRequest {
+        pub fn builder() -> builder::SubscriptionCancellationRequest {
+            Default::default()
+        }
+    }
+    ///`SubscriptionFeature`
+    #[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug)]
+    pub struct SubscriptionFeature {
+        pub included: bool,
+        pub name: ::std::string::String,
+    }
+    impl SubscriptionFeature {
+        pub fn builder() -> builder::SubscriptionFeature {
+            Default::default()
+        }
+    }
+    ///`SubscriptionLimit`
+    #[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug)]
+    pub struct SubscriptionLimit {
+        #[serde(
+            rename = "extraUnitPrice",
+            skip_serializing_if = "::std::option::Option::is_none"
+        )]
+        pub extra_unit_price: ::std::option::Option<Money>,
+        #[serde(skip_serializing_if = "::std::option::Option::is_none")]
+        pub included: ::std::option::Option<i64>,
+        pub name: ::std::string::String,
+        #[serde(skip_serializing_if = "::std::option::Option::is_none")]
+        pub period: ::std::option::Option<::std::string::String>,
+        pub used: i64,
+    }
+    impl SubscriptionLimit {
+        pub fn builder() -> builder::SubscriptionLimit {
+            Default::default()
+        }
+    }
+    ///`SubscriptionPauseRequest`
+    #[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug)]
+    pub struct SubscriptionPauseRequest {
+        pub months: i64,
+    }
+    impl SubscriptionPauseRequest {
+        pub fn builder() -> builder::SubscriptionPauseRequest {
+            Default::default()
+        }
+    }
+    ///`SubscriptionPlan`
+    #[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug)]
+    pub struct SubscriptionPlan {
+        pub id: i64,
+        pub name: ::std::string::String,
+        pub quantity: i64,
+    }
+    impl SubscriptionPlan {
+        pub fn builder() -> builder::SubscriptionPlan {
+            Default::default()
+        }
+    }
+    ///`TimeRange`
+    #[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug)]
+    pub struct TimeRange {
+        pub from: ::std::string::String,
+        pub to: ::std::string::String,
+    }
+    impl TimeRange {
+        pub fn builder() -> builder::TimeRange {
+            Default::default()
+        }
+    }
+    ///`UpdateListingsRequest`
+    #[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug, Default)]
+    pub struct UpdateListingsRequest {
+        #[serde(
+            rename = "accountIds",
+            skip_serializing_if = "::std::option::Option::is_none"
+        )]
+        pub account_ids: ::std::option::Option<::std::vec::Vec<::uuid::Uuid>>,
+        #[serde(
+            rename = "includePrice",
+            skip_serializing_if = "::std::option::Option::is_none"
+        )]
+        pub include_price: ::std::option::Option<bool>,
+        #[serde(
+            rename = "includeText",
+            skip_serializing_if = "::std::option::Option::is_none"
+        )]
+        pub include_text: ::std::option::Option<bool>,
+        #[serde(
+            rename = "scheduledAt",
+            skip_serializing_if = "::std::option::Option::is_none"
+        )]
+        pub scheduled_at: ::std::option::Option<
+            ::chrono::DateTime<::chrono::offset::Utc>,
+        >,
+    }
+    impl UpdateListingsRequest {
+        pub fn builder() -> builder::UpdateListingsRequest {
             Default::default()
         }
     }
@@ -1865,6 +3457,2020 @@ pub mod types {
             }
         }
         #[derive(Clone, Debug)]
+        pub struct ActionFailure {
+            code: ::std::result::Result<::std::string::String, ::std::string::String>,
+            detail: ::std::result::Result<
+                ::std::option::Option<::std::string::String>,
+                ::std::string::String,
+            >,
+            retry_pending: ::std::result::Result<
+                ::std::option::Option<bool>,
+                ::std::string::String,
+            >,
+        }
+        impl ::std::default::Default for ActionFailure {
+            fn default() -> Self {
+                Self {
+                    code: Err("no value supplied for code".to_string()),
+                    detail: Ok(Default::default()),
+                    retry_pending: Ok(Default::default()),
+                }
+            }
+        }
+        impl ActionFailure {
+            pub fn code<T>(mut self, value: T) -> Self
+            where
+                T: ::std::convert::TryInto<::std::string::String>,
+                T::Error: ::std::fmt::Display,
+            {
+                self.code = value
+                    .try_into()
+                    .map_err(|e| {
+                        format!("error converting supplied value for code: {e}")
+                    });
+                self
+            }
+            pub fn detail<T>(mut self, value: T) -> Self
+            where
+                T: ::std::convert::TryInto<::std::option::Option<::std::string::String>>,
+                T::Error: ::std::fmt::Display,
+            {
+                self.detail = value
+                    .try_into()
+                    .map_err(|e| {
+                        format!("error converting supplied value for detail: {e}")
+                    });
+                self
+            }
+            pub fn retry_pending<T>(mut self, value: T) -> Self
+            where
+                T: ::std::convert::TryInto<::std::option::Option<bool>>,
+                T::Error: ::std::fmt::Display,
+            {
+                self.retry_pending = value
+                    .try_into()
+                    .map_err(|e| {
+                        format!("error converting supplied value for retry_pending: {e}")
+                    });
+                self
+            }
+        }
+        impl ::std::convert::TryFrom<ActionFailure> for super::ActionFailure {
+            type Error = super::error::ConversionError;
+            fn try_from(
+                value: ActionFailure,
+            ) -> ::std::result::Result<Self, super::error::ConversionError> {
+                Ok(Self {
+                    code: value.code?,
+                    detail: value.detail?,
+                    retry_pending: value.retry_pending?,
+                })
+            }
+        }
+        impl ::std::convert::From<super::ActionFailure> for ActionFailure {
+            fn from(value: super::ActionFailure) -> Self {
+                Self {
+                    code: Ok(value.code),
+                    detail: Ok(value.detail),
+                    retry_pending: Ok(value.retry_pending),
+                }
+            }
+        }
+        #[derive(Clone, Debug)]
+        pub struct ActivityEvent {
+            account_id: ::std::result::Result<
+                ::std::option::Option<::uuid::Uuid>,
+                ::std::string::String,
+            >,
+            as_draft: ::std::result::Result<
+                ::std::option::Option<bool>,
+                ::std::string::String,
+            >,
+            at: ::std::result::Result<
+                ::chrono::DateTime<::chrono::offset::Utc>,
+                ::std::string::String,
+            >,
+            blocked_until: ::std::result::Result<
+                ::std::option::Option<::chrono::DateTime<::chrono::offset::Utc>>,
+                ::std::string::String,
+            >,
+            cancel_reason: ::std::result::Result<
+                ::std::option::Option<::std::string::String>,
+                ::std::string::String,
+            >,
+            failure: ::std::result::Result<
+                ::std::option::Option<super::ActionFailure>,
+                ::std::string::String,
+            >,
+            id: ::std::result::Result<::std::string::String, ::std::string::String>,
+            item: ::std::result::Result<
+                ::std::option::Option<super::ActivityItem>,
+                ::std::string::String,
+            >,
+            kind: ::std::result::Result<::std::string::String, ::std::string::String>,
+            late_reason: ::std::result::Result<
+                ::std::option::Option<::std::string::String>,
+                ::std::string::String,
+            >,
+            message: ::std::result::Result<
+                ::std::option::Option<super::ActivityMessage>,
+                ::std::string::String,
+            >,
+            offer_status: ::std::result::Result<
+                ::std::option::Option<::std::string::String>,
+                ::std::string::String,
+            >,
+            origin: ::std::result::Result<
+                ::std::option::Option<::std::string::String>,
+                ::std::string::String,
+            >,
+            planned_at: ::std::result::Result<
+                ::std::option::Option<::chrono::DateTime<::chrono::offset::Utc>>,
+                ::std::string::String,
+            >,
+            platform: ::std::result::Result<
+                ::std::option::Option<::std::string::String>,
+                ::std::string::String,
+            >,
+            price_change: ::std::result::Result<
+                ::std::option::Option<super::ActivityPriceChange>,
+                ::std::string::String,
+            >,
+            retrieval: ::std::result::Result<
+                ::std::option::Option<super::ActivityRetrieval>,
+                ::std::string::String,
+            >,
+            scenario: ::std::result::Result<
+                ::std::option::Option<super::ActivityScenario>,
+                ::std::string::String,
+            >,
+            status: ::std::result::Result<::std::string::String, ::std::string::String>,
+        }
+        impl ::std::default::Default for ActivityEvent {
+            fn default() -> Self {
+                Self {
+                    account_id: Ok(Default::default()),
+                    as_draft: Ok(Default::default()),
+                    at: Err("no value supplied for at".to_string()),
+                    blocked_until: Ok(Default::default()),
+                    cancel_reason: Ok(Default::default()),
+                    failure: Ok(Default::default()),
+                    id: Err("no value supplied for id".to_string()),
+                    item: Ok(Default::default()),
+                    kind: Err("no value supplied for kind".to_string()),
+                    late_reason: Ok(Default::default()),
+                    message: Ok(Default::default()),
+                    offer_status: Ok(Default::default()),
+                    origin: Ok(Default::default()),
+                    planned_at: Ok(Default::default()),
+                    platform: Ok(Default::default()),
+                    price_change: Ok(Default::default()),
+                    retrieval: Ok(Default::default()),
+                    scenario: Ok(Default::default()),
+                    status: Err("no value supplied for status".to_string()),
+                }
+            }
+        }
+        impl ActivityEvent {
+            pub fn account_id<T>(mut self, value: T) -> Self
+            where
+                T: ::std::convert::TryInto<::std::option::Option<::uuid::Uuid>>,
+                T::Error: ::std::fmt::Display,
+            {
+                self.account_id = value
+                    .try_into()
+                    .map_err(|e| {
+                        format!("error converting supplied value for account_id: {e}")
+                    });
+                self
+            }
+            pub fn as_draft<T>(mut self, value: T) -> Self
+            where
+                T: ::std::convert::TryInto<::std::option::Option<bool>>,
+                T::Error: ::std::fmt::Display,
+            {
+                self.as_draft = value
+                    .try_into()
+                    .map_err(|e| {
+                        format!("error converting supplied value for as_draft: {e}")
+                    });
+                self
+            }
+            pub fn at<T>(mut self, value: T) -> Self
+            where
+                T: ::std::convert::TryInto<::chrono::DateTime<::chrono::offset::Utc>>,
+                T::Error: ::std::fmt::Display,
+            {
+                self.at = value
+                    .try_into()
+                    .map_err(|e| format!("error converting supplied value for at: {e}"));
+                self
+            }
+            pub fn blocked_until<T>(mut self, value: T) -> Self
+            where
+                T: ::std::convert::TryInto<
+                    ::std::option::Option<::chrono::DateTime<::chrono::offset::Utc>>,
+                >,
+                T::Error: ::std::fmt::Display,
+            {
+                self.blocked_until = value
+                    .try_into()
+                    .map_err(|e| {
+                        format!("error converting supplied value for blocked_until: {e}")
+                    });
+                self
+            }
+            pub fn cancel_reason<T>(mut self, value: T) -> Self
+            where
+                T: ::std::convert::TryInto<::std::option::Option<::std::string::String>>,
+                T::Error: ::std::fmt::Display,
+            {
+                self.cancel_reason = value
+                    .try_into()
+                    .map_err(|e| {
+                        format!("error converting supplied value for cancel_reason: {e}")
+                    });
+                self
+            }
+            pub fn failure<T>(mut self, value: T) -> Self
+            where
+                T: ::std::convert::TryInto<::std::option::Option<super::ActionFailure>>,
+                T::Error: ::std::fmt::Display,
+            {
+                self.failure = value
+                    .try_into()
+                    .map_err(|e| {
+                        format!("error converting supplied value for failure: {e}")
+                    });
+                self
+            }
+            pub fn id<T>(mut self, value: T) -> Self
+            where
+                T: ::std::convert::TryInto<::std::string::String>,
+                T::Error: ::std::fmt::Display,
+            {
+                self.id = value
+                    .try_into()
+                    .map_err(|e| format!("error converting supplied value for id: {e}"));
+                self
+            }
+            pub fn item<T>(mut self, value: T) -> Self
+            where
+                T: ::std::convert::TryInto<::std::option::Option<super::ActivityItem>>,
+                T::Error: ::std::fmt::Display,
+            {
+                self.item = value
+                    .try_into()
+                    .map_err(|e| {
+                        format!("error converting supplied value for item: {e}")
+                    });
+                self
+            }
+            pub fn kind<T>(mut self, value: T) -> Self
+            where
+                T: ::std::convert::TryInto<::std::string::String>,
+                T::Error: ::std::fmt::Display,
+            {
+                self.kind = value
+                    .try_into()
+                    .map_err(|e| {
+                        format!("error converting supplied value for kind: {e}")
+                    });
+                self
+            }
+            pub fn late_reason<T>(mut self, value: T) -> Self
+            where
+                T: ::std::convert::TryInto<::std::option::Option<::std::string::String>>,
+                T::Error: ::std::fmt::Display,
+            {
+                self.late_reason = value
+                    .try_into()
+                    .map_err(|e| {
+                        format!("error converting supplied value for late_reason: {e}")
+                    });
+                self
+            }
+            pub fn message<T>(mut self, value: T) -> Self
+            where
+                T: ::std::convert::TryInto<
+                    ::std::option::Option<super::ActivityMessage>,
+                >,
+                T::Error: ::std::fmt::Display,
+            {
+                self.message = value
+                    .try_into()
+                    .map_err(|e| {
+                        format!("error converting supplied value for message: {e}")
+                    });
+                self
+            }
+            pub fn offer_status<T>(mut self, value: T) -> Self
+            where
+                T: ::std::convert::TryInto<::std::option::Option<::std::string::String>>,
+                T::Error: ::std::fmt::Display,
+            {
+                self.offer_status = value
+                    .try_into()
+                    .map_err(|e| {
+                        format!("error converting supplied value for offer_status: {e}")
+                    });
+                self
+            }
+            pub fn origin<T>(mut self, value: T) -> Self
+            where
+                T: ::std::convert::TryInto<::std::option::Option<::std::string::String>>,
+                T::Error: ::std::fmt::Display,
+            {
+                self.origin = value
+                    .try_into()
+                    .map_err(|e| {
+                        format!("error converting supplied value for origin: {e}")
+                    });
+                self
+            }
+            pub fn planned_at<T>(mut self, value: T) -> Self
+            where
+                T: ::std::convert::TryInto<
+                    ::std::option::Option<::chrono::DateTime<::chrono::offset::Utc>>,
+                >,
+                T::Error: ::std::fmt::Display,
+            {
+                self.planned_at = value
+                    .try_into()
+                    .map_err(|e| {
+                        format!("error converting supplied value for planned_at: {e}")
+                    });
+                self
+            }
+            pub fn platform<T>(mut self, value: T) -> Self
+            where
+                T: ::std::convert::TryInto<::std::option::Option<::std::string::String>>,
+                T::Error: ::std::fmt::Display,
+            {
+                self.platform = value
+                    .try_into()
+                    .map_err(|e| {
+                        format!("error converting supplied value for platform: {e}")
+                    });
+                self
+            }
+            pub fn price_change<T>(mut self, value: T) -> Self
+            where
+                T: ::std::convert::TryInto<
+                    ::std::option::Option<super::ActivityPriceChange>,
+                >,
+                T::Error: ::std::fmt::Display,
+            {
+                self.price_change = value
+                    .try_into()
+                    .map_err(|e| {
+                        format!("error converting supplied value for price_change: {e}")
+                    });
+                self
+            }
+            pub fn retrieval<T>(mut self, value: T) -> Self
+            where
+                T: ::std::convert::TryInto<
+                    ::std::option::Option<super::ActivityRetrieval>,
+                >,
+                T::Error: ::std::fmt::Display,
+            {
+                self.retrieval = value
+                    .try_into()
+                    .map_err(|e| {
+                        format!("error converting supplied value for retrieval: {e}")
+                    });
+                self
+            }
+            pub fn scenario<T>(mut self, value: T) -> Self
+            where
+                T: ::std::convert::TryInto<
+                    ::std::option::Option<super::ActivityScenario>,
+                >,
+                T::Error: ::std::fmt::Display,
+            {
+                self.scenario = value
+                    .try_into()
+                    .map_err(|e| {
+                        format!("error converting supplied value for scenario: {e}")
+                    });
+                self
+            }
+            pub fn status<T>(mut self, value: T) -> Self
+            where
+                T: ::std::convert::TryInto<::std::string::String>,
+                T::Error: ::std::fmt::Display,
+            {
+                self.status = value
+                    .try_into()
+                    .map_err(|e| {
+                        format!("error converting supplied value for status: {e}")
+                    });
+                self
+            }
+        }
+        impl ::std::convert::TryFrom<ActivityEvent> for super::ActivityEvent {
+            type Error = super::error::ConversionError;
+            fn try_from(
+                value: ActivityEvent,
+            ) -> ::std::result::Result<Self, super::error::ConversionError> {
+                Ok(Self {
+                    account_id: value.account_id?,
+                    as_draft: value.as_draft?,
+                    at: value.at?,
+                    blocked_until: value.blocked_until?,
+                    cancel_reason: value.cancel_reason?,
+                    failure: value.failure?,
+                    id: value.id?,
+                    item: value.item?,
+                    kind: value.kind?,
+                    late_reason: value.late_reason?,
+                    message: value.message?,
+                    offer_status: value.offer_status?,
+                    origin: value.origin?,
+                    planned_at: value.planned_at?,
+                    platform: value.platform?,
+                    price_change: value.price_change?,
+                    retrieval: value.retrieval?,
+                    scenario: value.scenario?,
+                    status: value.status?,
+                })
+            }
+        }
+        impl ::std::convert::From<super::ActivityEvent> for ActivityEvent {
+            fn from(value: super::ActivityEvent) -> Self {
+                Self {
+                    account_id: Ok(value.account_id),
+                    as_draft: Ok(value.as_draft),
+                    at: Ok(value.at),
+                    blocked_until: Ok(value.blocked_until),
+                    cancel_reason: Ok(value.cancel_reason),
+                    failure: Ok(value.failure),
+                    id: Ok(value.id),
+                    item: Ok(value.item),
+                    kind: Ok(value.kind),
+                    late_reason: Ok(value.late_reason),
+                    message: Ok(value.message),
+                    offer_status: Ok(value.offer_status),
+                    origin: Ok(value.origin),
+                    planned_at: Ok(value.planned_at),
+                    platform: Ok(value.platform),
+                    price_change: Ok(value.price_change),
+                    retrieval: Ok(value.retrieval),
+                    scenario: Ok(value.scenario),
+                    status: Ok(value.status),
+                }
+            }
+        }
+        #[derive(Clone, Debug)]
+        pub struct ActivityItem {
+            id: ::std::result::Result<i64, ::std::string::String>,
+            price: ::std::result::Result<
+                ::std::option::Option<super::Money>,
+                ::std::string::String,
+            >,
+            title: ::std::result::Result<::std::string::String, ::std::string::String>,
+        }
+        impl ::std::default::Default for ActivityItem {
+            fn default() -> Self {
+                Self {
+                    id: Err("no value supplied for id".to_string()),
+                    price: Ok(Default::default()),
+                    title: Err("no value supplied for title".to_string()),
+                }
+            }
+        }
+        impl ActivityItem {
+            pub fn id<T>(mut self, value: T) -> Self
+            where
+                T: ::std::convert::TryInto<i64>,
+                T::Error: ::std::fmt::Display,
+            {
+                self.id = value
+                    .try_into()
+                    .map_err(|e| format!("error converting supplied value for id: {e}"));
+                self
+            }
+            pub fn price<T>(mut self, value: T) -> Self
+            where
+                T: ::std::convert::TryInto<::std::option::Option<super::Money>>,
+                T::Error: ::std::fmt::Display,
+            {
+                self.price = value
+                    .try_into()
+                    .map_err(|e| {
+                        format!("error converting supplied value for price: {e}")
+                    });
+                self
+            }
+            pub fn title<T>(mut self, value: T) -> Self
+            where
+                T: ::std::convert::TryInto<::std::string::String>,
+                T::Error: ::std::fmt::Display,
+            {
+                self.title = value
+                    .try_into()
+                    .map_err(|e| {
+                        format!("error converting supplied value for title: {e}")
+                    });
+                self
+            }
+        }
+        impl ::std::convert::TryFrom<ActivityItem> for super::ActivityItem {
+            type Error = super::error::ConversionError;
+            fn try_from(
+                value: ActivityItem,
+            ) -> ::std::result::Result<Self, super::error::ConversionError> {
+                Ok(Self {
+                    id: value.id?,
+                    price: value.price?,
+                    title: value.title?,
+                })
+            }
+        }
+        impl ::std::convert::From<super::ActivityItem> for ActivityItem {
+            fn from(value: super::ActivityItem) -> Self {
+                Self {
+                    id: Ok(value.id),
+                    price: Ok(value.price),
+                    title: Ok(value.title),
+                }
+            }
+        }
+        #[derive(Clone, Debug)]
+        pub struct ActivityMessage {
+            buyer_login: ::std::result::Result<
+                ::std::option::Option<::std::string::String>,
+                ::std::string::String,
+            >,
+            conversation_id: ::std::result::Result<
+                ::std::option::Option<::uuid::Uuid>,
+                ::std::string::String,
+            >,
+            preview: ::std::result::Result<
+                ::std::option::Option<::std::string::String>,
+                ::std::string::String,
+            >,
+        }
+        impl ::std::default::Default for ActivityMessage {
+            fn default() -> Self {
+                Self {
+                    buyer_login: Ok(Default::default()),
+                    conversation_id: Ok(Default::default()),
+                    preview: Ok(Default::default()),
+                }
+            }
+        }
+        impl ActivityMessage {
+            pub fn buyer_login<T>(mut self, value: T) -> Self
+            where
+                T: ::std::convert::TryInto<::std::option::Option<::std::string::String>>,
+                T::Error: ::std::fmt::Display,
+            {
+                self.buyer_login = value
+                    .try_into()
+                    .map_err(|e| {
+                        format!("error converting supplied value for buyer_login: {e}")
+                    });
+                self
+            }
+            pub fn conversation_id<T>(mut self, value: T) -> Self
+            where
+                T: ::std::convert::TryInto<::std::option::Option<::uuid::Uuid>>,
+                T::Error: ::std::fmt::Display,
+            {
+                self.conversation_id = value
+                    .try_into()
+                    .map_err(|e| {
+                        format!(
+                            "error converting supplied value for conversation_id: {e}"
+                        )
+                    });
+                self
+            }
+            pub fn preview<T>(mut self, value: T) -> Self
+            where
+                T: ::std::convert::TryInto<::std::option::Option<::std::string::String>>,
+                T::Error: ::std::fmt::Display,
+            {
+                self.preview = value
+                    .try_into()
+                    .map_err(|e| {
+                        format!("error converting supplied value for preview: {e}")
+                    });
+                self
+            }
+        }
+        impl ::std::convert::TryFrom<ActivityMessage> for super::ActivityMessage {
+            type Error = super::error::ConversionError;
+            fn try_from(
+                value: ActivityMessage,
+            ) -> ::std::result::Result<Self, super::error::ConversionError> {
+                Ok(Self {
+                    buyer_login: value.buyer_login?,
+                    conversation_id: value.conversation_id?,
+                    preview: value.preview?,
+                })
+            }
+        }
+        impl ::std::convert::From<super::ActivityMessage> for ActivityMessage {
+            fn from(value: super::ActivityMessage) -> Self {
+                Self {
+                    buyer_login: Ok(value.buyer_login),
+                    conversation_id: Ok(value.conversation_id),
+                    preview: Ok(value.preview),
+                }
+            }
+        }
+        #[derive(Clone, Debug)]
+        pub struct ActivityPage {
+            data: ::std::result::Result<
+                ::std::vec::Vec<super::ActivityEvent>,
+                ::std::string::String,
+            >,
+            next_cursor: ::std::result::Result<
+                ::std::option::Option<::std::string::String>,
+                ::std::string::String,
+            >,
+        }
+        impl ::std::default::Default for ActivityPage {
+            fn default() -> Self {
+                Self {
+                    data: Err("no value supplied for data".to_string()),
+                    next_cursor: Ok(Default::default()),
+                }
+            }
+        }
+        impl ActivityPage {
+            pub fn data<T>(mut self, value: T) -> Self
+            where
+                T: ::std::convert::TryInto<::std::vec::Vec<super::ActivityEvent>>,
+                T::Error: ::std::fmt::Display,
+            {
+                self.data = value
+                    .try_into()
+                    .map_err(|e| {
+                        format!("error converting supplied value for data: {e}")
+                    });
+                self
+            }
+            pub fn next_cursor<T>(mut self, value: T) -> Self
+            where
+                T: ::std::convert::TryInto<::std::option::Option<::std::string::String>>,
+                T::Error: ::std::fmt::Display,
+            {
+                self.next_cursor = value
+                    .try_into()
+                    .map_err(|e| {
+                        format!("error converting supplied value for next_cursor: {e}")
+                    });
+                self
+            }
+        }
+        impl ::std::convert::TryFrom<ActivityPage> for super::ActivityPage {
+            type Error = super::error::ConversionError;
+            fn try_from(
+                value: ActivityPage,
+            ) -> ::std::result::Result<Self, super::error::ConversionError> {
+                Ok(Self {
+                    data: value.data?,
+                    next_cursor: value.next_cursor?,
+                })
+            }
+        }
+        impl ::std::convert::From<super::ActivityPage> for ActivityPage {
+            fn from(value: super::ActivityPage) -> Self {
+                Self {
+                    data: Ok(value.data),
+                    next_cursor: Ok(value.next_cursor),
+                }
+            }
+        }
+        #[derive(Clone, Debug)]
+        pub struct ActivityPriceChange {
+            from: ::std::result::Result<
+                ::std::option::Option<super::Money>,
+                ::std::string::String,
+            >,
+            to: ::std::result::Result<
+                ::std::option::Option<super::Money>,
+                ::std::string::String,
+            >,
+        }
+        impl ::std::default::Default for ActivityPriceChange {
+            fn default() -> Self {
+                Self {
+                    from: Ok(Default::default()),
+                    to: Ok(Default::default()),
+                }
+            }
+        }
+        impl ActivityPriceChange {
+            pub fn from<T>(mut self, value: T) -> Self
+            where
+                T: ::std::convert::TryInto<::std::option::Option<super::Money>>,
+                T::Error: ::std::fmt::Display,
+            {
+                self.from = value
+                    .try_into()
+                    .map_err(|e| {
+                        format!("error converting supplied value for from: {e}")
+                    });
+                self
+            }
+            pub fn to<T>(mut self, value: T) -> Self
+            where
+                T: ::std::convert::TryInto<::std::option::Option<super::Money>>,
+                T::Error: ::std::fmt::Display,
+            {
+                self.to = value
+                    .try_into()
+                    .map_err(|e| format!("error converting supplied value for to: {e}"));
+                self
+            }
+        }
+        impl ::std::convert::TryFrom<ActivityPriceChange>
+        for super::ActivityPriceChange {
+            type Error = super::error::ConversionError;
+            fn try_from(
+                value: ActivityPriceChange,
+            ) -> ::std::result::Result<Self, super::error::ConversionError> {
+                Ok(Self {
+                    from: value.from?,
+                    to: value.to?,
+                })
+            }
+        }
+        impl ::std::convert::From<super::ActivityPriceChange> for ActivityPriceChange {
+            fn from(value: super::ActivityPriceChange) -> Self {
+                Self {
+                    from: Ok(value.from),
+                    to: Ok(value.to),
+                }
+            }
+        }
+        #[derive(Clone, Debug)]
+        pub struct ActivityRetrieval {
+            fetched_count: ::std::result::Result<i64, ::std::string::String>,
+            processed_count: ::std::result::Result<i64, ::std::string::String>,
+        }
+        impl ::std::default::Default for ActivityRetrieval {
+            fn default() -> Self {
+                Self {
+                    fetched_count: Err(
+                        "no value supplied for fetched_count".to_string(),
+                    ),
+                    processed_count: Err(
+                        "no value supplied for processed_count".to_string(),
+                    ),
+                }
+            }
+        }
+        impl ActivityRetrieval {
+            pub fn fetched_count<T>(mut self, value: T) -> Self
+            where
+                T: ::std::convert::TryInto<i64>,
+                T::Error: ::std::fmt::Display,
+            {
+                self.fetched_count = value
+                    .try_into()
+                    .map_err(|e| {
+                        format!("error converting supplied value for fetched_count: {e}")
+                    });
+                self
+            }
+            pub fn processed_count<T>(mut self, value: T) -> Self
+            where
+                T: ::std::convert::TryInto<i64>,
+                T::Error: ::std::fmt::Display,
+            {
+                self.processed_count = value
+                    .try_into()
+                    .map_err(|e| {
+                        format!(
+                            "error converting supplied value for processed_count: {e}"
+                        )
+                    });
+                self
+            }
+        }
+        impl ::std::convert::TryFrom<ActivityRetrieval> for super::ActivityRetrieval {
+            type Error = super::error::ConversionError;
+            fn try_from(
+                value: ActivityRetrieval,
+            ) -> ::std::result::Result<Self, super::error::ConversionError> {
+                Ok(Self {
+                    fetched_count: value.fetched_count?,
+                    processed_count: value.processed_count?,
+                })
+            }
+        }
+        impl ::std::convert::From<super::ActivityRetrieval> for ActivityRetrieval {
+            fn from(value: super::ActivityRetrieval) -> Self {
+                Self {
+                    fetched_count: Ok(value.fetched_count),
+                    processed_count: Ok(value.processed_count),
+                }
+            }
+        }
+        #[derive(Clone, Debug)]
+        pub struct ActivityScenario {
+            id: ::std::result::Result<::uuid::Uuid, ::std::string::String>,
+            name: ::std::result::Result<::std::string::String, ::std::string::String>,
+        }
+        impl ::std::default::Default for ActivityScenario {
+            fn default() -> Self {
+                Self {
+                    id: Err("no value supplied for id".to_string()),
+                    name: Err("no value supplied for name".to_string()),
+                }
+            }
+        }
+        impl ActivityScenario {
+            pub fn id<T>(mut self, value: T) -> Self
+            where
+                T: ::std::convert::TryInto<::uuid::Uuid>,
+                T::Error: ::std::fmt::Display,
+            {
+                self.id = value
+                    .try_into()
+                    .map_err(|e| format!("error converting supplied value for id: {e}"));
+                self
+            }
+            pub fn name<T>(mut self, value: T) -> Self
+            where
+                T: ::std::convert::TryInto<::std::string::String>,
+                T::Error: ::std::fmt::Display,
+            {
+                self.name = value
+                    .try_into()
+                    .map_err(|e| {
+                        format!("error converting supplied value for name: {e}")
+                    });
+                self
+            }
+        }
+        impl ::std::convert::TryFrom<ActivityScenario> for super::ActivityScenario {
+            type Error = super::error::ConversionError;
+            fn try_from(
+                value: ActivityScenario,
+            ) -> ::std::result::Result<Self, super::error::ConversionError> {
+                Ok(Self {
+                    id: value.id?,
+                    name: value.name?,
+                })
+            }
+        }
+        impl ::std::convert::From<super::ActivityScenario> for ActivityScenario {
+            fn from(value: super::ActivityScenario) -> Self {
+                Self {
+                    id: Ok(value.id),
+                    name: Ok(value.name),
+                }
+            }
+        }
+        #[derive(Clone, Debug)]
+        pub struct AiAnalysisSettings {
+            description_examples: ::std::result::Result<
+                ::std::vec::Vec<::std::string::String>,
+                ::std::string::String,
+            >,
+            examples_source: ::std::result::Result<
+                ::std::string::String,
+                ::std::string::String,
+            >,
+            instructions: ::std::result::Result<
+                ::std::string::String,
+                ::std::string::String,
+            >,
+            leboncoin_short_description: ::std::result::Result<
+                bool,
+                ::std::string::String,
+            >,
+            title_examples: ::std::result::Result<
+                ::std::vec::Vec<::std::string::String>,
+                ::std::string::String,
+            >,
+        }
+        impl ::std::default::Default for AiAnalysisSettings {
+            fn default() -> Self {
+                Self {
+                    description_examples: Err(
+                        "no value supplied for description_examples".to_string(),
+                    ),
+                    examples_source: Err(
+                        "no value supplied for examples_source".to_string(),
+                    ),
+                    instructions: Err("no value supplied for instructions".to_string()),
+                    leboncoin_short_description: Err(
+                        "no value supplied for leboncoin_short_description".to_string(),
+                    ),
+                    title_examples: Err(
+                        "no value supplied for title_examples".to_string(),
+                    ),
+                }
+            }
+        }
+        impl AiAnalysisSettings {
+            pub fn description_examples<T>(mut self, value: T) -> Self
+            where
+                T: ::std::convert::TryInto<::std::vec::Vec<::std::string::String>>,
+                T::Error: ::std::fmt::Display,
+            {
+                self.description_examples = value
+                    .try_into()
+                    .map_err(|e| {
+                        format!(
+                            "error converting supplied value for description_examples: {e}"
+                        )
+                    });
+                self
+            }
+            pub fn examples_source<T>(mut self, value: T) -> Self
+            where
+                T: ::std::convert::TryInto<::std::string::String>,
+                T::Error: ::std::fmt::Display,
+            {
+                self.examples_source = value
+                    .try_into()
+                    .map_err(|e| {
+                        format!(
+                            "error converting supplied value for examples_source: {e}"
+                        )
+                    });
+                self
+            }
+            pub fn instructions<T>(mut self, value: T) -> Self
+            where
+                T: ::std::convert::TryInto<::std::string::String>,
+                T::Error: ::std::fmt::Display,
+            {
+                self.instructions = value
+                    .try_into()
+                    .map_err(|e| {
+                        format!("error converting supplied value for instructions: {e}")
+                    });
+                self
+            }
+            pub fn leboncoin_short_description<T>(mut self, value: T) -> Self
+            where
+                T: ::std::convert::TryInto<bool>,
+                T::Error: ::std::fmt::Display,
+            {
+                self.leboncoin_short_description = value
+                    .try_into()
+                    .map_err(|e| {
+                        format!(
+                            "error converting supplied value for leboncoin_short_description: {e}"
+                        )
+                    });
+                self
+            }
+            pub fn title_examples<T>(mut self, value: T) -> Self
+            where
+                T: ::std::convert::TryInto<::std::vec::Vec<::std::string::String>>,
+                T::Error: ::std::fmt::Display,
+            {
+                self.title_examples = value
+                    .try_into()
+                    .map_err(|e| {
+                        format!(
+                            "error converting supplied value for title_examples: {e}"
+                        )
+                    });
+                self
+            }
+        }
+        impl ::std::convert::TryFrom<AiAnalysisSettings> for super::AiAnalysisSettings {
+            type Error = super::error::ConversionError;
+            fn try_from(
+                value: AiAnalysisSettings,
+            ) -> ::std::result::Result<Self, super::error::ConversionError> {
+                Ok(Self {
+                    description_examples: value.description_examples?,
+                    examples_source: value.examples_source?,
+                    instructions: value.instructions?,
+                    leboncoin_short_description: value.leboncoin_short_description?,
+                    title_examples: value.title_examples?,
+                })
+            }
+        }
+        impl ::std::convert::From<super::AiAnalysisSettings> for AiAnalysisSettings {
+            fn from(value: super::AiAnalysisSettings) -> Self {
+                Self {
+                    description_examples: Ok(value.description_examples),
+                    examples_source: Ok(value.examples_source),
+                    instructions: Ok(value.instructions),
+                    leboncoin_short_description: Ok(value.leboncoin_short_description),
+                    title_examples: Ok(value.title_examples),
+                }
+            }
+        }
+        #[derive(Clone, Debug)]
+        pub struct AiAnalysisSettingsUpdateRequest {
+            description_examples: ::std::result::Result<
+                ::std::vec::Vec<::std::string::String>,
+                ::std::string::String,
+            >,
+            examples_source: ::std::result::Result<
+                ::std::string::String,
+                ::std::string::String,
+            >,
+            instructions: ::std::result::Result<
+                ::std::string::String,
+                ::std::string::String,
+            >,
+            leboncoin_short_description: ::std::result::Result<
+                ::std::option::Option<bool>,
+                ::std::string::String,
+            >,
+            title_examples: ::std::result::Result<
+                ::std::vec::Vec<::std::string::String>,
+                ::std::string::String,
+            >,
+        }
+        impl ::std::default::Default for AiAnalysisSettingsUpdateRequest {
+            fn default() -> Self {
+                Self {
+                    description_examples: Ok(Default::default()),
+                    examples_source: Err(
+                        "no value supplied for examples_source".to_string(),
+                    ),
+                    instructions: Err("no value supplied for instructions".to_string()),
+                    leboncoin_short_description: Ok(Default::default()),
+                    title_examples: Ok(Default::default()),
+                }
+            }
+        }
+        impl AiAnalysisSettingsUpdateRequest {
+            pub fn description_examples<T>(mut self, value: T) -> Self
+            where
+                T: ::std::convert::TryInto<::std::vec::Vec<::std::string::String>>,
+                T::Error: ::std::fmt::Display,
+            {
+                self.description_examples = value
+                    .try_into()
+                    .map_err(|e| {
+                        format!(
+                            "error converting supplied value for description_examples: {e}"
+                        )
+                    });
+                self
+            }
+            pub fn examples_source<T>(mut self, value: T) -> Self
+            where
+                T: ::std::convert::TryInto<::std::string::String>,
+                T::Error: ::std::fmt::Display,
+            {
+                self.examples_source = value
+                    .try_into()
+                    .map_err(|e| {
+                        format!(
+                            "error converting supplied value for examples_source: {e}"
+                        )
+                    });
+                self
+            }
+            pub fn instructions<T>(mut self, value: T) -> Self
+            where
+                T: ::std::convert::TryInto<::std::string::String>,
+                T::Error: ::std::fmt::Display,
+            {
+                self.instructions = value
+                    .try_into()
+                    .map_err(|e| {
+                        format!("error converting supplied value for instructions: {e}")
+                    });
+                self
+            }
+            pub fn leboncoin_short_description<T>(mut self, value: T) -> Self
+            where
+                T: ::std::convert::TryInto<::std::option::Option<bool>>,
+                T::Error: ::std::fmt::Display,
+            {
+                self.leboncoin_short_description = value
+                    .try_into()
+                    .map_err(|e| {
+                        format!(
+                            "error converting supplied value for leboncoin_short_description: {e}"
+                        )
+                    });
+                self
+            }
+            pub fn title_examples<T>(mut self, value: T) -> Self
+            where
+                T: ::std::convert::TryInto<::std::vec::Vec<::std::string::String>>,
+                T::Error: ::std::fmt::Display,
+            {
+                self.title_examples = value
+                    .try_into()
+                    .map_err(|e| {
+                        format!(
+                            "error converting supplied value for title_examples: {e}"
+                        )
+                    });
+                self
+            }
+        }
+        impl ::std::convert::TryFrom<AiAnalysisSettingsUpdateRequest>
+        for super::AiAnalysisSettingsUpdateRequest {
+            type Error = super::error::ConversionError;
+            fn try_from(
+                value: AiAnalysisSettingsUpdateRequest,
+            ) -> ::std::result::Result<Self, super::error::ConversionError> {
+                Ok(Self {
+                    description_examples: value.description_examples?,
+                    examples_source: value.examples_source?,
+                    instructions: value.instructions?,
+                    leboncoin_short_description: value.leboncoin_short_description?,
+                    title_examples: value.title_examples?,
+                })
+            }
+        }
+        impl ::std::convert::From<super::AiAnalysisSettingsUpdateRequest>
+        for AiAnalysisSettingsUpdateRequest {
+            fn from(value: super::AiAnalysisSettingsUpdateRequest) -> Self {
+                Self {
+                    description_examples: Ok(value.description_examples),
+                    examples_source: Ok(value.examples_source),
+                    instructions: Ok(value.instructions),
+                    leboncoin_short_description: Ok(value.leboncoin_short_description),
+                    title_examples: Ok(value.title_examples),
+                }
+            }
+        }
+        #[derive(Clone, Debug)]
+        pub struct AiPhoto {
+            ai_generated: ::std::result::Result<bool, ::std::string::String>,
+            background_id: ::std::result::Result<
+                ::std::option::Option<::std::string::String>,
+                ::std::string::String,
+            >,
+            closed_at: ::std::result::Result<
+                ::std::option::Option<::chrono::DateTime<::chrono::offset::Utc>>,
+                ::std::string::String,
+            >,
+            condition_checked: ::std::result::Result<bool, ::std::string::String>,
+            created_at: ::std::result::Result<
+                ::chrono::DateTime<::chrono::offset::Utc>,
+                ::std::string::String,
+            >,
+            credits: ::std::result::Result<i64, ::std::string::String>,
+            failure_reason: ::std::result::Result<
+                ::std::option::Option<::std::string::String>,
+                ::std::string::String,
+            >,
+            id: ::std::result::Result<::uuid::Uuid, ::std::string::String>,
+            instructions: ::std::result::Result<
+                ::std::option::Option<::std::string::String>,
+                ::std::string::String,
+            >,
+            item_id: ::std::result::Result<
+                ::std::option::Option<i64>,
+                ::std::string::String,
+            >,
+            photo: ::std::result::Result<
+                ::std::option::Option<super::File>,
+                ::std::string::String,
+            >,
+            source_file_id: ::std::result::Result<::uuid::Uuid, ::std::string::String>,
+            status: ::std::result::Result<::std::string::String, ::std::string::String>,
+            type_: ::std::result::Result<::std::string::String, ::std::string::String>,
+        }
+        impl ::std::default::Default for AiPhoto {
+            fn default() -> Self {
+                Self {
+                    ai_generated: Err("no value supplied for ai_generated".to_string()),
+                    background_id: Ok(Default::default()),
+                    closed_at: Ok(Default::default()),
+                    condition_checked: Err(
+                        "no value supplied for condition_checked".to_string(),
+                    ),
+                    created_at: Err("no value supplied for created_at".to_string()),
+                    credits: Err("no value supplied for credits".to_string()),
+                    failure_reason: Ok(Default::default()),
+                    id: Err("no value supplied for id".to_string()),
+                    instructions: Ok(Default::default()),
+                    item_id: Ok(Default::default()),
+                    photo: Ok(Default::default()),
+                    source_file_id: Err(
+                        "no value supplied for source_file_id".to_string(),
+                    ),
+                    status: Err("no value supplied for status".to_string()),
+                    type_: Err("no value supplied for type_".to_string()),
+                }
+            }
+        }
+        impl AiPhoto {
+            pub fn ai_generated<T>(mut self, value: T) -> Self
+            where
+                T: ::std::convert::TryInto<bool>,
+                T::Error: ::std::fmt::Display,
+            {
+                self.ai_generated = value
+                    .try_into()
+                    .map_err(|e| {
+                        format!("error converting supplied value for ai_generated: {e}")
+                    });
+                self
+            }
+            pub fn background_id<T>(mut self, value: T) -> Self
+            where
+                T: ::std::convert::TryInto<::std::option::Option<::std::string::String>>,
+                T::Error: ::std::fmt::Display,
+            {
+                self.background_id = value
+                    .try_into()
+                    .map_err(|e| {
+                        format!("error converting supplied value for background_id: {e}")
+                    });
+                self
+            }
+            pub fn closed_at<T>(mut self, value: T) -> Self
+            where
+                T: ::std::convert::TryInto<
+                    ::std::option::Option<::chrono::DateTime<::chrono::offset::Utc>>,
+                >,
+                T::Error: ::std::fmt::Display,
+            {
+                self.closed_at = value
+                    .try_into()
+                    .map_err(|e| {
+                        format!("error converting supplied value for closed_at: {e}")
+                    });
+                self
+            }
+            pub fn condition_checked<T>(mut self, value: T) -> Self
+            where
+                T: ::std::convert::TryInto<bool>,
+                T::Error: ::std::fmt::Display,
+            {
+                self.condition_checked = value
+                    .try_into()
+                    .map_err(|e| {
+                        format!(
+                            "error converting supplied value for condition_checked: {e}"
+                        )
+                    });
+                self
+            }
+            pub fn created_at<T>(mut self, value: T) -> Self
+            where
+                T: ::std::convert::TryInto<::chrono::DateTime<::chrono::offset::Utc>>,
+                T::Error: ::std::fmt::Display,
+            {
+                self.created_at = value
+                    .try_into()
+                    .map_err(|e| {
+                        format!("error converting supplied value for created_at: {e}")
+                    });
+                self
+            }
+            pub fn credits<T>(mut self, value: T) -> Self
+            where
+                T: ::std::convert::TryInto<i64>,
+                T::Error: ::std::fmt::Display,
+            {
+                self.credits = value
+                    .try_into()
+                    .map_err(|e| {
+                        format!("error converting supplied value for credits: {e}")
+                    });
+                self
+            }
+            pub fn failure_reason<T>(mut self, value: T) -> Self
+            where
+                T: ::std::convert::TryInto<::std::option::Option<::std::string::String>>,
+                T::Error: ::std::fmt::Display,
+            {
+                self.failure_reason = value
+                    .try_into()
+                    .map_err(|e| {
+                        format!(
+                            "error converting supplied value for failure_reason: {e}"
+                        )
+                    });
+                self
+            }
+            pub fn id<T>(mut self, value: T) -> Self
+            where
+                T: ::std::convert::TryInto<::uuid::Uuid>,
+                T::Error: ::std::fmt::Display,
+            {
+                self.id = value
+                    .try_into()
+                    .map_err(|e| format!("error converting supplied value for id: {e}"));
+                self
+            }
+            pub fn instructions<T>(mut self, value: T) -> Self
+            where
+                T: ::std::convert::TryInto<::std::option::Option<::std::string::String>>,
+                T::Error: ::std::fmt::Display,
+            {
+                self.instructions = value
+                    .try_into()
+                    .map_err(|e| {
+                        format!("error converting supplied value for instructions: {e}")
+                    });
+                self
+            }
+            pub fn item_id<T>(mut self, value: T) -> Self
+            where
+                T: ::std::convert::TryInto<::std::option::Option<i64>>,
+                T::Error: ::std::fmt::Display,
+            {
+                self.item_id = value
+                    .try_into()
+                    .map_err(|e| {
+                        format!("error converting supplied value for item_id: {e}")
+                    });
+                self
+            }
+            pub fn photo<T>(mut self, value: T) -> Self
+            where
+                T: ::std::convert::TryInto<::std::option::Option<super::File>>,
+                T::Error: ::std::fmt::Display,
+            {
+                self.photo = value
+                    .try_into()
+                    .map_err(|e| {
+                        format!("error converting supplied value for photo: {e}")
+                    });
+                self
+            }
+            pub fn source_file_id<T>(mut self, value: T) -> Self
+            where
+                T: ::std::convert::TryInto<::uuid::Uuid>,
+                T::Error: ::std::fmt::Display,
+            {
+                self.source_file_id = value
+                    .try_into()
+                    .map_err(|e| {
+                        format!(
+                            "error converting supplied value for source_file_id: {e}"
+                        )
+                    });
+                self
+            }
+            pub fn status<T>(mut self, value: T) -> Self
+            where
+                T: ::std::convert::TryInto<::std::string::String>,
+                T::Error: ::std::fmt::Display,
+            {
+                self.status = value
+                    .try_into()
+                    .map_err(|e| {
+                        format!("error converting supplied value for status: {e}")
+                    });
+                self
+            }
+            pub fn type_<T>(mut self, value: T) -> Self
+            where
+                T: ::std::convert::TryInto<::std::string::String>,
+                T::Error: ::std::fmt::Display,
+            {
+                self.type_ = value
+                    .try_into()
+                    .map_err(|e| {
+                        format!("error converting supplied value for type_: {e}")
+                    });
+                self
+            }
+        }
+        impl ::std::convert::TryFrom<AiPhoto> for super::AiPhoto {
+            type Error = super::error::ConversionError;
+            fn try_from(
+                value: AiPhoto,
+            ) -> ::std::result::Result<Self, super::error::ConversionError> {
+                Ok(Self {
+                    ai_generated: value.ai_generated?,
+                    background_id: value.background_id?,
+                    closed_at: value.closed_at?,
+                    condition_checked: value.condition_checked?,
+                    created_at: value.created_at?,
+                    credits: value.credits?,
+                    failure_reason: value.failure_reason?,
+                    id: value.id?,
+                    instructions: value.instructions?,
+                    item_id: value.item_id?,
+                    photo: value.photo?,
+                    source_file_id: value.source_file_id?,
+                    status: value.status?,
+                    type_: value.type_?,
+                })
+            }
+        }
+        impl ::std::convert::From<super::AiPhoto> for AiPhoto {
+            fn from(value: super::AiPhoto) -> Self {
+                Self {
+                    ai_generated: Ok(value.ai_generated),
+                    background_id: Ok(value.background_id),
+                    closed_at: Ok(value.closed_at),
+                    condition_checked: Ok(value.condition_checked),
+                    created_at: Ok(value.created_at),
+                    credits: Ok(value.credits),
+                    failure_reason: Ok(value.failure_reason),
+                    id: Ok(value.id),
+                    instructions: Ok(value.instructions),
+                    item_id: Ok(value.item_id),
+                    photo: Ok(value.photo),
+                    source_file_id: Ok(value.source_file_id),
+                    status: Ok(value.status),
+                    type_: Ok(value.type_),
+                }
+            }
+        }
+        #[derive(Clone, Debug)]
+        pub struct AiPhotoCreateRequest {
+            background_id: ::std::result::Result<
+                ::std::option::Option<::std::string::String>,
+                ::std::string::String,
+            >,
+            instructions: ::std::result::Result<
+                ::std::option::Option<::std::string::String>,
+                ::std::string::String,
+            >,
+            item_id: ::std::result::Result<i64, ::std::string::String>,
+            request_id: ::std::result::Result<
+                ::std::option::Option<::uuid::Uuid>,
+                ::std::string::String,
+            >,
+            source_file_id: ::std::result::Result<::uuid::Uuid, ::std::string::String>,
+            type_: ::std::result::Result<::std::string::String, ::std::string::String>,
+        }
+        impl ::std::default::Default for AiPhotoCreateRequest {
+            fn default() -> Self {
+                Self {
+                    background_id: Ok(Default::default()),
+                    instructions: Ok(Default::default()),
+                    item_id: Err("no value supplied for item_id".to_string()),
+                    request_id: Ok(Default::default()),
+                    source_file_id: Err(
+                        "no value supplied for source_file_id".to_string(),
+                    ),
+                    type_: Err("no value supplied for type_".to_string()),
+                }
+            }
+        }
+        impl AiPhotoCreateRequest {
+            pub fn background_id<T>(mut self, value: T) -> Self
+            where
+                T: ::std::convert::TryInto<::std::option::Option<::std::string::String>>,
+                T::Error: ::std::fmt::Display,
+            {
+                self.background_id = value
+                    .try_into()
+                    .map_err(|e| {
+                        format!("error converting supplied value for background_id: {e}")
+                    });
+                self
+            }
+            pub fn instructions<T>(mut self, value: T) -> Self
+            where
+                T: ::std::convert::TryInto<::std::option::Option<::std::string::String>>,
+                T::Error: ::std::fmt::Display,
+            {
+                self.instructions = value
+                    .try_into()
+                    .map_err(|e| {
+                        format!("error converting supplied value for instructions: {e}")
+                    });
+                self
+            }
+            pub fn item_id<T>(mut self, value: T) -> Self
+            where
+                T: ::std::convert::TryInto<i64>,
+                T::Error: ::std::fmt::Display,
+            {
+                self.item_id = value
+                    .try_into()
+                    .map_err(|e| {
+                        format!("error converting supplied value for item_id: {e}")
+                    });
+                self
+            }
+            pub fn request_id<T>(mut self, value: T) -> Self
+            where
+                T: ::std::convert::TryInto<::std::option::Option<::uuid::Uuid>>,
+                T::Error: ::std::fmt::Display,
+            {
+                self.request_id = value
+                    .try_into()
+                    .map_err(|e| {
+                        format!("error converting supplied value for request_id: {e}")
+                    });
+                self
+            }
+            pub fn source_file_id<T>(mut self, value: T) -> Self
+            where
+                T: ::std::convert::TryInto<::uuid::Uuid>,
+                T::Error: ::std::fmt::Display,
+            {
+                self.source_file_id = value
+                    .try_into()
+                    .map_err(|e| {
+                        format!(
+                            "error converting supplied value for source_file_id: {e}"
+                        )
+                    });
+                self
+            }
+            pub fn type_<T>(mut self, value: T) -> Self
+            where
+                T: ::std::convert::TryInto<::std::string::String>,
+                T::Error: ::std::fmt::Display,
+            {
+                self.type_ = value
+                    .try_into()
+                    .map_err(|e| {
+                        format!("error converting supplied value for type_: {e}")
+                    });
+                self
+            }
+        }
+        impl ::std::convert::TryFrom<AiPhotoCreateRequest>
+        for super::AiPhotoCreateRequest {
+            type Error = super::error::ConversionError;
+            fn try_from(
+                value: AiPhotoCreateRequest,
+            ) -> ::std::result::Result<Self, super::error::ConversionError> {
+                Ok(Self {
+                    background_id: value.background_id?,
+                    instructions: value.instructions?,
+                    item_id: value.item_id?,
+                    request_id: value.request_id?,
+                    source_file_id: value.source_file_id?,
+                    type_: value.type_?,
+                })
+            }
+        }
+        impl ::std::convert::From<super::AiPhotoCreateRequest> for AiPhotoCreateRequest {
+            fn from(value: super::AiPhotoCreateRequest) -> Self {
+                Self {
+                    background_id: Ok(value.background_id),
+                    instructions: Ok(value.instructions),
+                    item_id: Ok(value.item_id),
+                    request_id: Ok(value.request_id),
+                    source_file_id: Ok(value.source_file_id),
+                    type_: Ok(value.type_),
+                }
+            }
+        }
+        #[derive(Clone, Debug)]
+        pub struct AiPhotoOffer {
+            consent_given: ::std::result::Result<bool, ::std::string::String>,
+            types: ::std::result::Result<
+                ::std::vec::Vec<super::AiPhotoTypeOffer>,
+                ::std::string::String,
+            >,
+        }
+        impl ::std::default::Default for AiPhotoOffer {
+            fn default() -> Self {
+                Self {
+                    consent_given: Err(
+                        "no value supplied for consent_given".to_string(),
+                    ),
+                    types: Err("no value supplied for types".to_string()),
+                }
+            }
+        }
+        impl AiPhotoOffer {
+            pub fn consent_given<T>(mut self, value: T) -> Self
+            where
+                T: ::std::convert::TryInto<bool>,
+                T::Error: ::std::fmt::Display,
+            {
+                self.consent_given = value
+                    .try_into()
+                    .map_err(|e| {
+                        format!("error converting supplied value for consent_given: {e}")
+                    });
+                self
+            }
+            pub fn types<T>(mut self, value: T) -> Self
+            where
+                T: ::std::convert::TryInto<::std::vec::Vec<super::AiPhotoTypeOffer>>,
+                T::Error: ::std::fmt::Display,
+            {
+                self.types = value
+                    .try_into()
+                    .map_err(|e| {
+                        format!("error converting supplied value for types: {e}")
+                    });
+                self
+            }
+        }
+        impl ::std::convert::TryFrom<AiPhotoOffer> for super::AiPhotoOffer {
+            type Error = super::error::ConversionError;
+            fn try_from(
+                value: AiPhotoOffer,
+            ) -> ::std::result::Result<Self, super::error::ConversionError> {
+                Ok(Self {
+                    consent_given: value.consent_given?,
+                    types: value.types?,
+                })
+            }
+        }
+        impl ::std::convert::From<super::AiPhotoOffer> for AiPhotoOffer {
+            fn from(value: super::AiPhotoOffer) -> Self {
+                Self {
+                    consent_given: Ok(value.consent_given),
+                    types: Ok(value.types),
+                }
+            }
+        }
+        #[derive(Clone, Debug)]
+        pub struct AiPhotoPage {
+            data: ::std::result::Result<
+                ::std::vec::Vec<super::AiPhoto>,
+                ::std::string::String,
+            >,
+            next_cursor: ::std::result::Result<
+                ::std::option::Option<::std::string::String>,
+                ::std::string::String,
+            >,
+        }
+        impl ::std::default::Default for AiPhotoPage {
+            fn default() -> Self {
+                Self {
+                    data: Err("no value supplied for data".to_string()),
+                    next_cursor: Ok(Default::default()),
+                }
+            }
+        }
+        impl AiPhotoPage {
+            pub fn data<T>(mut self, value: T) -> Self
+            where
+                T: ::std::convert::TryInto<::std::vec::Vec<super::AiPhoto>>,
+                T::Error: ::std::fmt::Display,
+            {
+                self.data = value
+                    .try_into()
+                    .map_err(|e| {
+                        format!("error converting supplied value for data: {e}")
+                    });
+                self
+            }
+            pub fn next_cursor<T>(mut self, value: T) -> Self
+            where
+                T: ::std::convert::TryInto<::std::option::Option<::std::string::String>>,
+                T::Error: ::std::fmt::Display,
+            {
+                self.next_cursor = value
+                    .try_into()
+                    .map_err(|e| {
+                        format!("error converting supplied value for next_cursor: {e}")
+                    });
+                self
+            }
+        }
+        impl ::std::convert::TryFrom<AiPhotoPage> for super::AiPhotoPage {
+            type Error = super::error::ConversionError;
+            fn try_from(
+                value: AiPhotoPage,
+            ) -> ::std::result::Result<Self, super::error::ConversionError> {
+                Ok(Self {
+                    data: value.data?,
+                    next_cursor: value.next_cursor?,
+                })
+            }
+        }
+        impl ::std::convert::From<super::AiPhotoPage> for AiPhotoPage {
+            fn from(value: super::AiPhotoPage) -> Self {
+                Self {
+                    data: Ok(value.data),
+                    next_cursor: Ok(value.next_cursor),
+                }
+            }
+        }
+        #[derive(Clone, Debug)]
+        pub struct AiPhotoTypeOffer {
+            ai_generated: ::std::result::Result<bool, ::std::string::String>,
+            available: ::std::result::Result<bool, ::std::string::String>,
+            credits: ::std::result::Result<i64, ::std::string::String>,
+            type_: ::std::result::Result<::std::string::String, ::std::string::String>,
+            worn: ::std::result::Result<bool, ::std::string::String>,
+        }
+        impl ::std::default::Default for AiPhotoTypeOffer {
+            fn default() -> Self {
+                Self {
+                    ai_generated: Err("no value supplied for ai_generated".to_string()),
+                    available: Err("no value supplied for available".to_string()),
+                    credits: Err("no value supplied for credits".to_string()),
+                    type_: Err("no value supplied for type_".to_string()),
+                    worn: Err("no value supplied for worn".to_string()),
+                }
+            }
+        }
+        impl AiPhotoTypeOffer {
+            pub fn ai_generated<T>(mut self, value: T) -> Self
+            where
+                T: ::std::convert::TryInto<bool>,
+                T::Error: ::std::fmt::Display,
+            {
+                self.ai_generated = value
+                    .try_into()
+                    .map_err(|e| {
+                        format!("error converting supplied value for ai_generated: {e}")
+                    });
+                self
+            }
+            pub fn available<T>(mut self, value: T) -> Self
+            where
+                T: ::std::convert::TryInto<bool>,
+                T::Error: ::std::fmt::Display,
+            {
+                self.available = value
+                    .try_into()
+                    .map_err(|e| {
+                        format!("error converting supplied value for available: {e}")
+                    });
+                self
+            }
+            pub fn credits<T>(mut self, value: T) -> Self
+            where
+                T: ::std::convert::TryInto<i64>,
+                T::Error: ::std::fmt::Display,
+            {
+                self.credits = value
+                    .try_into()
+                    .map_err(|e| {
+                        format!("error converting supplied value for credits: {e}")
+                    });
+                self
+            }
+            pub fn type_<T>(mut self, value: T) -> Self
+            where
+                T: ::std::convert::TryInto<::std::string::String>,
+                T::Error: ::std::fmt::Display,
+            {
+                self.type_ = value
+                    .try_into()
+                    .map_err(|e| {
+                        format!("error converting supplied value for type_: {e}")
+                    });
+                self
+            }
+            pub fn worn<T>(mut self, value: T) -> Self
+            where
+                T: ::std::convert::TryInto<bool>,
+                T::Error: ::std::fmt::Display,
+            {
+                self.worn = value
+                    .try_into()
+                    .map_err(|e| {
+                        format!("error converting supplied value for worn: {e}")
+                    });
+                self
+            }
+        }
+        impl ::std::convert::TryFrom<AiPhotoTypeOffer> for super::AiPhotoTypeOffer {
+            type Error = super::error::ConversionError;
+            fn try_from(
+                value: AiPhotoTypeOffer,
+            ) -> ::std::result::Result<Self, super::error::ConversionError> {
+                Ok(Self {
+                    ai_generated: value.ai_generated?,
+                    available: value.available?,
+                    credits: value.credits?,
+                    type_: value.type_?,
+                    worn: value.worn?,
+                })
+            }
+        }
+        impl ::std::convert::From<super::AiPhotoTypeOffer> for AiPhotoTypeOffer {
+            fn from(value: super::AiPhotoTypeOffer) -> Self {
+                Self {
+                    ai_generated: Ok(value.ai_generated),
+                    available: Ok(value.available),
+                    credits: Ok(value.credits),
+                    type_: Ok(value.type_),
+                    worn: Ok(value.worn),
+                }
+            }
+        }
+        #[derive(Clone, Debug)]
+        pub struct AiRepublicationBackground {
+            category: ::std::result::Result<
+                ::std::option::Option<::std::string::String>,
+                ::std::string::String,
+            >,
+            id: ::std::result::Result<::std::string::String, ::std::string::String>,
+            image_url: ::std::result::Result<
+                ::std::string::String,
+                ::std::string::String,
+            >,
+            name: ::std::result::Result<::std::string::String, ::std::string::String>,
+            thumbnail_url: ::std::result::Result<
+                ::std::option::Option<::std::string::String>,
+                ::std::string::String,
+            >,
+        }
+        impl ::std::default::Default for AiRepublicationBackground {
+            fn default() -> Self {
+                Self {
+                    category: Ok(Default::default()),
+                    id: Err("no value supplied for id".to_string()),
+                    image_url: Err("no value supplied for image_url".to_string()),
+                    name: Err("no value supplied for name".to_string()),
+                    thumbnail_url: Ok(Default::default()),
+                }
+            }
+        }
+        impl AiRepublicationBackground {
+            pub fn category<T>(mut self, value: T) -> Self
+            where
+                T: ::std::convert::TryInto<::std::option::Option<::std::string::String>>,
+                T::Error: ::std::fmt::Display,
+            {
+                self.category = value
+                    .try_into()
+                    .map_err(|e| {
+                        format!("error converting supplied value for category: {e}")
+                    });
+                self
+            }
+            pub fn id<T>(mut self, value: T) -> Self
+            where
+                T: ::std::convert::TryInto<::std::string::String>,
+                T::Error: ::std::fmt::Display,
+            {
+                self.id = value
+                    .try_into()
+                    .map_err(|e| format!("error converting supplied value for id: {e}"));
+                self
+            }
+            pub fn image_url<T>(mut self, value: T) -> Self
+            where
+                T: ::std::convert::TryInto<::std::string::String>,
+                T::Error: ::std::fmt::Display,
+            {
+                self.image_url = value
+                    .try_into()
+                    .map_err(|e| {
+                        format!("error converting supplied value for image_url: {e}")
+                    });
+                self
+            }
+            pub fn name<T>(mut self, value: T) -> Self
+            where
+                T: ::std::convert::TryInto<::std::string::String>,
+                T::Error: ::std::fmt::Display,
+            {
+                self.name = value
+                    .try_into()
+                    .map_err(|e| {
+                        format!("error converting supplied value for name: {e}")
+                    });
+                self
+            }
+            pub fn thumbnail_url<T>(mut self, value: T) -> Self
+            where
+                T: ::std::convert::TryInto<::std::option::Option<::std::string::String>>,
+                T::Error: ::std::fmt::Display,
+            {
+                self.thumbnail_url = value
+                    .try_into()
+                    .map_err(|e| {
+                        format!("error converting supplied value for thumbnail_url: {e}")
+                    });
+                self
+            }
+        }
+        impl ::std::convert::TryFrom<AiRepublicationBackground>
+        for super::AiRepublicationBackground {
+            type Error = super::error::ConversionError;
+            fn try_from(
+                value: AiRepublicationBackground,
+            ) -> ::std::result::Result<Self, super::error::ConversionError> {
+                Ok(Self {
+                    category: value.category?,
+                    id: value.id?,
+                    image_url: value.image_url?,
+                    name: value.name?,
+                    thumbnail_url: value.thumbnail_url?,
+                })
+            }
+        }
+        impl ::std::convert::From<super::AiRepublicationBackground>
+        for AiRepublicationBackground {
+            fn from(value: super::AiRepublicationBackground) -> Self {
+                Self {
+                    category: Ok(value.category),
+                    id: Ok(value.id),
+                    image_url: Ok(value.image_url),
+                    name: Ok(value.name),
+                    thumbnail_url: Ok(value.thumbnail_url),
+                }
+            }
+        }
+        #[derive(Clone, Debug)]
+        pub struct AiRepublicationBackgroundPage {
+            data: ::std::result::Result<
+                ::std::vec::Vec<super::AiRepublicationBackground>,
+                ::std::string::String,
+            >,
+            next_cursor: ::std::result::Result<
+                ::std::option::Option<::std::string::String>,
+                ::std::string::String,
+            >,
+        }
+        impl ::std::default::Default for AiRepublicationBackgroundPage {
+            fn default() -> Self {
+                Self {
+                    data: Err("no value supplied for data".to_string()),
+                    next_cursor: Ok(Default::default()),
+                }
+            }
+        }
+        impl AiRepublicationBackgroundPage {
+            pub fn data<T>(mut self, value: T) -> Self
+            where
+                T: ::std::convert::TryInto<
+                    ::std::vec::Vec<super::AiRepublicationBackground>,
+                >,
+                T::Error: ::std::fmt::Display,
+            {
+                self.data = value
+                    .try_into()
+                    .map_err(|e| {
+                        format!("error converting supplied value for data: {e}")
+                    });
+                self
+            }
+            pub fn next_cursor<T>(mut self, value: T) -> Self
+            where
+                T: ::std::convert::TryInto<::std::option::Option<::std::string::String>>,
+                T::Error: ::std::fmt::Display,
+            {
+                self.next_cursor = value
+                    .try_into()
+                    .map_err(|e| {
+                        format!("error converting supplied value for next_cursor: {e}")
+                    });
+                self
+            }
+        }
+        impl ::std::convert::TryFrom<AiRepublicationBackgroundPage>
+        for super::AiRepublicationBackgroundPage {
+            type Error = super::error::ConversionError;
+            fn try_from(
+                value: AiRepublicationBackgroundPage,
+            ) -> ::std::result::Result<Self, super::error::ConversionError> {
+                Ok(Self {
+                    data: value.data?,
+                    next_cursor: value.next_cursor?,
+                })
+            }
+        }
+        impl ::std::convert::From<super::AiRepublicationBackgroundPage>
+        for AiRepublicationBackgroundPage {
+            fn from(value: super::AiRepublicationBackgroundPage) -> Self {
+                Self {
+                    data: Ok(value.data),
+                    next_cursor: Ok(value.next_cursor),
+                }
+            }
+        }
+        #[derive(Clone, Debug)]
+        pub struct AnswerOfferRequest {
+            accept: ::std::result::Result<bool, ::std::string::String>,
+        }
+        impl ::std::default::Default for AnswerOfferRequest {
+            fn default() -> Self {
+                Self {
+                    accept: Err("no value supplied for accept".to_string()),
+                }
+            }
+        }
+        impl AnswerOfferRequest {
+            pub fn accept<T>(mut self, value: T) -> Self
+            where
+                T: ::std::convert::TryInto<bool>,
+                T::Error: ::std::fmt::Display,
+            {
+                self.accept = value
+                    .try_into()
+                    .map_err(|e| {
+                        format!("error converting supplied value for accept: {e}")
+                    });
+                self
+            }
+        }
+        impl ::std::convert::TryFrom<AnswerOfferRequest> for super::AnswerOfferRequest {
+            type Error = super::error::ConversionError;
+            fn try_from(
+                value: AnswerOfferRequest,
+            ) -> ::std::result::Result<Self, super::error::ConversionError> {
+                Ok(Self { accept: value.accept? })
+            }
+        }
+        impl ::std::convert::From<super::AnswerOfferRequest> for AnswerOfferRequest {
+            fn from(value: super::AnswerOfferRequest) -> Self {
+                Self { accept: Ok(value.accept) }
+            }
+        }
+        #[derive(Clone, Debug)]
         pub struct ApiError {
             code: ::std::result::Result<::std::string::String, ::std::string::String>,
             message: ::std::result::Result<::std::string::String, ::std::string::String>,
@@ -1965,6 +5571,161 @@ pub mod types {
                     message: Ok(value.message),
                     params: Ok(value.params),
                     request_id: Ok(value.request_id),
+                }
+            }
+        }
+        #[derive(Clone, Debug)]
+        pub struct CancelActionRequest {
+            account_ids: ::std::result::Result<
+                ::std::vec::Vec<::uuid::Uuid>,
+                ::std::string::String,
+            >,
+            action: ::std::result::Result<::std::string::String, ::std::string::String>,
+        }
+        impl ::std::default::Default for CancelActionRequest {
+            fn default() -> Self {
+                Self {
+                    account_ids: Err("no value supplied for account_ids".to_string()),
+                    action: Err("no value supplied for action".to_string()),
+                }
+            }
+        }
+        impl CancelActionRequest {
+            pub fn account_ids<T>(mut self, value: T) -> Self
+            where
+                T: ::std::convert::TryInto<::std::vec::Vec<::uuid::Uuid>>,
+                T::Error: ::std::fmt::Display,
+            {
+                self.account_ids = value
+                    .try_into()
+                    .map_err(|e| {
+                        format!("error converting supplied value for account_ids: {e}")
+                    });
+                self
+            }
+            pub fn action<T>(mut self, value: T) -> Self
+            where
+                T: ::std::convert::TryInto<::std::string::String>,
+                T::Error: ::std::fmt::Display,
+            {
+                self.action = value
+                    .try_into()
+                    .map_err(|e| {
+                        format!("error converting supplied value for action: {e}")
+                    });
+                self
+            }
+        }
+        impl ::std::convert::TryFrom<CancelActionRequest>
+        for super::CancelActionRequest {
+            type Error = super::error::ConversionError;
+            fn try_from(
+                value: CancelActionRequest,
+            ) -> ::std::result::Result<Self, super::error::ConversionError> {
+                Ok(Self {
+                    account_ids: value.account_ids?,
+                    action: value.action?,
+                })
+            }
+        }
+        impl ::std::convert::From<super::CancelActionRequest> for CancelActionRequest {
+            fn from(value: super::CancelActionRequest) -> Self {
+                Self {
+                    account_ids: Ok(value.account_ids),
+                    action: Ok(value.action),
+                }
+            }
+        }
+        #[derive(Clone, Debug)]
+        pub struct CanceledAction {
+            account_ids: ::std::result::Result<
+                ::std::vec::Vec<::uuid::Uuid>,
+                ::std::string::String,
+            >,
+            action: ::std::result::Result<::std::string::String, ::std::string::String>,
+            canceled: ::std::result::Result<i64, ::std::string::String>,
+            item_id: ::std::result::Result<i64, ::std::string::String>,
+        }
+        impl ::std::default::Default for CanceledAction {
+            fn default() -> Self {
+                Self {
+                    account_ids: Err("no value supplied for account_ids".to_string()),
+                    action: Err("no value supplied for action".to_string()),
+                    canceled: Err("no value supplied for canceled".to_string()),
+                    item_id: Err("no value supplied for item_id".to_string()),
+                }
+            }
+        }
+        impl CanceledAction {
+            pub fn account_ids<T>(mut self, value: T) -> Self
+            where
+                T: ::std::convert::TryInto<::std::vec::Vec<::uuid::Uuid>>,
+                T::Error: ::std::fmt::Display,
+            {
+                self.account_ids = value
+                    .try_into()
+                    .map_err(|e| {
+                        format!("error converting supplied value for account_ids: {e}")
+                    });
+                self
+            }
+            pub fn action<T>(mut self, value: T) -> Self
+            where
+                T: ::std::convert::TryInto<::std::string::String>,
+                T::Error: ::std::fmt::Display,
+            {
+                self.action = value
+                    .try_into()
+                    .map_err(|e| {
+                        format!("error converting supplied value for action: {e}")
+                    });
+                self
+            }
+            pub fn canceled<T>(mut self, value: T) -> Self
+            where
+                T: ::std::convert::TryInto<i64>,
+                T::Error: ::std::fmt::Display,
+            {
+                self.canceled = value
+                    .try_into()
+                    .map_err(|e| {
+                        format!("error converting supplied value for canceled: {e}")
+                    });
+                self
+            }
+            pub fn item_id<T>(mut self, value: T) -> Self
+            where
+                T: ::std::convert::TryInto<i64>,
+                T::Error: ::std::fmt::Display,
+            {
+                self.item_id = value
+                    .try_into()
+                    .map_err(|e| {
+                        format!("error converting supplied value for item_id: {e}")
+                    });
+                self
+            }
+        }
+        impl ::std::convert::TryFrom<CanceledAction> for super::CanceledAction {
+            type Error = super::error::ConversionError;
+            fn try_from(
+                value: CanceledAction,
+            ) -> ::std::result::Result<Self, super::error::ConversionError> {
+                Ok(Self {
+                    account_ids: value.account_ids?,
+                    action: value.action?,
+                    canceled: value.canceled?,
+                    item_id: value.item_id?,
+                })
+            }
+        }
+        impl ::std::convert::From<super::CanceledAction> for CanceledAction {
+            fn from(value: super::CanceledAction) -> Self {
+                Self {
+                    account_ids: Ok(value.account_ids),
+                    action: Ok(value.action),
+                    canceled: Ok(value.canceled),
+                    item_id: Ok(value.item_id),
                 }
             }
         }
@@ -3063,8 +6824,457 @@ pub mod types {
             }
         }
         #[derive(Clone, Debug)]
+        pub struct ClosetPromotion {
+            account_id: ::std::result::Result<::uuid::Uuid, ::std::string::String>,
+            active: ::std::result::Result<
+                ::std::option::Option<bool>,
+                ::std::string::String,
+            >,
+            auto: ::std::result::Result<bool, ::std::string::String>,
+            auto_allowed: ::std::result::Result<bool, ::std::string::String>,
+            auto_suspended_at: ::std::result::Result<
+                ::std::option::Option<::chrono::DateTime<::chrono::offset::Utc>>,
+                ::std::string::String,
+            >,
+            can_buy: ::std::result::Result<bool, ::std::string::String>,
+            ends_at: ::std::result::Result<
+                ::std::option::Option<::chrono::DateTime<::chrono::offset::Utc>>,
+                ::std::string::String,
+            >,
+            history: ::std::result::Result<
+                ::std::vec::Vec<super::ClosetPromotionRun>,
+                ::std::string::String,
+            >,
+            pending: ::std::result::Result<bool, ::std::string::String>,
+            read_at: ::std::result::Result<
+                ::std::option::Option<::chrono::DateTime<::chrono::offset::Utc>>,
+                ::std::string::String,
+            >,
+        }
+        impl ::std::default::Default for ClosetPromotion {
+            fn default() -> Self {
+                Self {
+                    account_id: Err("no value supplied for account_id".to_string()),
+                    active: Ok(Default::default()),
+                    auto: Err("no value supplied for auto".to_string()),
+                    auto_allowed: Err("no value supplied for auto_allowed".to_string()),
+                    auto_suspended_at: Ok(Default::default()),
+                    can_buy: Err("no value supplied for can_buy".to_string()),
+                    ends_at: Ok(Default::default()),
+                    history: Err("no value supplied for history".to_string()),
+                    pending: Err("no value supplied for pending".to_string()),
+                    read_at: Ok(Default::default()),
+                }
+            }
+        }
+        impl ClosetPromotion {
+            pub fn account_id<T>(mut self, value: T) -> Self
+            where
+                T: ::std::convert::TryInto<::uuid::Uuid>,
+                T::Error: ::std::fmt::Display,
+            {
+                self.account_id = value
+                    .try_into()
+                    .map_err(|e| {
+                        format!("error converting supplied value for account_id: {e}")
+                    });
+                self
+            }
+            pub fn active<T>(mut self, value: T) -> Self
+            where
+                T: ::std::convert::TryInto<::std::option::Option<bool>>,
+                T::Error: ::std::fmt::Display,
+            {
+                self.active = value
+                    .try_into()
+                    .map_err(|e| {
+                        format!("error converting supplied value for active: {e}")
+                    });
+                self
+            }
+            pub fn auto<T>(mut self, value: T) -> Self
+            where
+                T: ::std::convert::TryInto<bool>,
+                T::Error: ::std::fmt::Display,
+            {
+                self.auto = value
+                    .try_into()
+                    .map_err(|e| {
+                        format!("error converting supplied value for auto: {e}")
+                    });
+                self
+            }
+            pub fn auto_allowed<T>(mut self, value: T) -> Self
+            where
+                T: ::std::convert::TryInto<bool>,
+                T::Error: ::std::fmt::Display,
+            {
+                self.auto_allowed = value
+                    .try_into()
+                    .map_err(|e| {
+                        format!("error converting supplied value for auto_allowed: {e}")
+                    });
+                self
+            }
+            pub fn auto_suspended_at<T>(mut self, value: T) -> Self
+            where
+                T: ::std::convert::TryInto<
+                    ::std::option::Option<::chrono::DateTime<::chrono::offset::Utc>>,
+                >,
+                T::Error: ::std::fmt::Display,
+            {
+                self.auto_suspended_at = value
+                    .try_into()
+                    .map_err(|e| {
+                        format!(
+                            "error converting supplied value for auto_suspended_at: {e}"
+                        )
+                    });
+                self
+            }
+            pub fn can_buy<T>(mut self, value: T) -> Self
+            where
+                T: ::std::convert::TryInto<bool>,
+                T::Error: ::std::fmt::Display,
+            {
+                self.can_buy = value
+                    .try_into()
+                    .map_err(|e| {
+                        format!("error converting supplied value for can_buy: {e}")
+                    });
+                self
+            }
+            pub fn ends_at<T>(mut self, value: T) -> Self
+            where
+                T: ::std::convert::TryInto<
+                    ::std::option::Option<::chrono::DateTime<::chrono::offset::Utc>>,
+                >,
+                T::Error: ::std::fmt::Display,
+            {
+                self.ends_at = value
+                    .try_into()
+                    .map_err(|e| {
+                        format!("error converting supplied value for ends_at: {e}")
+                    });
+                self
+            }
+            pub fn history<T>(mut self, value: T) -> Self
+            where
+                T: ::std::convert::TryInto<::std::vec::Vec<super::ClosetPromotionRun>>,
+                T::Error: ::std::fmt::Display,
+            {
+                self.history = value
+                    .try_into()
+                    .map_err(|e| {
+                        format!("error converting supplied value for history: {e}")
+                    });
+                self
+            }
+            pub fn pending<T>(mut self, value: T) -> Self
+            where
+                T: ::std::convert::TryInto<bool>,
+                T::Error: ::std::fmt::Display,
+            {
+                self.pending = value
+                    .try_into()
+                    .map_err(|e| {
+                        format!("error converting supplied value for pending: {e}")
+                    });
+                self
+            }
+            pub fn read_at<T>(mut self, value: T) -> Self
+            where
+                T: ::std::convert::TryInto<
+                    ::std::option::Option<::chrono::DateTime<::chrono::offset::Utc>>,
+                >,
+                T::Error: ::std::fmt::Display,
+            {
+                self.read_at = value
+                    .try_into()
+                    .map_err(|e| {
+                        format!("error converting supplied value for read_at: {e}")
+                    });
+                self
+            }
+        }
+        impl ::std::convert::TryFrom<ClosetPromotion> for super::ClosetPromotion {
+            type Error = super::error::ConversionError;
+            fn try_from(
+                value: ClosetPromotion,
+            ) -> ::std::result::Result<Self, super::error::ConversionError> {
+                Ok(Self {
+                    account_id: value.account_id?,
+                    active: value.active?,
+                    auto: value.auto?,
+                    auto_allowed: value.auto_allowed?,
+                    auto_suspended_at: value.auto_suspended_at?,
+                    can_buy: value.can_buy?,
+                    ends_at: value.ends_at?,
+                    history: value.history?,
+                    pending: value.pending?,
+                    read_at: value.read_at?,
+                })
+            }
+        }
+        impl ::std::convert::From<super::ClosetPromotion> for ClosetPromotion {
+            fn from(value: super::ClosetPromotion) -> Self {
+                Self {
+                    account_id: Ok(value.account_id),
+                    active: Ok(value.active),
+                    auto: Ok(value.auto),
+                    auto_allowed: Ok(value.auto_allowed),
+                    auto_suspended_at: Ok(value.auto_suspended_at),
+                    can_buy: Ok(value.can_buy),
+                    ends_at: Ok(value.ends_at),
+                    history: Ok(value.history),
+                    pending: Ok(value.pending),
+                    read_at: Ok(value.read_at),
+                }
+            }
+        }
+        #[derive(Clone, Debug)]
+        pub struct ClosetPromotionAutoRequest {
+            enabled: ::std::result::Result<bool, ::std::string::String>,
+        }
+        impl ::std::default::Default for ClosetPromotionAutoRequest {
+            fn default() -> Self {
+                Self {
+                    enabled: Err("no value supplied for enabled".to_string()),
+                }
+            }
+        }
+        impl ClosetPromotionAutoRequest {
+            pub fn enabled<T>(mut self, value: T) -> Self
+            where
+                T: ::std::convert::TryInto<bool>,
+                T::Error: ::std::fmt::Display,
+            {
+                self.enabled = value
+                    .try_into()
+                    .map_err(|e| {
+                        format!("error converting supplied value for enabled: {e}")
+                    });
+                self
+            }
+        }
+        impl ::std::convert::TryFrom<ClosetPromotionAutoRequest>
+        for super::ClosetPromotionAutoRequest {
+            type Error = super::error::ConversionError;
+            fn try_from(
+                value: ClosetPromotionAutoRequest,
+            ) -> ::std::result::Result<Self, super::error::ConversionError> {
+                Ok(Self { enabled: value.enabled? })
+            }
+        }
+        impl ::std::convert::From<super::ClosetPromotionAutoRequest>
+        for ClosetPromotionAutoRequest {
+            fn from(value: super::ClosetPromotionAutoRequest) -> Self {
+                Self { enabled: Ok(value.enabled) }
+            }
+        }
+        #[derive(Clone, Debug)]
+        pub struct ClosetPromotionRun {
+            discount_percent: ::std::result::Result<
+                ::std::option::Option<i64>,
+                ::std::string::String,
+            >,
+            ends_at: ::std::result::Result<
+                ::std::option::Option<::chrono::DateTime<::chrono::offset::Utc>>,
+                ::std::string::String,
+            >,
+            failure_reason: ::std::result::Result<
+                ::std::option::Option<::std::string::String>,
+                ::std::string::String,
+            >,
+            normal_price: ::std::result::Result<
+                ::std::option::Option<super::Money>,
+                ::std::string::String,
+            >,
+            paid_price: ::std::result::Result<
+                ::std::option::Option<super::Money>,
+                ::std::string::String,
+            >,
+            requested_at: ::std::result::Result<
+                ::chrono::DateTime<::chrono::offset::Utc>,
+                ::std::string::String,
+            >,
+            source: ::std::result::Result<::std::string::String, ::std::string::String>,
+            started_at: ::std::result::Result<
+                ::std::option::Option<::chrono::DateTime<::chrono::offset::Utc>>,
+                ::std::string::String,
+            >,
+            status: ::std::result::Result<::std::string::String, ::std::string::String>,
+        }
+        impl ::std::default::Default for ClosetPromotionRun {
+            fn default() -> Self {
+                Self {
+                    discount_percent: Ok(Default::default()),
+                    ends_at: Ok(Default::default()),
+                    failure_reason: Ok(Default::default()),
+                    normal_price: Ok(Default::default()),
+                    paid_price: Ok(Default::default()),
+                    requested_at: Err("no value supplied for requested_at".to_string()),
+                    source: Err("no value supplied for source".to_string()),
+                    started_at: Ok(Default::default()),
+                    status: Err("no value supplied for status".to_string()),
+                }
+            }
+        }
+        impl ClosetPromotionRun {
+            pub fn discount_percent<T>(mut self, value: T) -> Self
+            where
+                T: ::std::convert::TryInto<::std::option::Option<i64>>,
+                T::Error: ::std::fmt::Display,
+            {
+                self.discount_percent = value
+                    .try_into()
+                    .map_err(|e| {
+                        format!(
+                            "error converting supplied value for discount_percent: {e}"
+                        )
+                    });
+                self
+            }
+            pub fn ends_at<T>(mut self, value: T) -> Self
+            where
+                T: ::std::convert::TryInto<
+                    ::std::option::Option<::chrono::DateTime<::chrono::offset::Utc>>,
+                >,
+                T::Error: ::std::fmt::Display,
+            {
+                self.ends_at = value
+                    .try_into()
+                    .map_err(|e| {
+                        format!("error converting supplied value for ends_at: {e}")
+                    });
+                self
+            }
+            pub fn failure_reason<T>(mut self, value: T) -> Self
+            where
+                T: ::std::convert::TryInto<::std::option::Option<::std::string::String>>,
+                T::Error: ::std::fmt::Display,
+            {
+                self.failure_reason = value
+                    .try_into()
+                    .map_err(|e| {
+                        format!(
+                            "error converting supplied value for failure_reason: {e}"
+                        )
+                    });
+                self
+            }
+            pub fn normal_price<T>(mut self, value: T) -> Self
+            where
+                T: ::std::convert::TryInto<::std::option::Option<super::Money>>,
+                T::Error: ::std::fmt::Display,
+            {
+                self.normal_price = value
+                    .try_into()
+                    .map_err(|e| {
+                        format!("error converting supplied value for normal_price: {e}")
+                    });
+                self
+            }
+            pub fn paid_price<T>(mut self, value: T) -> Self
+            where
+                T: ::std::convert::TryInto<::std::option::Option<super::Money>>,
+                T::Error: ::std::fmt::Display,
+            {
+                self.paid_price = value
+                    .try_into()
+                    .map_err(|e| {
+                        format!("error converting supplied value for paid_price: {e}")
+                    });
+                self
+            }
+            pub fn requested_at<T>(mut self, value: T) -> Self
+            where
+                T: ::std::convert::TryInto<::chrono::DateTime<::chrono::offset::Utc>>,
+                T::Error: ::std::fmt::Display,
+            {
+                self.requested_at = value
+                    .try_into()
+                    .map_err(|e| {
+                        format!("error converting supplied value for requested_at: {e}")
+                    });
+                self
+            }
+            pub fn source<T>(mut self, value: T) -> Self
+            where
+                T: ::std::convert::TryInto<::std::string::String>,
+                T::Error: ::std::fmt::Display,
+            {
+                self.source = value
+                    .try_into()
+                    .map_err(|e| {
+                        format!("error converting supplied value for source: {e}")
+                    });
+                self
+            }
+            pub fn started_at<T>(mut self, value: T) -> Self
+            where
+                T: ::std::convert::TryInto<
+                    ::std::option::Option<::chrono::DateTime<::chrono::offset::Utc>>,
+                >,
+                T::Error: ::std::fmt::Display,
+            {
+                self.started_at = value
+                    .try_into()
+                    .map_err(|e| {
+                        format!("error converting supplied value for started_at: {e}")
+                    });
+                self
+            }
+            pub fn status<T>(mut self, value: T) -> Self
+            where
+                T: ::std::convert::TryInto<::std::string::String>,
+                T::Error: ::std::fmt::Display,
+            {
+                self.status = value
+                    .try_into()
+                    .map_err(|e| {
+                        format!("error converting supplied value for status: {e}")
+                    });
+                self
+            }
+        }
+        impl ::std::convert::TryFrom<ClosetPromotionRun> for super::ClosetPromotionRun {
+            type Error = super::error::ConversionError;
+            fn try_from(
+                value: ClosetPromotionRun,
+            ) -> ::std::result::Result<Self, super::error::ConversionError> {
+                Ok(Self {
+                    discount_percent: value.discount_percent?,
+                    ends_at: value.ends_at?,
+                    failure_reason: value.failure_reason?,
+                    normal_price: value.normal_price?,
+                    paid_price: value.paid_price?,
+                    requested_at: value.requested_at?,
+                    source: value.source?,
+                    started_at: value.started_at?,
+                    status: value.status?,
+                })
+            }
+        }
+        impl ::std::convert::From<super::ClosetPromotionRun> for ClosetPromotionRun {
+            fn from(value: super::ClosetPromotionRun) -> Self {
+                Self {
+                    discount_percent: Ok(value.discount_percent),
+                    ends_at: Ok(value.ends_at),
+                    failure_reason: Ok(value.failure_reason),
+                    normal_price: Ok(value.normal_price),
+                    paid_price: Ok(value.paid_price),
+                    requested_at: Ok(value.requested_at),
+                    source: Ok(value.source),
+                    started_at: Ok(value.started_at),
+                    status: Ok(value.status),
+                }
+            }
+        }
+        #[derive(Clone, Debug)]
         pub struct Conversation {
             account_id: ::std::result::Result<::uuid::Uuid, ::std::string::String>,
+            ai_enabled: ::std::result::Result<bool, ::std::string::String>,
             buyer_id: ::std::result::Result<
                 ::std::option::Option<::std::string::String>,
                 ::std::string::String,
@@ -3097,6 +7307,7 @@ pub mod types {
             fn default() -> Self {
                 Self {
                     account_id: Err("no value supplied for account_id".to_string()),
+                    ai_enabled: Err("no value supplied for ai_enabled".to_string()),
                     buyer_id: Ok(Default::default()),
                     buyer_login: Ok(Default::default()),
                     id: Err("no value supplied for id".to_string()),
@@ -3119,6 +7330,18 @@ pub mod types {
                     .try_into()
                     .map_err(|e| {
                         format!("error converting supplied value for account_id: {e}")
+                    });
+                self
+            }
+            pub fn ai_enabled<T>(mut self, value: T) -> Self
+            where
+                T: ::std::convert::TryInto<bool>,
+                T::Error: ::std::fmt::Display,
+            {
+                self.ai_enabled = value
+                    .try_into()
+                    .map_err(|e| {
+                        format!("error converting supplied value for ai_enabled: {e}")
                     });
                 self
             }
@@ -3240,6 +7463,7 @@ pub mod types {
             ) -> ::std::result::Result<Self, super::error::ConversionError> {
                 Ok(Self {
                     account_id: value.account_id?,
+                    ai_enabled: value.ai_enabled?,
                     buyer_id: value.buyer_id?,
                     buyer_login: value.buyer_login?,
                     id: value.id?,
@@ -3256,6 +7480,7 @@ pub mod types {
             fn from(value: super::Conversation) -> Self {
                 Self {
                     account_id: Ok(value.account_id),
+                    ai_enabled: Ok(value.ai_enabled),
                     buyer_id: Ok(value.buyer_id),
                     buyer_login: Ok(value.buyer_login),
                     id: Ok(value.id),
@@ -3265,6 +7490,282 @@ pub mod types {
                     platform: Ok(value.platform),
                     unread: Ok(value.unread),
                     updated_at: Ok(value.updated_at),
+                }
+            }
+        }
+        #[derive(Clone, Debug)]
+        pub struct ConversationAiRequest {
+            enabled: ::std::result::Result<bool, ::std::string::String>,
+        }
+        impl ::std::default::Default for ConversationAiRequest {
+            fn default() -> Self {
+                Self {
+                    enabled: Err("no value supplied for enabled".to_string()),
+                }
+            }
+        }
+        impl ConversationAiRequest {
+            pub fn enabled<T>(mut self, value: T) -> Self
+            where
+                T: ::std::convert::TryInto<bool>,
+                T::Error: ::std::fmt::Display,
+            {
+                self.enabled = value
+                    .try_into()
+                    .map_err(|e| {
+                        format!("error converting supplied value for enabled: {e}")
+                    });
+                self
+            }
+        }
+        impl ::std::convert::TryFrom<ConversationAiRequest>
+        for super::ConversationAiRequest {
+            type Error = super::error::ConversionError;
+            fn try_from(
+                value: ConversationAiRequest,
+            ) -> ::std::result::Result<Self, super::error::ConversionError> {
+                Ok(Self { enabled: value.enabled? })
+            }
+        }
+        impl ::std::convert::From<super::ConversationAiRequest>
+        for ConversationAiRequest {
+            fn from(value: super::ConversationAiRequest) -> Self {
+                Self { enabled: Ok(value.enabled) }
+            }
+        }
+        #[derive(Clone, Debug)]
+        pub struct ConversationItem {
+            id: ::std::result::Result<i64, ::std::string::String>,
+            link: ::std::result::Result<
+                ::std::option::Option<::std::string::String>,
+                ::std::string::String,
+            >,
+            listing_id: ::std::result::Result<
+                ::std::option::Option<::uuid::Uuid>,
+                ::std::string::String,
+            >,
+            name: ::std::result::Result<::std::string::String, ::std::string::String>,
+            price: ::std::result::Result<
+                ::std::option::Option<super::Money>,
+                ::std::string::String,
+            >,
+            sku: ::std::result::Result<
+                ::std::option::Option<::std::string::String>,
+                ::std::string::String,
+            >,
+            sold: ::std::result::Result<bool, ::std::string::String>,
+            transaction_ids: ::std::result::Result<
+                ::std::vec::Vec<::uuid::Uuid>,
+                ::std::string::String,
+            >,
+        }
+        impl ::std::default::Default for ConversationItem {
+            fn default() -> Self {
+                Self {
+                    id: Err("no value supplied for id".to_string()),
+                    link: Ok(Default::default()),
+                    listing_id: Ok(Default::default()),
+                    name: Err("no value supplied for name".to_string()),
+                    price: Ok(Default::default()),
+                    sku: Ok(Default::default()),
+                    sold: Err("no value supplied for sold".to_string()),
+                    transaction_ids: Err(
+                        "no value supplied for transaction_ids".to_string(),
+                    ),
+                }
+            }
+        }
+        impl ConversationItem {
+            pub fn id<T>(mut self, value: T) -> Self
+            where
+                T: ::std::convert::TryInto<i64>,
+                T::Error: ::std::fmt::Display,
+            {
+                self.id = value
+                    .try_into()
+                    .map_err(|e| format!("error converting supplied value for id: {e}"));
+                self
+            }
+            pub fn link<T>(mut self, value: T) -> Self
+            where
+                T: ::std::convert::TryInto<::std::option::Option<::std::string::String>>,
+                T::Error: ::std::fmt::Display,
+            {
+                self.link = value
+                    .try_into()
+                    .map_err(|e| {
+                        format!("error converting supplied value for link: {e}")
+                    });
+                self
+            }
+            pub fn listing_id<T>(mut self, value: T) -> Self
+            where
+                T: ::std::convert::TryInto<::std::option::Option<::uuid::Uuid>>,
+                T::Error: ::std::fmt::Display,
+            {
+                self.listing_id = value
+                    .try_into()
+                    .map_err(|e| {
+                        format!("error converting supplied value for listing_id: {e}")
+                    });
+                self
+            }
+            pub fn name<T>(mut self, value: T) -> Self
+            where
+                T: ::std::convert::TryInto<::std::string::String>,
+                T::Error: ::std::fmt::Display,
+            {
+                self.name = value
+                    .try_into()
+                    .map_err(|e| {
+                        format!("error converting supplied value for name: {e}")
+                    });
+                self
+            }
+            pub fn price<T>(mut self, value: T) -> Self
+            where
+                T: ::std::convert::TryInto<::std::option::Option<super::Money>>,
+                T::Error: ::std::fmt::Display,
+            {
+                self.price = value
+                    .try_into()
+                    .map_err(|e| {
+                        format!("error converting supplied value for price: {e}")
+                    });
+                self
+            }
+            pub fn sku<T>(mut self, value: T) -> Self
+            where
+                T: ::std::convert::TryInto<::std::option::Option<::std::string::String>>,
+                T::Error: ::std::fmt::Display,
+            {
+                self.sku = value
+                    .try_into()
+                    .map_err(|e| {
+                        format!("error converting supplied value for sku: {e}")
+                    });
+                self
+            }
+            pub fn sold<T>(mut self, value: T) -> Self
+            where
+                T: ::std::convert::TryInto<bool>,
+                T::Error: ::std::fmt::Display,
+            {
+                self.sold = value
+                    .try_into()
+                    .map_err(|e| {
+                        format!("error converting supplied value for sold: {e}")
+                    });
+                self
+            }
+            pub fn transaction_ids<T>(mut self, value: T) -> Self
+            where
+                T: ::std::convert::TryInto<::std::vec::Vec<::uuid::Uuid>>,
+                T::Error: ::std::fmt::Display,
+            {
+                self.transaction_ids = value
+                    .try_into()
+                    .map_err(|e| {
+                        format!(
+                            "error converting supplied value for transaction_ids: {e}"
+                        )
+                    });
+                self
+            }
+        }
+        impl ::std::convert::TryFrom<ConversationItem> for super::ConversationItem {
+            type Error = super::error::ConversionError;
+            fn try_from(
+                value: ConversationItem,
+            ) -> ::std::result::Result<Self, super::error::ConversionError> {
+                Ok(Self {
+                    id: value.id?,
+                    link: value.link?,
+                    listing_id: value.listing_id?,
+                    name: value.name?,
+                    price: value.price?,
+                    sku: value.sku?,
+                    sold: value.sold?,
+                    transaction_ids: value.transaction_ids?,
+                })
+            }
+        }
+        impl ::std::convert::From<super::ConversationItem> for ConversationItem {
+            fn from(value: super::ConversationItem) -> Self {
+                Self {
+                    id: Ok(value.id),
+                    link: Ok(value.link),
+                    listing_id: Ok(value.listing_id),
+                    name: Ok(value.name),
+                    price: Ok(value.price),
+                    sku: Ok(value.sku),
+                    sold: Ok(value.sold),
+                    transaction_ids: Ok(value.transaction_ids),
+                }
+            }
+        }
+        #[derive(Clone, Debug)]
+        pub struct ConversationItemPage {
+            data: ::std::result::Result<
+                ::std::vec::Vec<super::ConversationItem>,
+                ::std::string::String,
+            >,
+            next_cursor: ::std::result::Result<
+                ::std::option::Option<::std::string::String>,
+                ::std::string::String,
+            >,
+        }
+        impl ::std::default::Default for ConversationItemPage {
+            fn default() -> Self {
+                Self {
+                    data: Err("no value supplied for data".to_string()),
+                    next_cursor: Ok(Default::default()),
+                }
+            }
+        }
+        impl ConversationItemPage {
+            pub fn data<T>(mut self, value: T) -> Self
+            where
+                T: ::std::convert::TryInto<::std::vec::Vec<super::ConversationItem>>,
+                T::Error: ::std::fmt::Display,
+            {
+                self.data = value
+                    .try_into()
+                    .map_err(|e| {
+                        format!("error converting supplied value for data: {e}")
+                    });
+                self
+            }
+            pub fn next_cursor<T>(mut self, value: T) -> Self
+            where
+                T: ::std::convert::TryInto<::std::option::Option<::std::string::String>>,
+                T::Error: ::std::fmt::Display,
+            {
+                self.next_cursor = value
+                    .try_into()
+                    .map_err(|e| {
+                        format!("error converting supplied value for next_cursor: {e}")
+                    });
+                self
+            }
+        }
+        impl ::std::convert::TryFrom<ConversationItemPage>
+        for super::ConversationItemPage {
+            type Error = super::error::ConversionError;
+            fn try_from(
+                value: ConversationItemPage,
+            ) -> ::std::result::Result<Self, super::error::ConversionError> {
+                Ok(Self {
+                    data: value.data?,
+                    next_cursor: value.next_cursor?,
+                })
+            }
+        }
+        impl ::std::convert::From<super::ConversationItemPage> for ConversationItemPage {
+            fn from(value: super::ConversationItemPage) -> Self {
+                Self {
+                    data: Ok(value.data),
+                    next_cursor: Ok(value.next_cursor),
                 }
             }
         }
@@ -3329,6 +7830,70 @@ pub mod types {
                 Self {
                     data: Ok(value.data),
                     next_cursor: Ok(value.next_cursor),
+                }
+            }
+        }
+        #[derive(Clone, Debug)]
+        pub struct CountRange {
+            max: ::std::result::Result<
+                ::std::option::Option<i64>,
+                ::std::string::String,
+            >,
+            min: ::std::result::Result<
+                ::std::option::Option<i64>,
+                ::std::string::String,
+            >,
+        }
+        impl ::std::default::Default for CountRange {
+            fn default() -> Self {
+                Self {
+                    max: Ok(Default::default()),
+                    min: Ok(Default::default()),
+                }
+            }
+        }
+        impl CountRange {
+            pub fn max<T>(mut self, value: T) -> Self
+            where
+                T: ::std::convert::TryInto<::std::option::Option<i64>>,
+                T::Error: ::std::fmt::Display,
+            {
+                self.max = value
+                    .try_into()
+                    .map_err(|e| {
+                        format!("error converting supplied value for max: {e}")
+                    });
+                self
+            }
+            pub fn min<T>(mut self, value: T) -> Self
+            where
+                T: ::std::convert::TryInto<::std::option::Option<i64>>,
+                T::Error: ::std::fmt::Display,
+            {
+                self.min = value
+                    .try_into()
+                    .map_err(|e| {
+                        format!("error converting supplied value for min: {e}")
+                    });
+                self
+            }
+        }
+        impl ::std::convert::TryFrom<CountRange> for super::CountRange {
+            type Error = super::error::ConversionError;
+            fn try_from(
+                value: CountRange,
+            ) -> ::std::result::Result<Self, super::error::ConversionError> {
+                Ok(Self {
+                    max: value.max?,
+                    min: value.min?,
+                })
+            }
+        }
+        impl ::std::convert::From<super::CountRange> for CountRange {
+            fn from(value: super::CountRange) -> Self {
+                Self {
+                    max: Ok(value.max),
+                    min: Ok(value.min),
                 }
             }
         }
@@ -3716,6 +8281,72 @@ pub mod types {
             }
         }
         #[derive(Clone, Debug)]
+        pub struct DateRange {
+            from: ::std::result::Result<
+                ::std::option::Option<::chrono::DateTime<::chrono::offset::Utc>>,
+                ::std::string::String,
+            >,
+            to: ::std::result::Result<
+                ::std::option::Option<::chrono::DateTime<::chrono::offset::Utc>>,
+                ::std::string::String,
+            >,
+        }
+        impl ::std::default::Default for DateRange {
+            fn default() -> Self {
+                Self {
+                    from: Ok(Default::default()),
+                    to: Ok(Default::default()),
+                }
+            }
+        }
+        impl DateRange {
+            pub fn from<T>(mut self, value: T) -> Self
+            where
+                T: ::std::convert::TryInto<
+                    ::std::option::Option<::chrono::DateTime<::chrono::offset::Utc>>,
+                >,
+                T::Error: ::std::fmt::Display,
+            {
+                self.from = value
+                    .try_into()
+                    .map_err(|e| {
+                        format!("error converting supplied value for from: {e}")
+                    });
+                self
+            }
+            pub fn to<T>(mut self, value: T) -> Self
+            where
+                T: ::std::convert::TryInto<
+                    ::std::option::Option<::chrono::DateTime<::chrono::offset::Utc>>,
+                >,
+                T::Error: ::std::fmt::Display,
+            {
+                self.to = value
+                    .try_into()
+                    .map_err(|e| format!("error converting supplied value for to: {e}"));
+                self
+            }
+        }
+        impl ::std::convert::TryFrom<DateRange> for super::DateRange {
+            type Error = super::error::ConversionError;
+            fn try_from(
+                value: DateRange,
+            ) -> ::std::result::Result<Self, super::error::ConversionError> {
+                Ok(Self {
+                    from: value.from?,
+                    to: value.to?,
+                })
+            }
+        }
+        impl ::std::convert::From<super::DateRange> for DateRange {
+            fn from(value: super::DateRange) -> Self {
+                Self {
+                    from: Ok(value.from),
+                    to: Ok(value.to),
+                }
+            }
+        }
+        #[derive(Clone, Debug)]
         pub struct ErrorResponse {
             error: ::std::result::Result<super::ApiError, ::std::string::String>,
         }
@@ -4076,6 +8707,457 @@ pub mod types {
                 Self {
                     data: Ok(value.data),
                     next_cursor: Ok(value.next_cursor),
+                }
+            }
+        }
+        #[derive(Clone, Debug)]
+        pub struct File {
+            created_at: ::std::result::Result<
+                ::chrono::DateTime<::chrono::offset::Utc>,
+                ::std::string::String,
+            >,
+            id: ::std::result::Result<::uuid::Uuid, ::std::string::String>,
+            status: ::std::result::Result<
+                ::std::option::Option<::std::string::String>,
+                ::std::string::String,
+            >,
+            url: ::std::result::Result<::std::string::String, ::std::string::String>,
+        }
+        impl ::std::default::Default for File {
+            fn default() -> Self {
+                Self {
+                    created_at: Err("no value supplied for created_at".to_string()),
+                    id: Err("no value supplied for id".to_string()),
+                    status: Ok(Default::default()),
+                    url: Err("no value supplied for url".to_string()),
+                }
+            }
+        }
+        impl File {
+            pub fn created_at<T>(mut self, value: T) -> Self
+            where
+                T: ::std::convert::TryInto<::chrono::DateTime<::chrono::offset::Utc>>,
+                T::Error: ::std::fmt::Display,
+            {
+                self.created_at = value
+                    .try_into()
+                    .map_err(|e| {
+                        format!("error converting supplied value for created_at: {e}")
+                    });
+                self
+            }
+            pub fn id<T>(mut self, value: T) -> Self
+            where
+                T: ::std::convert::TryInto<::uuid::Uuid>,
+                T::Error: ::std::fmt::Display,
+            {
+                self.id = value
+                    .try_into()
+                    .map_err(|e| format!("error converting supplied value for id: {e}"));
+                self
+            }
+            pub fn status<T>(mut self, value: T) -> Self
+            where
+                T: ::std::convert::TryInto<::std::option::Option<::std::string::String>>,
+                T::Error: ::std::fmt::Display,
+            {
+                self.status = value
+                    .try_into()
+                    .map_err(|e| {
+                        format!("error converting supplied value for status: {e}")
+                    });
+                self
+            }
+            pub fn url<T>(mut self, value: T) -> Self
+            where
+                T: ::std::convert::TryInto<::std::string::String>,
+                T::Error: ::std::fmt::Display,
+            {
+                self.url = value
+                    .try_into()
+                    .map_err(|e| {
+                        format!("error converting supplied value for url: {e}")
+                    });
+                self
+            }
+        }
+        impl ::std::convert::TryFrom<File> for super::File {
+            type Error = super::error::ConversionError;
+            fn try_from(
+                value: File,
+            ) -> ::std::result::Result<Self, super::error::ConversionError> {
+                Ok(Self {
+                    created_at: value.created_at?,
+                    id: value.id?,
+                    status: value.status?,
+                    url: value.url?,
+                })
+            }
+        }
+        impl ::std::convert::From<super::File> for File {
+            fn from(value: super::File) -> Self {
+                Self {
+                    created_at: Ok(value.created_at),
+                    id: Ok(value.id),
+                    status: Ok(value.status),
+                    url: Ok(value.url),
+                }
+            }
+        }
+        #[derive(Clone, Debug)]
+        pub struct FileImportRequest {
+            filename: ::std::result::Result<
+                ::std::option::Option<::std::string::String>,
+                ::std::string::String,
+            >,
+            url: ::std::result::Result<::std::string::String, ::std::string::String>,
+        }
+        impl ::std::default::Default for FileImportRequest {
+            fn default() -> Self {
+                Self {
+                    filename: Ok(Default::default()),
+                    url: Err("no value supplied for url".to_string()),
+                }
+            }
+        }
+        impl FileImportRequest {
+            pub fn filename<T>(mut self, value: T) -> Self
+            where
+                T: ::std::convert::TryInto<::std::option::Option<::std::string::String>>,
+                T::Error: ::std::fmt::Display,
+            {
+                self.filename = value
+                    .try_into()
+                    .map_err(|e| {
+                        format!("error converting supplied value for filename: {e}")
+                    });
+                self
+            }
+            pub fn url<T>(mut self, value: T) -> Self
+            where
+                T: ::std::convert::TryInto<::std::string::String>,
+                T::Error: ::std::fmt::Display,
+            {
+                self.url = value
+                    .try_into()
+                    .map_err(|e| {
+                        format!("error converting supplied value for url: {e}")
+                    });
+                self
+            }
+        }
+        impl ::std::convert::TryFrom<FileImportRequest> for super::FileImportRequest {
+            type Error = super::error::ConversionError;
+            fn try_from(
+                value: FileImportRequest,
+            ) -> ::std::result::Result<Self, super::error::ConversionError> {
+                Ok(Self {
+                    filename: value.filename?,
+                    url: value.url?,
+                })
+            }
+        }
+        impl ::std::convert::From<super::FileImportRequest> for FileImportRequest {
+            fn from(value: super::FileImportRequest) -> Self {
+                Self {
+                    filename: Ok(value.filename),
+                    url: Ok(value.url),
+                }
+            }
+        }
+        #[derive(Clone, Debug)]
+        pub struct FileUpload {
+            id: ::std::result::Result<::uuid::Uuid, ::std::string::String>,
+            upload_url: ::std::result::Result<
+                ::std::string::String,
+                ::std::string::String,
+            >,
+        }
+        impl ::std::default::Default for FileUpload {
+            fn default() -> Self {
+                Self {
+                    id: Err("no value supplied for id".to_string()),
+                    upload_url: Err("no value supplied for upload_url".to_string()),
+                }
+            }
+        }
+        impl FileUpload {
+            pub fn id<T>(mut self, value: T) -> Self
+            where
+                T: ::std::convert::TryInto<::uuid::Uuid>,
+                T::Error: ::std::fmt::Display,
+            {
+                self.id = value
+                    .try_into()
+                    .map_err(|e| format!("error converting supplied value for id: {e}"));
+                self
+            }
+            pub fn upload_url<T>(mut self, value: T) -> Self
+            where
+                T: ::std::convert::TryInto<::std::string::String>,
+                T::Error: ::std::fmt::Display,
+            {
+                self.upload_url = value
+                    .try_into()
+                    .map_err(|e| {
+                        format!("error converting supplied value for upload_url: {e}")
+                    });
+                self
+            }
+        }
+        impl ::std::convert::TryFrom<FileUpload> for super::FileUpload {
+            type Error = super::error::ConversionError;
+            fn try_from(
+                value: FileUpload,
+            ) -> ::std::result::Result<Self, super::error::ConversionError> {
+                Ok(Self {
+                    id: value.id?,
+                    upload_url: value.upload_url?,
+                })
+            }
+        }
+        impl ::std::convert::From<super::FileUpload> for FileUpload {
+            fn from(value: super::FileUpload) -> Self {
+                Self {
+                    id: Ok(value.id),
+                    upload_url: Ok(value.upload_url),
+                }
+            }
+        }
+        #[derive(Clone, Debug)]
+        pub struct FileUploadRequest {
+            content_type: ::std::result::Result<
+                ::std::string::String,
+                ::std::string::String,
+            >,
+            filename: ::std::result::Result<
+                ::std::string::String,
+                ::std::string::String,
+            >,
+            size: ::std::result::Result<i64, ::std::string::String>,
+        }
+        impl ::std::default::Default for FileUploadRequest {
+            fn default() -> Self {
+                Self {
+                    content_type: Err("no value supplied for content_type".to_string()),
+                    filename: Err("no value supplied for filename".to_string()),
+                    size: Err("no value supplied for size".to_string()),
+                }
+            }
+        }
+        impl FileUploadRequest {
+            pub fn content_type<T>(mut self, value: T) -> Self
+            where
+                T: ::std::convert::TryInto<::std::string::String>,
+                T::Error: ::std::fmt::Display,
+            {
+                self.content_type = value
+                    .try_into()
+                    .map_err(|e| {
+                        format!("error converting supplied value for content_type: {e}")
+                    });
+                self
+            }
+            pub fn filename<T>(mut self, value: T) -> Self
+            where
+                T: ::std::convert::TryInto<::std::string::String>,
+                T::Error: ::std::fmt::Display,
+            {
+                self.filename = value
+                    .try_into()
+                    .map_err(|e| {
+                        format!("error converting supplied value for filename: {e}")
+                    });
+                self
+            }
+            pub fn size<T>(mut self, value: T) -> Self
+            where
+                T: ::std::convert::TryInto<i64>,
+                T::Error: ::std::fmt::Display,
+            {
+                self.size = value
+                    .try_into()
+                    .map_err(|e| {
+                        format!("error converting supplied value for size: {e}")
+                    });
+                self
+            }
+        }
+        impl ::std::convert::TryFrom<FileUploadRequest> for super::FileUploadRequest {
+            type Error = super::error::ConversionError;
+            fn try_from(
+                value: FileUploadRequest,
+            ) -> ::std::result::Result<Self, super::error::ConversionError> {
+                Ok(Self {
+                    content_type: value.content_type?,
+                    filename: value.filename?,
+                    size: value.size?,
+                })
+            }
+        }
+        impl ::std::convert::From<super::FileUploadRequest> for FileUploadRequest {
+            fn from(value: super::FileUploadRequest) -> Self {
+                Self {
+                    content_type: Ok(value.content_type),
+                    filename: Ok(value.filename),
+                    size: Ok(value.size),
+                }
+            }
+        }
+        #[derive(Clone, Debug)]
+        pub struct Goals {
+            daily_publications: ::std::result::Result<
+                ::std::option::Option<i64>,
+                ::std::string::String,
+            >,
+            monthly_revenue: ::std::result::Result<
+                ::std::option::Option<super::Money>,
+                ::std::string::String,
+            >,
+            updated_at: ::std::result::Result<
+                ::std::option::Option<::chrono::DateTime<::chrono::offset::Utc>>,
+                ::std::string::String,
+            >,
+        }
+        impl ::std::default::Default for Goals {
+            fn default() -> Self {
+                Self {
+                    daily_publications: Ok(Default::default()),
+                    monthly_revenue: Ok(Default::default()),
+                    updated_at: Ok(Default::default()),
+                }
+            }
+        }
+        impl Goals {
+            pub fn daily_publications<T>(mut self, value: T) -> Self
+            where
+                T: ::std::convert::TryInto<::std::option::Option<i64>>,
+                T::Error: ::std::fmt::Display,
+            {
+                self.daily_publications = value
+                    .try_into()
+                    .map_err(|e| {
+                        format!(
+                            "error converting supplied value for daily_publications: {e}"
+                        )
+                    });
+                self
+            }
+            pub fn monthly_revenue<T>(mut self, value: T) -> Self
+            where
+                T: ::std::convert::TryInto<::std::option::Option<super::Money>>,
+                T::Error: ::std::fmt::Display,
+            {
+                self.monthly_revenue = value
+                    .try_into()
+                    .map_err(|e| {
+                        format!(
+                            "error converting supplied value for monthly_revenue: {e}"
+                        )
+                    });
+                self
+            }
+            pub fn updated_at<T>(mut self, value: T) -> Self
+            where
+                T: ::std::convert::TryInto<
+                    ::std::option::Option<::chrono::DateTime<::chrono::offset::Utc>>,
+                >,
+                T::Error: ::std::fmt::Display,
+            {
+                self.updated_at = value
+                    .try_into()
+                    .map_err(|e| {
+                        format!("error converting supplied value for updated_at: {e}")
+                    });
+                self
+            }
+        }
+        impl ::std::convert::TryFrom<Goals> for super::Goals {
+            type Error = super::error::ConversionError;
+            fn try_from(
+                value: Goals,
+            ) -> ::std::result::Result<Self, super::error::ConversionError> {
+                Ok(Self {
+                    daily_publications: value.daily_publications?,
+                    monthly_revenue: value.monthly_revenue?,
+                    updated_at: value.updated_at?,
+                })
+            }
+        }
+        impl ::std::convert::From<super::Goals> for Goals {
+            fn from(value: super::Goals) -> Self {
+                Self {
+                    daily_publications: Ok(value.daily_publications),
+                    monthly_revenue: Ok(value.monthly_revenue),
+                    updated_at: Ok(value.updated_at),
+                }
+            }
+        }
+        #[derive(Clone, Debug)]
+        pub struct GoalsUpdateRequest {
+            daily_publications: ::std::result::Result<
+                ::std::option::Option<i64>,
+                ::std::string::String,
+            >,
+            monthly_revenue: ::std::result::Result<
+                ::std::option::Option<super::Money>,
+                ::std::string::String,
+            >,
+        }
+        impl ::std::default::Default for GoalsUpdateRequest {
+            fn default() -> Self {
+                Self {
+                    daily_publications: Ok(Default::default()),
+                    monthly_revenue: Ok(Default::default()),
+                }
+            }
+        }
+        impl GoalsUpdateRequest {
+            pub fn daily_publications<T>(mut self, value: T) -> Self
+            where
+                T: ::std::convert::TryInto<::std::option::Option<i64>>,
+                T::Error: ::std::fmt::Display,
+            {
+                self.daily_publications = value
+                    .try_into()
+                    .map_err(|e| {
+                        format!(
+                            "error converting supplied value for daily_publications: {e}"
+                        )
+                    });
+                self
+            }
+            pub fn monthly_revenue<T>(mut self, value: T) -> Self
+            where
+                T: ::std::convert::TryInto<::std::option::Option<super::Money>>,
+                T::Error: ::std::fmt::Display,
+            {
+                self.monthly_revenue = value
+                    .try_into()
+                    .map_err(|e| {
+                        format!(
+                            "error converting supplied value for monthly_revenue: {e}"
+                        )
+                    });
+                self
+            }
+        }
+        impl ::std::convert::TryFrom<GoalsUpdateRequest> for super::GoalsUpdateRequest {
+            type Error = super::error::ConversionError;
+            fn try_from(
+                value: GoalsUpdateRequest,
+            ) -> ::std::result::Result<Self, super::error::ConversionError> {
+                Ok(Self {
+                    daily_publications: value.daily_publications?,
+                    monthly_revenue: value.monthly_revenue?,
+                })
+            }
+        }
+        impl ::std::convert::From<super::GoalsUpdateRequest> for GoalsUpdateRequest {
+            fn from(value: super::GoalsUpdateRequest) -> Self {
+                Self {
+                    daily_publications: Ok(value.daily_publications),
+                    monthly_revenue: Ok(value.monthly_revenue),
                 }
             }
         }
@@ -4662,6 +9744,186 @@ pub mod types {
                     sold: Ok(value.sold),
                     state: Ok(value.state),
                     updated_at: Ok(value.updated_at),
+                }
+            }
+        }
+        #[derive(Clone, Debug)]
+        pub struct ItemAnalysis {
+            analysis_id: ::std::result::Result<
+                ::std::option::Option<::uuid::Uuid>,
+                ::std::string::String,
+            >,
+            item: ::std::result::Result<
+                ::std::option::Option<super::Item>,
+                ::std::string::String,
+            >,
+            item_id: ::std::result::Result<i64, ::std::string::String>,
+            status: ::std::result::Result<::std::string::String, ::std::string::String>,
+        }
+        impl ::std::default::Default for ItemAnalysis {
+            fn default() -> Self {
+                Self {
+                    analysis_id: Ok(Default::default()),
+                    item: Ok(Default::default()),
+                    item_id: Err("no value supplied for item_id".to_string()),
+                    status: Err("no value supplied for status".to_string()),
+                }
+            }
+        }
+        impl ItemAnalysis {
+            pub fn analysis_id<T>(mut self, value: T) -> Self
+            where
+                T: ::std::convert::TryInto<::std::option::Option<::uuid::Uuid>>,
+                T::Error: ::std::fmt::Display,
+            {
+                self.analysis_id = value
+                    .try_into()
+                    .map_err(|e| {
+                        format!("error converting supplied value for analysis_id: {e}")
+                    });
+                self
+            }
+            pub fn item<T>(mut self, value: T) -> Self
+            where
+                T: ::std::convert::TryInto<::std::option::Option<super::Item>>,
+                T::Error: ::std::fmt::Display,
+            {
+                self.item = value
+                    .try_into()
+                    .map_err(|e| {
+                        format!("error converting supplied value for item: {e}")
+                    });
+                self
+            }
+            pub fn item_id<T>(mut self, value: T) -> Self
+            where
+                T: ::std::convert::TryInto<i64>,
+                T::Error: ::std::fmt::Display,
+            {
+                self.item_id = value
+                    .try_into()
+                    .map_err(|e| {
+                        format!("error converting supplied value for item_id: {e}")
+                    });
+                self
+            }
+            pub fn status<T>(mut self, value: T) -> Self
+            where
+                T: ::std::convert::TryInto<::std::string::String>,
+                T::Error: ::std::fmt::Display,
+            {
+                self.status = value
+                    .try_into()
+                    .map_err(|e| {
+                        format!("error converting supplied value for status: {e}")
+                    });
+                self
+            }
+        }
+        impl ::std::convert::TryFrom<ItemAnalysis> for super::ItemAnalysis {
+            type Error = super::error::ConversionError;
+            fn try_from(
+                value: ItemAnalysis,
+            ) -> ::std::result::Result<Self, super::error::ConversionError> {
+                Ok(Self {
+                    analysis_id: value.analysis_id?,
+                    item: value.item?,
+                    item_id: value.item_id?,
+                    status: value.status?,
+                })
+            }
+        }
+        impl ::std::convert::From<super::ItemAnalysis> for ItemAnalysis {
+            fn from(value: super::ItemAnalysis) -> Self {
+                Self {
+                    analysis_id: Ok(value.analysis_id),
+                    item: Ok(value.item),
+                    item_id: Ok(value.item_id),
+                    status: Ok(value.status),
+                }
+            }
+        }
+        #[derive(Clone, Debug)]
+        pub struct ItemAnalysisRequest {
+            auto_style: ::std::result::Result<
+                ::std::option::Option<bool>,
+                ::std::string::String,
+            >,
+            information: ::std::result::Result<
+                ::std::option::Option<::std::string::String>,
+                ::std::string::String,
+            >,
+            language: ::std::result::Result<
+                ::std::option::Option<::std::string::String>,
+                ::std::string::String,
+            >,
+        }
+        impl ::std::default::Default for ItemAnalysisRequest {
+            fn default() -> Self {
+                Self {
+                    auto_style: Ok(Default::default()),
+                    information: Ok(Default::default()),
+                    language: Ok(Default::default()),
+                }
+            }
+        }
+        impl ItemAnalysisRequest {
+            pub fn auto_style<T>(mut self, value: T) -> Self
+            where
+                T: ::std::convert::TryInto<::std::option::Option<bool>>,
+                T::Error: ::std::fmt::Display,
+            {
+                self.auto_style = value
+                    .try_into()
+                    .map_err(|e| {
+                        format!("error converting supplied value for auto_style: {e}")
+                    });
+                self
+            }
+            pub fn information<T>(mut self, value: T) -> Self
+            where
+                T: ::std::convert::TryInto<::std::option::Option<::std::string::String>>,
+                T::Error: ::std::fmt::Display,
+            {
+                self.information = value
+                    .try_into()
+                    .map_err(|e| {
+                        format!("error converting supplied value for information: {e}")
+                    });
+                self
+            }
+            pub fn language<T>(mut self, value: T) -> Self
+            where
+                T: ::std::convert::TryInto<::std::option::Option<::std::string::String>>,
+                T::Error: ::std::fmt::Display,
+            {
+                self.language = value
+                    .try_into()
+                    .map_err(|e| {
+                        format!("error converting supplied value for language: {e}")
+                    });
+                self
+            }
+        }
+        impl ::std::convert::TryFrom<ItemAnalysisRequest>
+        for super::ItemAnalysisRequest {
+            type Error = super::error::ConversionError;
+            fn try_from(
+                value: ItemAnalysisRequest,
+            ) -> ::std::result::Result<Self, super::error::ConversionError> {
+                Ok(Self {
+                    auto_style: value.auto_style?,
+                    information: value.information?,
+                    language: value.language?,
+                })
+            }
+        }
+        impl ::std::convert::From<super::ItemAnalysisRequest> for ItemAnalysisRequest {
+            fn from(value: super::ItemAnalysisRequest) -> Self {
+                Self {
+                    auto_style: Ok(value.auto_style),
+                    information: Ok(value.information),
+                    language: Ok(value.language),
                 }
             }
         }
@@ -5384,6 +10646,404 @@ pub mod types {
             }
         }
         #[derive(Clone, Debug)]
+        pub struct ItemFromPhotosRequest {
+            auto_style: ::std::result::Result<
+                ::std::option::Option<bool>,
+                ::std::string::String,
+            >,
+            information: ::std::result::Result<
+                ::std::option::Option<::std::string::String>,
+                ::std::string::String,
+            >,
+            language: ::std::result::Result<
+                ::std::option::Option<::std::string::String>,
+                ::std::string::String,
+            >,
+            photo_ids: ::std::result::Result<
+                ::std::vec::Vec<::uuid::Uuid>,
+                ::std::string::String,
+            >,
+        }
+        impl ::std::default::Default for ItemFromPhotosRequest {
+            fn default() -> Self {
+                Self {
+                    auto_style: Ok(Default::default()),
+                    information: Ok(Default::default()),
+                    language: Ok(Default::default()),
+                    photo_ids: Err("no value supplied for photo_ids".to_string()),
+                }
+            }
+        }
+        impl ItemFromPhotosRequest {
+            pub fn auto_style<T>(mut self, value: T) -> Self
+            where
+                T: ::std::convert::TryInto<::std::option::Option<bool>>,
+                T::Error: ::std::fmt::Display,
+            {
+                self.auto_style = value
+                    .try_into()
+                    .map_err(|e| {
+                        format!("error converting supplied value for auto_style: {e}")
+                    });
+                self
+            }
+            pub fn information<T>(mut self, value: T) -> Self
+            where
+                T: ::std::convert::TryInto<::std::option::Option<::std::string::String>>,
+                T::Error: ::std::fmt::Display,
+            {
+                self.information = value
+                    .try_into()
+                    .map_err(|e| {
+                        format!("error converting supplied value for information: {e}")
+                    });
+                self
+            }
+            pub fn language<T>(mut self, value: T) -> Self
+            where
+                T: ::std::convert::TryInto<::std::option::Option<::std::string::String>>,
+                T::Error: ::std::fmt::Display,
+            {
+                self.language = value
+                    .try_into()
+                    .map_err(|e| {
+                        format!("error converting supplied value for language: {e}")
+                    });
+                self
+            }
+            pub fn photo_ids<T>(mut self, value: T) -> Self
+            where
+                T: ::std::convert::TryInto<::std::vec::Vec<::uuid::Uuid>>,
+                T::Error: ::std::fmt::Display,
+            {
+                self.photo_ids = value
+                    .try_into()
+                    .map_err(|e| {
+                        format!("error converting supplied value for photo_ids: {e}")
+                    });
+                self
+            }
+        }
+        impl ::std::convert::TryFrom<ItemFromPhotosRequest>
+        for super::ItemFromPhotosRequest {
+            type Error = super::error::ConversionError;
+            fn try_from(
+                value: ItemFromPhotosRequest,
+            ) -> ::std::result::Result<Self, super::error::ConversionError> {
+                Ok(Self {
+                    auto_style: value.auto_style?,
+                    information: value.information?,
+                    language: value.language?,
+                    photo_ids: value.photo_ids?,
+                })
+            }
+        }
+        impl ::std::convert::From<super::ItemFromPhotosRequest>
+        for ItemFromPhotosRequest {
+            fn from(value: super::ItemFromPhotosRequest) -> Self {
+                Self {
+                    auto_style: Ok(value.auto_style),
+                    information: Ok(value.information),
+                    language: Ok(value.language),
+                    photo_ids: Ok(value.photo_ids),
+                }
+            }
+        }
+        #[derive(Clone, Debug)]
+        pub struct ItemHistoryEntry {
+            account_id: ::std::result::Result<
+                ::std::option::Option<::uuid::Uuid>,
+                ::std::string::String,
+            >,
+            cancel_reason: ::std::result::Result<
+                ::std::option::Option<::std::string::String>,
+                ::std::string::String,
+            >,
+            created_at: ::std::result::Result<
+                ::chrono::DateTime<::chrono::offset::Utc>,
+                ::std::string::String,
+            >,
+            failure: ::std::result::Result<
+                ::std::option::Option<super::ActionFailure>,
+                ::std::string::String,
+            >,
+            id: ::std::result::Result<::uuid::Uuid, ::std::string::String>,
+            item_id: ::std::result::Result<i64, ::std::string::String>,
+            platform: ::std::result::Result<
+                ::std::option::Option<::std::string::String>,
+                ::std::string::String,
+            >,
+            platform_listing_id: ::std::result::Result<
+                ::std::option::Option<::std::string::String>,
+                ::std::string::String,
+            >,
+            related_entry_id: ::std::result::Result<
+                ::std::option::Option<::uuid::Uuid>,
+                ::std::string::String,
+            >,
+            scheduled_for: ::std::result::Result<
+                ::std::option::Option<::chrono::DateTime<::chrono::offset::Utc>>,
+                ::std::string::String,
+            >,
+            type_: ::std::result::Result<::std::string::String, ::std::string::String>,
+        }
+        impl ::std::default::Default for ItemHistoryEntry {
+            fn default() -> Self {
+                Self {
+                    account_id: Ok(Default::default()),
+                    cancel_reason: Ok(Default::default()),
+                    created_at: Err("no value supplied for created_at".to_string()),
+                    failure: Ok(Default::default()),
+                    id: Err("no value supplied for id".to_string()),
+                    item_id: Err("no value supplied for item_id".to_string()),
+                    platform: Ok(Default::default()),
+                    platform_listing_id: Ok(Default::default()),
+                    related_entry_id: Ok(Default::default()),
+                    scheduled_for: Ok(Default::default()),
+                    type_: Err("no value supplied for type_".to_string()),
+                }
+            }
+        }
+        impl ItemHistoryEntry {
+            pub fn account_id<T>(mut self, value: T) -> Self
+            where
+                T: ::std::convert::TryInto<::std::option::Option<::uuid::Uuid>>,
+                T::Error: ::std::fmt::Display,
+            {
+                self.account_id = value
+                    .try_into()
+                    .map_err(|e| {
+                        format!("error converting supplied value for account_id: {e}")
+                    });
+                self
+            }
+            pub fn cancel_reason<T>(mut self, value: T) -> Self
+            where
+                T: ::std::convert::TryInto<::std::option::Option<::std::string::String>>,
+                T::Error: ::std::fmt::Display,
+            {
+                self.cancel_reason = value
+                    .try_into()
+                    .map_err(|e| {
+                        format!("error converting supplied value for cancel_reason: {e}")
+                    });
+                self
+            }
+            pub fn created_at<T>(mut self, value: T) -> Self
+            where
+                T: ::std::convert::TryInto<::chrono::DateTime<::chrono::offset::Utc>>,
+                T::Error: ::std::fmt::Display,
+            {
+                self.created_at = value
+                    .try_into()
+                    .map_err(|e| {
+                        format!("error converting supplied value for created_at: {e}")
+                    });
+                self
+            }
+            pub fn failure<T>(mut self, value: T) -> Self
+            where
+                T: ::std::convert::TryInto<::std::option::Option<super::ActionFailure>>,
+                T::Error: ::std::fmt::Display,
+            {
+                self.failure = value
+                    .try_into()
+                    .map_err(|e| {
+                        format!("error converting supplied value for failure: {e}")
+                    });
+                self
+            }
+            pub fn id<T>(mut self, value: T) -> Self
+            where
+                T: ::std::convert::TryInto<::uuid::Uuid>,
+                T::Error: ::std::fmt::Display,
+            {
+                self.id = value
+                    .try_into()
+                    .map_err(|e| format!("error converting supplied value for id: {e}"));
+                self
+            }
+            pub fn item_id<T>(mut self, value: T) -> Self
+            where
+                T: ::std::convert::TryInto<i64>,
+                T::Error: ::std::fmt::Display,
+            {
+                self.item_id = value
+                    .try_into()
+                    .map_err(|e| {
+                        format!("error converting supplied value for item_id: {e}")
+                    });
+                self
+            }
+            pub fn platform<T>(mut self, value: T) -> Self
+            where
+                T: ::std::convert::TryInto<::std::option::Option<::std::string::String>>,
+                T::Error: ::std::fmt::Display,
+            {
+                self.platform = value
+                    .try_into()
+                    .map_err(|e| {
+                        format!("error converting supplied value for platform: {e}")
+                    });
+                self
+            }
+            pub fn platform_listing_id<T>(mut self, value: T) -> Self
+            where
+                T: ::std::convert::TryInto<::std::option::Option<::std::string::String>>,
+                T::Error: ::std::fmt::Display,
+            {
+                self.platform_listing_id = value
+                    .try_into()
+                    .map_err(|e| {
+                        format!(
+                            "error converting supplied value for platform_listing_id: {e}"
+                        )
+                    });
+                self
+            }
+            pub fn related_entry_id<T>(mut self, value: T) -> Self
+            where
+                T: ::std::convert::TryInto<::std::option::Option<::uuid::Uuid>>,
+                T::Error: ::std::fmt::Display,
+            {
+                self.related_entry_id = value
+                    .try_into()
+                    .map_err(|e| {
+                        format!(
+                            "error converting supplied value for related_entry_id: {e}"
+                        )
+                    });
+                self
+            }
+            pub fn scheduled_for<T>(mut self, value: T) -> Self
+            where
+                T: ::std::convert::TryInto<
+                    ::std::option::Option<::chrono::DateTime<::chrono::offset::Utc>>,
+                >,
+                T::Error: ::std::fmt::Display,
+            {
+                self.scheduled_for = value
+                    .try_into()
+                    .map_err(|e| {
+                        format!("error converting supplied value for scheduled_for: {e}")
+                    });
+                self
+            }
+            pub fn type_<T>(mut self, value: T) -> Self
+            where
+                T: ::std::convert::TryInto<::std::string::String>,
+                T::Error: ::std::fmt::Display,
+            {
+                self.type_ = value
+                    .try_into()
+                    .map_err(|e| {
+                        format!("error converting supplied value for type_: {e}")
+                    });
+                self
+            }
+        }
+        impl ::std::convert::TryFrom<ItemHistoryEntry> for super::ItemHistoryEntry {
+            type Error = super::error::ConversionError;
+            fn try_from(
+                value: ItemHistoryEntry,
+            ) -> ::std::result::Result<Self, super::error::ConversionError> {
+                Ok(Self {
+                    account_id: value.account_id?,
+                    cancel_reason: value.cancel_reason?,
+                    created_at: value.created_at?,
+                    failure: value.failure?,
+                    id: value.id?,
+                    item_id: value.item_id?,
+                    platform: value.platform?,
+                    platform_listing_id: value.platform_listing_id?,
+                    related_entry_id: value.related_entry_id?,
+                    scheduled_for: value.scheduled_for?,
+                    type_: value.type_?,
+                })
+            }
+        }
+        impl ::std::convert::From<super::ItemHistoryEntry> for ItemHistoryEntry {
+            fn from(value: super::ItemHistoryEntry) -> Self {
+                Self {
+                    account_id: Ok(value.account_id),
+                    cancel_reason: Ok(value.cancel_reason),
+                    created_at: Ok(value.created_at),
+                    failure: Ok(value.failure),
+                    id: Ok(value.id),
+                    item_id: Ok(value.item_id),
+                    platform: Ok(value.platform),
+                    platform_listing_id: Ok(value.platform_listing_id),
+                    related_entry_id: Ok(value.related_entry_id),
+                    scheduled_for: Ok(value.scheduled_for),
+                    type_: Ok(value.type_),
+                }
+            }
+        }
+        #[derive(Clone, Debug)]
+        pub struct ItemHistoryPage {
+            data: ::std::result::Result<
+                ::std::vec::Vec<super::ItemHistoryEntry>,
+                ::std::string::String,
+            >,
+            next_cursor: ::std::result::Result<
+                ::std::option::Option<::std::string::String>,
+                ::std::string::String,
+            >,
+        }
+        impl ::std::default::Default for ItemHistoryPage {
+            fn default() -> Self {
+                Self {
+                    data: Err("no value supplied for data".to_string()),
+                    next_cursor: Ok(Default::default()),
+                }
+            }
+        }
+        impl ItemHistoryPage {
+            pub fn data<T>(mut self, value: T) -> Self
+            where
+                T: ::std::convert::TryInto<::std::vec::Vec<super::ItemHistoryEntry>>,
+                T::Error: ::std::fmt::Display,
+            {
+                self.data = value
+                    .try_into()
+                    .map_err(|e| {
+                        format!("error converting supplied value for data: {e}")
+                    });
+                self
+            }
+            pub fn next_cursor<T>(mut self, value: T) -> Self
+            where
+                T: ::std::convert::TryInto<::std::option::Option<::std::string::String>>,
+                T::Error: ::std::fmt::Display,
+            {
+                self.next_cursor = value
+                    .try_into()
+                    .map_err(|e| {
+                        format!("error converting supplied value for next_cursor: {e}")
+                    });
+                self
+            }
+        }
+        impl ::std::convert::TryFrom<ItemHistoryPage> for super::ItemHistoryPage {
+            type Error = super::error::ConversionError;
+            fn try_from(
+                value: ItemHistoryPage,
+            ) -> ::std::result::Result<Self, super::error::ConversionError> {
+                Ok(Self {
+                    data: value.data?,
+                    next_cursor: value.next_cursor?,
+                })
+            }
+        }
+        impl ::std::convert::From<super::ItemHistoryPage> for ItemHistoryPage {
+            fn from(value: super::ItemHistoryPage) -> Self {
+                Self {
+                    data: Ok(value.data),
+                    next_cursor: Ok(value.next_cursor),
+                }
+            }
+        }
+        #[derive(Clone, Debug)]
         pub struct ItemPage {
             data: ::std::result::Result<
                 ::std::vec::Vec<super::Item>,
@@ -5522,6 +11182,313 @@ pub mod types {
                     id: Ok(value.id),
                     index: Ok(value.index),
                     url: Ok(value.url),
+                }
+            }
+        }
+        #[derive(Clone, Debug)]
+        pub struct ItemPriceEstimation {
+            estimation: ::std::result::Result<
+                ::std::option::Option<super::PriceEstimation>,
+                ::std::string::String,
+            >,
+            item_id: ::std::result::Result<i64, ::std::string::String>,
+        }
+        impl ::std::default::Default for ItemPriceEstimation {
+            fn default() -> Self {
+                Self {
+                    estimation: Ok(Default::default()),
+                    item_id: Err("no value supplied for item_id".to_string()),
+                }
+            }
+        }
+        impl ItemPriceEstimation {
+            pub fn estimation<T>(mut self, value: T) -> Self
+            where
+                T: ::std::convert::TryInto<
+                    ::std::option::Option<super::PriceEstimation>,
+                >,
+                T::Error: ::std::fmt::Display,
+            {
+                self.estimation = value
+                    .try_into()
+                    .map_err(|e| {
+                        format!("error converting supplied value for estimation: {e}")
+                    });
+                self
+            }
+            pub fn item_id<T>(mut self, value: T) -> Self
+            where
+                T: ::std::convert::TryInto<i64>,
+                T::Error: ::std::fmt::Display,
+            {
+                self.item_id = value
+                    .try_into()
+                    .map_err(|e| {
+                        format!("error converting supplied value for item_id: {e}")
+                    });
+                self
+            }
+        }
+        impl ::std::convert::TryFrom<ItemPriceEstimation>
+        for super::ItemPriceEstimation {
+            type Error = super::error::ConversionError;
+            fn try_from(
+                value: ItemPriceEstimation,
+            ) -> ::std::result::Result<Self, super::error::ConversionError> {
+                Ok(Self {
+                    estimation: value.estimation?,
+                    item_id: value.item_id?,
+                })
+            }
+        }
+        impl ::std::convert::From<super::ItemPriceEstimation> for ItemPriceEstimation {
+            fn from(value: super::ItemPriceEstimation) -> Self {
+                Self {
+                    estimation: Ok(value.estimation),
+                    item_id: Ok(value.item_id),
+                }
+            }
+        }
+        #[derive(Clone, Debug)]
+        pub struct ItemPriceSimulationRequest {
+            brand_id: ::std::result::Result<
+                ::std::option::Option<i64>,
+                ::std::string::String,
+            >,
+            category_id: ::std::result::Result<
+                ::std::option::Option<i64>,
+                ::std::string::String,
+            >,
+            color_ids: ::std::result::Result<
+                ::std::option::Option<::std::vec::Vec<i64>>,
+                ::std::string::String,
+            >,
+            description: ::std::result::Result<
+                ::std::option::Option<::std::string::String>,
+                ::std::string::String,
+            >,
+            estimated_price: ::std::result::Result<
+                ::std::option::Option<super::Money>,
+                ::std::string::String,
+            >,
+            name: ::std::result::Result<
+                ::std::option::Option<::std::string::String>,
+                ::std::string::String,
+            >,
+            package_size_id: ::std::result::Result<
+                ::std::option::Option<i64>,
+                ::std::string::String,
+            >,
+            photo_count: ::std::result::Result<
+                ::std::option::Option<i64>,
+                ::std::string::String,
+            >,
+            purchase_price: ::std::result::Result<
+                ::std::option::Option<super::Money>,
+                ::std::string::String,
+            >,
+            size_id: ::std::result::Result<
+                ::std::option::Option<i64>,
+                ::std::string::String,
+            >,
+            state: ::std::result::Result<
+                ::std::option::Option<i64>,
+                ::std::string::String,
+            >,
+        }
+        impl ::std::default::Default for ItemPriceSimulationRequest {
+            fn default() -> Self {
+                Self {
+                    brand_id: Ok(Default::default()),
+                    category_id: Ok(Default::default()),
+                    color_ids: Ok(Default::default()),
+                    description: Ok(Default::default()),
+                    estimated_price: Ok(Default::default()),
+                    name: Ok(Default::default()),
+                    package_size_id: Ok(Default::default()),
+                    photo_count: Ok(Default::default()),
+                    purchase_price: Ok(Default::default()),
+                    size_id: Ok(Default::default()),
+                    state: Ok(Default::default()),
+                }
+            }
+        }
+        impl ItemPriceSimulationRequest {
+            pub fn brand_id<T>(mut self, value: T) -> Self
+            where
+                T: ::std::convert::TryInto<::std::option::Option<i64>>,
+                T::Error: ::std::fmt::Display,
+            {
+                self.brand_id = value
+                    .try_into()
+                    .map_err(|e| {
+                        format!("error converting supplied value for brand_id: {e}")
+                    });
+                self
+            }
+            pub fn category_id<T>(mut self, value: T) -> Self
+            where
+                T: ::std::convert::TryInto<::std::option::Option<i64>>,
+                T::Error: ::std::fmt::Display,
+            {
+                self.category_id = value
+                    .try_into()
+                    .map_err(|e| {
+                        format!("error converting supplied value for category_id: {e}")
+                    });
+                self
+            }
+            pub fn color_ids<T>(mut self, value: T) -> Self
+            where
+                T: ::std::convert::TryInto<::std::option::Option<::std::vec::Vec<i64>>>,
+                T::Error: ::std::fmt::Display,
+            {
+                self.color_ids = value
+                    .try_into()
+                    .map_err(|e| {
+                        format!("error converting supplied value for color_ids: {e}")
+                    });
+                self
+            }
+            pub fn description<T>(mut self, value: T) -> Self
+            where
+                T: ::std::convert::TryInto<::std::option::Option<::std::string::String>>,
+                T::Error: ::std::fmt::Display,
+            {
+                self.description = value
+                    .try_into()
+                    .map_err(|e| {
+                        format!("error converting supplied value for description: {e}")
+                    });
+                self
+            }
+            pub fn estimated_price<T>(mut self, value: T) -> Self
+            where
+                T: ::std::convert::TryInto<::std::option::Option<super::Money>>,
+                T::Error: ::std::fmt::Display,
+            {
+                self.estimated_price = value
+                    .try_into()
+                    .map_err(|e| {
+                        format!(
+                            "error converting supplied value for estimated_price: {e}"
+                        )
+                    });
+                self
+            }
+            pub fn name<T>(mut self, value: T) -> Self
+            where
+                T: ::std::convert::TryInto<::std::option::Option<::std::string::String>>,
+                T::Error: ::std::fmt::Display,
+            {
+                self.name = value
+                    .try_into()
+                    .map_err(|e| {
+                        format!("error converting supplied value for name: {e}")
+                    });
+                self
+            }
+            pub fn package_size_id<T>(mut self, value: T) -> Self
+            where
+                T: ::std::convert::TryInto<::std::option::Option<i64>>,
+                T::Error: ::std::fmt::Display,
+            {
+                self.package_size_id = value
+                    .try_into()
+                    .map_err(|e| {
+                        format!(
+                            "error converting supplied value for package_size_id: {e}"
+                        )
+                    });
+                self
+            }
+            pub fn photo_count<T>(mut self, value: T) -> Self
+            where
+                T: ::std::convert::TryInto<::std::option::Option<i64>>,
+                T::Error: ::std::fmt::Display,
+            {
+                self.photo_count = value
+                    .try_into()
+                    .map_err(|e| {
+                        format!("error converting supplied value for photo_count: {e}")
+                    });
+                self
+            }
+            pub fn purchase_price<T>(mut self, value: T) -> Self
+            where
+                T: ::std::convert::TryInto<::std::option::Option<super::Money>>,
+                T::Error: ::std::fmt::Display,
+            {
+                self.purchase_price = value
+                    .try_into()
+                    .map_err(|e| {
+                        format!(
+                            "error converting supplied value for purchase_price: {e}"
+                        )
+                    });
+                self
+            }
+            pub fn size_id<T>(mut self, value: T) -> Self
+            where
+                T: ::std::convert::TryInto<::std::option::Option<i64>>,
+                T::Error: ::std::fmt::Display,
+            {
+                self.size_id = value
+                    .try_into()
+                    .map_err(|e| {
+                        format!("error converting supplied value for size_id: {e}")
+                    });
+                self
+            }
+            pub fn state<T>(mut self, value: T) -> Self
+            where
+                T: ::std::convert::TryInto<::std::option::Option<i64>>,
+                T::Error: ::std::fmt::Display,
+            {
+                self.state = value
+                    .try_into()
+                    .map_err(|e| {
+                        format!("error converting supplied value for state: {e}")
+                    });
+                self
+            }
+        }
+        impl ::std::convert::TryFrom<ItemPriceSimulationRequest>
+        for super::ItemPriceSimulationRequest {
+            type Error = super::error::ConversionError;
+            fn try_from(
+                value: ItemPriceSimulationRequest,
+            ) -> ::std::result::Result<Self, super::error::ConversionError> {
+                Ok(Self {
+                    brand_id: value.brand_id?,
+                    category_id: value.category_id?,
+                    color_ids: value.color_ids?,
+                    description: value.description?,
+                    estimated_price: value.estimated_price?,
+                    name: value.name?,
+                    package_size_id: value.package_size_id?,
+                    photo_count: value.photo_count?,
+                    purchase_price: value.purchase_price?,
+                    size_id: value.size_id?,
+                    state: value.state?,
+                })
+            }
+        }
+        impl ::std::convert::From<super::ItemPriceSimulationRequest>
+        for ItemPriceSimulationRequest {
+            fn from(value: super::ItemPriceSimulationRequest) -> Self {
+                Self {
+                    brand_id: Ok(value.brand_id),
+                    category_id: Ok(value.category_id),
+                    color_ids: Ok(value.color_ids),
+                    description: Ok(value.description),
+                    estimated_price: Ok(value.estimated_price),
+                    name: Ok(value.name),
+                    package_size_id: Ok(value.package_size_id),
+                    photo_count: Ok(value.photo_count),
+                    purchase_price: Ok(value.purchase_price),
+                    size_id: Ok(value.size_id),
+                    state: Ok(value.state),
                 }
             }
         }
@@ -6074,6 +12041,194 @@ pub mod types {
             }
         }
         #[derive(Clone, Debug)]
+        pub struct LabelSettings {
+            disable_automatic_label_creation: ::std::result::Result<
+                bool,
+                ::std::string::String,
+            >,
+            drop_off_type: ::std::result::Result<
+                ::std::string::String,
+                ::std::string::String,
+            >,
+            title_type: ::std::result::Result<
+                ::std::string::String,
+                ::std::string::String,
+            >,
+        }
+        impl ::std::default::Default for LabelSettings {
+            fn default() -> Self {
+                Self {
+                    disable_automatic_label_creation: Err(
+                        "no value supplied for disable_automatic_label_creation"
+                            .to_string(),
+                    ),
+                    drop_off_type: Err(
+                        "no value supplied for drop_off_type".to_string(),
+                    ),
+                    title_type: Err("no value supplied for title_type".to_string()),
+                }
+            }
+        }
+        impl LabelSettings {
+            pub fn disable_automatic_label_creation<T>(mut self, value: T) -> Self
+            where
+                T: ::std::convert::TryInto<bool>,
+                T::Error: ::std::fmt::Display,
+            {
+                self.disable_automatic_label_creation = value
+                    .try_into()
+                    .map_err(|e| {
+                        format!(
+                            "error converting supplied value for disable_automatic_label_creation: {e}"
+                        )
+                    });
+                self
+            }
+            pub fn drop_off_type<T>(mut self, value: T) -> Self
+            where
+                T: ::std::convert::TryInto<::std::string::String>,
+                T::Error: ::std::fmt::Display,
+            {
+                self.drop_off_type = value
+                    .try_into()
+                    .map_err(|e| {
+                        format!("error converting supplied value for drop_off_type: {e}")
+                    });
+                self
+            }
+            pub fn title_type<T>(mut self, value: T) -> Self
+            where
+                T: ::std::convert::TryInto<::std::string::String>,
+                T::Error: ::std::fmt::Display,
+            {
+                self.title_type = value
+                    .try_into()
+                    .map_err(|e| {
+                        format!("error converting supplied value for title_type: {e}")
+                    });
+                self
+            }
+        }
+        impl ::std::convert::TryFrom<LabelSettings> for super::LabelSettings {
+            type Error = super::error::ConversionError;
+            fn try_from(
+                value: LabelSettings,
+            ) -> ::std::result::Result<Self, super::error::ConversionError> {
+                Ok(Self {
+                    disable_automatic_label_creation: value
+                        .disable_automatic_label_creation?,
+                    drop_off_type: value.drop_off_type?,
+                    title_type: value.title_type?,
+                })
+            }
+        }
+        impl ::std::convert::From<super::LabelSettings> for LabelSettings {
+            fn from(value: super::LabelSettings) -> Self {
+                Self {
+                    disable_automatic_label_creation: Ok(
+                        value.disable_automatic_label_creation,
+                    ),
+                    drop_off_type: Ok(value.drop_off_type),
+                    title_type: Ok(value.title_type),
+                }
+            }
+        }
+        #[derive(Clone, Debug)]
+        pub struct LabelSettingsUpdateRequest {
+            disable_automatic_label_creation: ::std::result::Result<
+                bool,
+                ::std::string::String,
+            >,
+            drop_off_type: ::std::result::Result<
+                ::std::string::String,
+                ::std::string::String,
+            >,
+            title_type: ::std::result::Result<
+                ::std::string::String,
+                ::std::string::String,
+            >,
+        }
+        impl ::std::default::Default for LabelSettingsUpdateRequest {
+            fn default() -> Self {
+                Self {
+                    disable_automatic_label_creation: Err(
+                        "no value supplied for disable_automatic_label_creation"
+                            .to_string(),
+                    ),
+                    drop_off_type: Err(
+                        "no value supplied for drop_off_type".to_string(),
+                    ),
+                    title_type: Err("no value supplied for title_type".to_string()),
+                }
+            }
+        }
+        impl LabelSettingsUpdateRequest {
+            pub fn disable_automatic_label_creation<T>(mut self, value: T) -> Self
+            where
+                T: ::std::convert::TryInto<bool>,
+                T::Error: ::std::fmt::Display,
+            {
+                self.disable_automatic_label_creation = value
+                    .try_into()
+                    .map_err(|e| {
+                        format!(
+                            "error converting supplied value for disable_automatic_label_creation: {e}"
+                        )
+                    });
+                self
+            }
+            pub fn drop_off_type<T>(mut self, value: T) -> Self
+            where
+                T: ::std::convert::TryInto<::std::string::String>,
+                T::Error: ::std::fmt::Display,
+            {
+                self.drop_off_type = value
+                    .try_into()
+                    .map_err(|e| {
+                        format!("error converting supplied value for drop_off_type: {e}")
+                    });
+                self
+            }
+            pub fn title_type<T>(mut self, value: T) -> Self
+            where
+                T: ::std::convert::TryInto<::std::string::String>,
+                T::Error: ::std::fmt::Display,
+            {
+                self.title_type = value
+                    .try_into()
+                    .map_err(|e| {
+                        format!("error converting supplied value for title_type: {e}")
+                    });
+                self
+            }
+        }
+        impl ::std::convert::TryFrom<LabelSettingsUpdateRequest>
+        for super::LabelSettingsUpdateRequest {
+            type Error = super::error::ConversionError;
+            fn try_from(
+                value: LabelSettingsUpdateRequest,
+            ) -> ::std::result::Result<Self, super::error::ConversionError> {
+                Ok(Self {
+                    disable_automatic_label_creation: value
+                        .disable_automatic_label_creation?,
+                    drop_off_type: value.drop_off_type?,
+                    title_type: value.title_type?,
+                })
+            }
+        }
+        impl ::std::convert::From<super::LabelSettingsUpdateRequest>
+        for LabelSettingsUpdateRequest {
+            fn from(value: super::LabelSettingsUpdateRequest) -> Self {
+                Self {
+                    disable_automatic_label_creation: Ok(
+                        value.disable_automatic_label_creation,
+                    ),
+                    drop_off_type: Ok(value.drop_off_type),
+                    title_type: Ok(value.title_type),
+                }
+            }
+        }
+        #[derive(Clone, Debug)]
         pub struct Listing {
             account_id: ::std::result::Result<::uuid::Uuid, ::std::string::String>,
             boosted_until: ::std::result::Result<
@@ -6395,12 +12550,167 @@ pub mod types {
             }
         }
         #[derive(Clone, Debug)]
+        pub struct MarketPriceBin {
+            count: ::std::result::Result<i64, ::std::string::String>,
+            from: ::std::result::Result<super::Money, ::std::string::String>,
+            to: ::std::result::Result<super::Money, ::std::string::String>,
+        }
+        impl ::std::default::Default for MarketPriceBin {
+            fn default() -> Self {
+                Self {
+                    count: Err("no value supplied for count".to_string()),
+                    from: Err("no value supplied for from".to_string()),
+                    to: Err("no value supplied for to".to_string()),
+                }
+            }
+        }
+        impl MarketPriceBin {
+            pub fn count<T>(mut self, value: T) -> Self
+            where
+                T: ::std::convert::TryInto<i64>,
+                T::Error: ::std::fmt::Display,
+            {
+                self.count = value
+                    .try_into()
+                    .map_err(|e| {
+                        format!("error converting supplied value for count: {e}")
+                    });
+                self
+            }
+            pub fn from<T>(mut self, value: T) -> Self
+            where
+                T: ::std::convert::TryInto<super::Money>,
+                T::Error: ::std::fmt::Display,
+            {
+                self.from = value
+                    .try_into()
+                    .map_err(|e| {
+                        format!("error converting supplied value for from: {e}")
+                    });
+                self
+            }
+            pub fn to<T>(mut self, value: T) -> Self
+            where
+                T: ::std::convert::TryInto<super::Money>,
+                T::Error: ::std::fmt::Display,
+            {
+                self.to = value
+                    .try_into()
+                    .map_err(|e| format!("error converting supplied value for to: {e}"));
+                self
+            }
+        }
+        impl ::std::convert::TryFrom<MarketPriceBin> for super::MarketPriceBin {
+            type Error = super::error::ConversionError;
+            fn try_from(
+                value: MarketPriceBin,
+            ) -> ::std::result::Result<Self, super::error::ConversionError> {
+                Ok(Self {
+                    count: value.count?,
+                    from: value.from?,
+                    to: value.to?,
+                })
+            }
+        }
+        impl ::std::convert::From<super::MarketPriceBin> for MarketPriceBin {
+            fn from(value: super::MarketPriceBin) -> Self {
+                Self {
+                    count: Ok(value.count),
+                    from: Ok(value.from),
+                    to: Ok(value.to),
+                }
+            }
+        }
+        #[derive(Clone, Debug)]
+        pub struct MarketPriceDistribution {
+            bins: ::std::result::Result<
+                ::std::vec::Vec<super::MarketPriceBin>,
+                ::std::string::String,
+            >,
+            scope: ::std::result::Result<::std::string::String, ::std::string::String>,
+            total_sales: ::std::result::Result<i64, ::std::string::String>,
+        }
+        impl ::std::default::Default for MarketPriceDistribution {
+            fn default() -> Self {
+                Self {
+                    bins: Err("no value supplied for bins".to_string()),
+                    scope: Err("no value supplied for scope".to_string()),
+                    total_sales: Err("no value supplied for total_sales".to_string()),
+                }
+            }
+        }
+        impl MarketPriceDistribution {
+            pub fn bins<T>(mut self, value: T) -> Self
+            where
+                T: ::std::convert::TryInto<::std::vec::Vec<super::MarketPriceBin>>,
+                T::Error: ::std::fmt::Display,
+            {
+                self.bins = value
+                    .try_into()
+                    .map_err(|e| {
+                        format!("error converting supplied value for bins: {e}")
+                    });
+                self
+            }
+            pub fn scope<T>(mut self, value: T) -> Self
+            where
+                T: ::std::convert::TryInto<::std::string::String>,
+                T::Error: ::std::fmt::Display,
+            {
+                self.scope = value
+                    .try_into()
+                    .map_err(|e| {
+                        format!("error converting supplied value for scope: {e}")
+                    });
+                self
+            }
+            pub fn total_sales<T>(mut self, value: T) -> Self
+            where
+                T: ::std::convert::TryInto<i64>,
+                T::Error: ::std::fmt::Display,
+            {
+                self.total_sales = value
+                    .try_into()
+                    .map_err(|e| {
+                        format!("error converting supplied value for total_sales: {e}")
+                    });
+                self
+            }
+        }
+        impl ::std::convert::TryFrom<MarketPriceDistribution>
+        for super::MarketPriceDistribution {
+            type Error = super::error::ConversionError;
+            fn try_from(
+                value: MarketPriceDistribution,
+            ) -> ::std::result::Result<Self, super::error::ConversionError> {
+                Ok(Self {
+                    bins: value.bins?,
+                    scope: value.scope?,
+                    total_sales: value.total_sales?,
+                })
+            }
+        }
+        impl ::std::convert::From<super::MarketPriceDistribution>
+        for MarketPriceDistribution {
+            fn from(value: super::MarketPriceDistribution) -> Self {
+                Self {
+                    bins: Ok(value.bins),
+                    scope: Ok(value.scope),
+                    total_sales: Ok(value.total_sales),
+                }
+            }
+        }
+        #[derive(Clone, Debug)]
         pub struct Me {
             currency: ::std::result::Result<
                 ::std::option::Option<::std::string::String>,
                 ::std::string::String,
             >,
             id: ::std::result::Result<i64, ::std::string::String>,
+            language: ::std::result::Result<
+                ::std::option::Option<::std::string::String>,
+                ::std::string::String,
+            >,
             username: ::std::result::Result<
                 ::std::string::String,
                 ::std::string::String,
@@ -6411,6 +12721,7 @@ pub mod types {
                 Self {
                     currency: Ok(Default::default()),
                     id: Err("no value supplied for id".to_string()),
+                    language: Ok(Default::default()),
                     username: Err("no value supplied for username".to_string()),
                 }
             }
@@ -6438,6 +12749,18 @@ pub mod types {
                     .map_err(|e| format!("error converting supplied value for id: {e}"));
                 self
             }
+            pub fn language<T>(mut self, value: T) -> Self
+            where
+                T: ::std::convert::TryInto<::std::option::Option<::std::string::String>>,
+                T::Error: ::std::fmt::Display,
+            {
+                self.language = value
+                    .try_into()
+                    .map_err(|e| {
+                        format!("error converting supplied value for language: {e}")
+                    });
+                self
+            }
             pub fn username<T>(mut self, value: T) -> Self
             where
                 T: ::std::convert::TryInto<::std::string::String>,
@@ -6459,6 +12782,7 @@ pub mod types {
                 Ok(Self {
                     currency: value.currency?,
                     id: value.id?,
+                    language: value.language?,
                     username: value.username?,
                 })
             }
@@ -6468,6 +12792,71 @@ pub mod types {
                 Self {
                     currency: Ok(value.currency),
                     id: Ok(value.id),
+                    language: Ok(value.language),
+                    username: Ok(value.username),
+                }
+            }
+        }
+        #[derive(Clone, Debug)]
+        pub struct MeUpdateRequest {
+            language: ::std::result::Result<
+                ::std::option::Option<::std::string::String>,
+                ::std::string::String,
+            >,
+            username: ::std::result::Result<
+                ::std::option::Option<::std::string::String>,
+                ::std::string::String,
+            >,
+        }
+        impl ::std::default::Default for MeUpdateRequest {
+            fn default() -> Self {
+                Self {
+                    language: Ok(Default::default()),
+                    username: Ok(Default::default()),
+                }
+            }
+        }
+        impl MeUpdateRequest {
+            pub fn language<T>(mut self, value: T) -> Self
+            where
+                T: ::std::convert::TryInto<::std::option::Option<::std::string::String>>,
+                T::Error: ::std::fmt::Display,
+            {
+                self.language = value
+                    .try_into()
+                    .map_err(|e| {
+                        format!("error converting supplied value for language: {e}")
+                    });
+                self
+            }
+            pub fn username<T>(mut self, value: T) -> Self
+            where
+                T: ::std::convert::TryInto<::std::option::Option<::std::string::String>>,
+                T::Error: ::std::fmt::Display,
+            {
+                self.username = value
+                    .try_into()
+                    .map_err(|e| {
+                        format!("error converting supplied value for username: {e}")
+                    });
+                self
+            }
+        }
+        impl ::std::convert::TryFrom<MeUpdateRequest> for super::MeUpdateRequest {
+            type Error = super::error::ConversionError;
+            fn try_from(
+                value: MeUpdateRequest,
+            ) -> ::std::result::Result<Self, super::error::ConversionError> {
+                Ok(Self {
+                    language: value.language?,
+                    username: value.username?,
+                })
+            }
+        }
+        impl ::std::convert::From<super::MeUpdateRequest> for MeUpdateRequest {
+            fn from(value: super::MeUpdateRequest) -> Self {
+                Self {
+                    language: Ok(value.language),
                     username: Ok(value.username),
                 }
             }
@@ -6763,23 +13152,288 @@ pub mod types {
             }
         }
         #[derive(Clone, Debug)]
+        pub struct MoneyRange {
+            max: ::std::result::Result<
+                ::std::option::Option<super::Money>,
+                ::std::string::String,
+            >,
+            min: ::std::result::Result<
+                ::std::option::Option<super::Money>,
+                ::std::string::String,
+            >,
+        }
+        impl ::std::default::Default for MoneyRange {
+            fn default() -> Self {
+                Self {
+                    max: Ok(Default::default()),
+                    min: Ok(Default::default()),
+                }
+            }
+        }
+        impl MoneyRange {
+            pub fn max<T>(mut self, value: T) -> Self
+            where
+                T: ::std::convert::TryInto<::std::option::Option<super::Money>>,
+                T::Error: ::std::fmt::Display,
+            {
+                self.max = value
+                    .try_into()
+                    .map_err(|e| {
+                        format!("error converting supplied value for max: {e}")
+                    });
+                self
+            }
+            pub fn min<T>(mut self, value: T) -> Self
+            where
+                T: ::std::convert::TryInto<::std::option::Option<super::Money>>,
+                T::Error: ::std::fmt::Display,
+            {
+                self.min = value
+                    .try_into()
+                    .map_err(|e| {
+                        format!("error converting supplied value for min: {e}")
+                    });
+                self
+            }
+        }
+        impl ::std::convert::TryFrom<MoneyRange> for super::MoneyRange {
+            type Error = super::error::ConversionError;
+            fn try_from(
+                value: MoneyRange,
+            ) -> ::std::result::Result<Self, super::error::ConversionError> {
+                Ok(Self {
+                    max: value.max?,
+                    min: value.min?,
+                })
+            }
+        }
+        impl ::std::convert::From<super::MoneyRange> for MoneyRange {
+            fn from(value: super::MoneyRange) -> Self {
+                Self {
+                    max: Ok(value.max),
+                    min: Ok(value.min),
+                }
+            }
+        }
+        #[derive(Clone, Debug)]
+        pub struct NotificationSettings {
+            account_ids: ::std::result::Result<
+                ::std::option::Option<::std::vec::Vec<::uuid::Uuid>>,
+                ::std::string::String,
+            >,
+            daily_recap_hour: ::std::result::Result<i64, ::std::string::String>,
+            switches: ::std::result::Result<
+                ::std::collections::HashMap<::std::string::String, bool>,
+                ::std::string::String,
+            >,
+        }
+        impl ::std::default::Default for NotificationSettings {
+            fn default() -> Self {
+                Self {
+                    account_ids: Ok(Default::default()),
+                    daily_recap_hour: Err(
+                        "no value supplied for daily_recap_hour".to_string(),
+                    ),
+                    switches: Err("no value supplied for switches".to_string()),
+                }
+            }
+        }
+        impl NotificationSettings {
+            pub fn account_ids<T>(mut self, value: T) -> Self
+            where
+                T: ::std::convert::TryInto<
+                    ::std::option::Option<::std::vec::Vec<::uuid::Uuid>>,
+                >,
+                T::Error: ::std::fmt::Display,
+            {
+                self.account_ids = value
+                    .try_into()
+                    .map_err(|e| {
+                        format!("error converting supplied value for account_ids: {e}")
+                    });
+                self
+            }
+            pub fn daily_recap_hour<T>(mut self, value: T) -> Self
+            where
+                T: ::std::convert::TryInto<i64>,
+                T::Error: ::std::fmt::Display,
+            {
+                self.daily_recap_hour = value
+                    .try_into()
+                    .map_err(|e| {
+                        format!(
+                            "error converting supplied value for daily_recap_hour: {e}"
+                        )
+                    });
+                self
+            }
+            pub fn switches<T>(mut self, value: T) -> Self
+            where
+                T: ::std::convert::TryInto<
+                    ::std::collections::HashMap<::std::string::String, bool>,
+                >,
+                T::Error: ::std::fmt::Display,
+            {
+                self.switches = value
+                    .try_into()
+                    .map_err(|e| {
+                        format!("error converting supplied value for switches: {e}")
+                    });
+                self
+            }
+        }
+        impl ::std::convert::TryFrom<NotificationSettings>
+        for super::NotificationSettings {
+            type Error = super::error::ConversionError;
+            fn try_from(
+                value: NotificationSettings,
+            ) -> ::std::result::Result<Self, super::error::ConversionError> {
+                Ok(Self {
+                    account_ids: value.account_ids?,
+                    daily_recap_hour: value.daily_recap_hour?,
+                    switches: value.switches?,
+                })
+            }
+        }
+        impl ::std::convert::From<super::NotificationSettings> for NotificationSettings {
+            fn from(value: super::NotificationSettings) -> Self {
+                Self {
+                    account_ids: Ok(value.account_ids),
+                    daily_recap_hour: Ok(value.daily_recap_hour),
+                    switches: Ok(value.switches),
+                }
+            }
+        }
+        #[derive(Clone, Debug)]
+        pub struct NotificationSettingsUpdateRequest {
+            account_ids: ::std::result::Result<
+                ::std::option::Option<::std::vec::Vec<::uuid::Uuid>>,
+                ::std::string::String,
+            >,
+            daily_recap_hour: ::std::result::Result<
+                ::std::option::Option<i64>,
+                ::std::string::String,
+            >,
+            switches: ::std::result::Result<
+                ::std::option::Option<
+                    ::std::collections::HashMap<::std::string::String, bool>,
+                >,
+                ::std::string::String,
+            >,
+        }
+        impl ::std::default::Default for NotificationSettingsUpdateRequest {
+            fn default() -> Self {
+                Self {
+                    account_ids: Ok(Default::default()),
+                    daily_recap_hour: Ok(Default::default()),
+                    switches: Ok(Default::default()),
+                }
+            }
+        }
+        impl NotificationSettingsUpdateRequest {
+            pub fn account_ids<T>(mut self, value: T) -> Self
+            where
+                T: ::std::convert::TryInto<
+                    ::std::option::Option<::std::vec::Vec<::uuid::Uuid>>,
+                >,
+                T::Error: ::std::fmt::Display,
+            {
+                self.account_ids = value
+                    .try_into()
+                    .map_err(|e| {
+                        format!("error converting supplied value for account_ids: {e}")
+                    });
+                self
+            }
+            pub fn daily_recap_hour<T>(mut self, value: T) -> Self
+            where
+                T: ::std::convert::TryInto<::std::option::Option<i64>>,
+                T::Error: ::std::fmt::Display,
+            {
+                self.daily_recap_hour = value
+                    .try_into()
+                    .map_err(|e| {
+                        format!(
+                            "error converting supplied value for daily_recap_hour: {e}"
+                        )
+                    });
+                self
+            }
+            pub fn switches<T>(mut self, value: T) -> Self
+            where
+                T: ::std::convert::TryInto<
+                    ::std::option::Option<
+                        ::std::collections::HashMap<::std::string::String, bool>,
+                    >,
+                >,
+                T::Error: ::std::fmt::Display,
+            {
+                self.switches = value
+                    .try_into()
+                    .map_err(|e| {
+                        format!("error converting supplied value for switches: {e}")
+                    });
+                self
+            }
+        }
+        impl ::std::convert::TryFrom<NotificationSettingsUpdateRequest>
+        for super::NotificationSettingsUpdateRequest {
+            type Error = super::error::ConversionError;
+            fn try_from(
+                value: NotificationSettingsUpdateRequest,
+            ) -> ::std::result::Result<Self, super::error::ConversionError> {
+                Ok(Self {
+                    account_ids: value.account_ids?,
+                    daily_recap_hour: value.daily_recap_hour?,
+                    switches: value.switches?,
+                })
+            }
+        }
+        impl ::std::convert::From<super::NotificationSettingsUpdateRequest>
+        for NotificationSettingsUpdateRequest {
+            fn from(value: super::NotificationSettingsUpdateRequest) -> Self {
+                Self {
+                    account_ids: Ok(value.account_ids),
+                    daily_recap_hour: Ok(value.daily_recap_hour),
+                    switches: Ok(value.switches),
+                }
+            }
+        }
+        #[derive(Clone, Debug)]
         pub struct Offer {
+            id: ::std::result::Result<::uuid::Uuid, ::std::string::String>,
             original_price: ::std::result::Result<super::Money, ::std::string::String>,
             price: ::std::result::Result<super::Money, ::std::string::String>,
             status: ::std::result::Result<::std::string::String, ::std::string::String>,
+            transaction_id: ::std::result::Result<
+                ::std::option::Option<::uuid::Uuid>,
+                ::std::string::String,
+            >,
         }
         impl ::std::default::Default for Offer {
             fn default() -> Self {
                 Self {
+                    id: Err("no value supplied for id".to_string()),
                     original_price: Err(
                         "no value supplied for original_price".to_string(),
                     ),
                     price: Err("no value supplied for price".to_string()),
                     status: Err("no value supplied for status".to_string()),
+                    transaction_id: Ok(Default::default()),
                 }
             }
         }
         impl Offer {
+            pub fn id<T>(mut self, value: T) -> Self
+            where
+                T: ::std::convert::TryInto<::uuid::Uuid>,
+                T::Error: ::std::fmt::Display,
+            {
+                self.id = value
+                    .try_into()
+                    .map_err(|e| format!("error converting supplied value for id: {e}"));
+                self
+            }
             pub fn original_price<T>(mut self, value: T) -> Self
             where
                 T: ::std::convert::TryInto<super::Money>,
@@ -6818,6 +13472,20 @@ pub mod types {
                     });
                 self
             }
+            pub fn transaction_id<T>(mut self, value: T) -> Self
+            where
+                T: ::std::convert::TryInto<::std::option::Option<::uuid::Uuid>>,
+                T::Error: ::std::fmt::Display,
+            {
+                self.transaction_id = value
+                    .try_into()
+                    .map_err(|e| {
+                        format!(
+                            "error converting supplied value for transaction_id: {e}"
+                        )
+                    });
+                self
+            }
         }
         impl ::std::convert::TryFrom<Offer> for super::Offer {
             type Error = super::error::ConversionError;
@@ -6825,18 +13493,22 @@ pub mod types {
                 value: Offer,
             ) -> ::std::result::Result<Self, super::error::ConversionError> {
                 Ok(Self {
+                    id: value.id?,
                     original_price: value.original_price?,
                     price: value.price?,
                     status: value.status?,
+                    transaction_id: value.transaction_id?,
                 })
             }
         }
         impl ::std::convert::From<super::Offer> for Offer {
             fn from(value: super::Offer) -> Self {
                 Self {
+                    id: Ok(value.id),
                     original_price: Ok(value.original_price),
                     price: Ok(value.price),
                     status: Ok(value.status),
+                    transaction_id: Ok(value.transaction_id),
                 }
             }
         }
@@ -7178,6 +13850,148 @@ pub mod types {
             }
         }
         #[derive(Clone, Debug)]
+        pub struct OrderInvoice {
+            id: ::std::result::Result<::uuid::Uuid, ::std::string::String>,
+            issue_date: ::std::result::Result<
+                ::chrono::DateTime<::chrono::offset::Utc>,
+                ::std::string::String,
+            >,
+            number: ::std::result::Result<::std::string::String, ::std::string::String>,
+            order_id: ::std::result::Result<::uuid::Uuid, ::std::string::String>,
+            pdf_url: ::std::result::Result<
+                ::std::option::Option<::std::string::String>,
+                ::std::string::String,
+            >,
+            status: ::std::result::Result<::std::string::String, ::std::string::String>,
+            total: ::std::result::Result<super::Money, ::std::string::String>,
+        }
+        impl ::std::default::Default for OrderInvoice {
+            fn default() -> Self {
+                Self {
+                    id: Err("no value supplied for id".to_string()),
+                    issue_date: Err("no value supplied for issue_date".to_string()),
+                    number: Err("no value supplied for number".to_string()),
+                    order_id: Err("no value supplied for order_id".to_string()),
+                    pdf_url: Ok(Default::default()),
+                    status: Err("no value supplied for status".to_string()),
+                    total: Err("no value supplied for total".to_string()),
+                }
+            }
+        }
+        impl OrderInvoice {
+            pub fn id<T>(mut self, value: T) -> Self
+            where
+                T: ::std::convert::TryInto<::uuid::Uuid>,
+                T::Error: ::std::fmt::Display,
+            {
+                self.id = value
+                    .try_into()
+                    .map_err(|e| format!("error converting supplied value for id: {e}"));
+                self
+            }
+            pub fn issue_date<T>(mut self, value: T) -> Self
+            where
+                T: ::std::convert::TryInto<::chrono::DateTime<::chrono::offset::Utc>>,
+                T::Error: ::std::fmt::Display,
+            {
+                self.issue_date = value
+                    .try_into()
+                    .map_err(|e| {
+                        format!("error converting supplied value for issue_date: {e}")
+                    });
+                self
+            }
+            pub fn number<T>(mut self, value: T) -> Self
+            where
+                T: ::std::convert::TryInto<::std::string::String>,
+                T::Error: ::std::fmt::Display,
+            {
+                self.number = value
+                    .try_into()
+                    .map_err(|e| {
+                        format!("error converting supplied value for number: {e}")
+                    });
+                self
+            }
+            pub fn order_id<T>(mut self, value: T) -> Self
+            where
+                T: ::std::convert::TryInto<::uuid::Uuid>,
+                T::Error: ::std::fmt::Display,
+            {
+                self.order_id = value
+                    .try_into()
+                    .map_err(|e| {
+                        format!("error converting supplied value for order_id: {e}")
+                    });
+                self
+            }
+            pub fn pdf_url<T>(mut self, value: T) -> Self
+            where
+                T: ::std::convert::TryInto<::std::option::Option<::std::string::String>>,
+                T::Error: ::std::fmt::Display,
+            {
+                self.pdf_url = value
+                    .try_into()
+                    .map_err(|e| {
+                        format!("error converting supplied value for pdf_url: {e}")
+                    });
+                self
+            }
+            pub fn status<T>(mut self, value: T) -> Self
+            where
+                T: ::std::convert::TryInto<::std::string::String>,
+                T::Error: ::std::fmt::Display,
+            {
+                self.status = value
+                    .try_into()
+                    .map_err(|e| {
+                        format!("error converting supplied value for status: {e}")
+                    });
+                self
+            }
+            pub fn total<T>(mut self, value: T) -> Self
+            where
+                T: ::std::convert::TryInto<super::Money>,
+                T::Error: ::std::fmt::Display,
+            {
+                self.total = value
+                    .try_into()
+                    .map_err(|e| {
+                        format!("error converting supplied value for total: {e}")
+                    });
+                self
+            }
+        }
+        impl ::std::convert::TryFrom<OrderInvoice> for super::OrderInvoice {
+            type Error = super::error::ConversionError;
+            fn try_from(
+                value: OrderInvoice,
+            ) -> ::std::result::Result<Self, super::error::ConversionError> {
+                Ok(Self {
+                    id: value.id?,
+                    issue_date: value.issue_date?,
+                    number: value.number?,
+                    order_id: value.order_id?,
+                    pdf_url: value.pdf_url?,
+                    status: value.status?,
+                    total: value.total?,
+                })
+            }
+        }
+        impl ::std::convert::From<super::OrderInvoice> for OrderInvoice {
+            fn from(value: super::OrderInvoice) -> Self {
+                Self {
+                    id: Ok(value.id),
+                    issue_date: Ok(value.issue_date),
+                    number: Ok(value.number),
+                    order_id: Ok(value.order_id),
+                    pdf_url: Ok(value.pdf_url),
+                    status: Ok(value.status),
+                    total: Ok(value.total),
+                }
+            }
+        }
+        #[derive(Clone, Debug)]
         pub struct OrderItem {
             item_id: ::std::result::Result<
                 ::std::option::Option<i64>,
@@ -7501,6 +14315,113 @@ pub mod types {
             }
         }
         #[derive(Clone, Debug)]
+        pub struct PlatformListing {
+            platform: ::std::result::Result<
+                ::std::string::String,
+                ::std::string::String,
+            >,
+            price: ::std::result::Result<
+                ::std::option::Option<super::Money>,
+                ::std::string::String,
+            >,
+        }
+        impl ::std::default::Default for PlatformListing {
+            fn default() -> Self {
+                Self {
+                    platform: Err("no value supplied for platform".to_string()),
+                    price: Ok(Default::default()),
+                }
+            }
+        }
+        impl PlatformListing {
+            pub fn platform<T>(mut self, value: T) -> Self
+            where
+                T: ::std::convert::TryInto<::std::string::String>,
+                T::Error: ::std::fmt::Display,
+            {
+                self.platform = value
+                    .try_into()
+                    .map_err(|e| {
+                        format!("error converting supplied value for platform: {e}")
+                    });
+                self
+            }
+            pub fn price<T>(mut self, value: T) -> Self
+            where
+                T: ::std::convert::TryInto<::std::option::Option<super::Money>>,
+                T::Error: ::std::fmt::Display,
+            {
+                self.price = value
+                    .try_into()
+                    .map_err(|e| {
+                        format!("error converting supplied value for price: {e}")
+                    });
+                self
+            }
+        }
+        impl ::std::convert::TryFrom<PlatformListing> for super::PlatformListing {
+            type Error = super::error::ConversionError;
+            fn try_from(
+                value: PlatformListing,
+            ) -> ::std::result::Result<Self, super::error::ConversionError> {
+                Ok(Self {
+                    platform: value.platform?,
+                    price: value.price?,
+                })
+            }
+        }
+        impl ::std::convert::From<super::PlatformListing> for PlatformListing {
+            fn from(value: super::PlatformListing) -> Self {
+                Self {
+                    platform: Ok(value.platform),
+                    price: Ok(value.price),
+                }
+            }
+        }
+        #[derive(Clone, Debug)]
+        pub struct PlatformListingUpdateRequest {
+            price: ::std::result::Result<
+                ::std::option::Option<super::Money>,
+                ::std::string::String,
+            >,
+        }
+        impl ::std::default::Default for PlatformListingUpdateRequest {
+            fn default() -> Self {
+                Self {
+                    price: Ok(Default::default()),
+                }
+            }
+        }
+        impl PlatformListingUpdateRequest {
+            pub fn price<T>(mut self, value: T) -> Self
+            where
+                T: ::std::convert::TryInto<::std::option::Option<super::Money>>,
+                T::Error: ::std::fmt::Display,
+            {
+                self.price = value
+                    .try_into()
+                    .map_err(|e| {
+                        format!("error converting supplied value for price: {e}")
+                    });
+                self
+            }
+        }
+        impl ::std::convert::TryFrom<PlatformListingUpdateRequest>
+        for super::PlatformListingUpdateRequest {
+            type Error = super::error::ConversionError;
+            fn try_from(
+                value: PlatformListingUpdateRequest,
+            ) -> ::std::result::Result<Self, super::error::ConversionError> {
+                Ok(Self { price: value.price? })
+            }
+        }
+        impl ::std::convert::From<super::PlatformListingUpdateRequest>
+        for PlatformListingUpdateRequest {
+            fn from(value: super::PlatformListingUpdateRequest) -> Self {
+                Self { price: Ok(value.price) }
+            }
+        }
+        #[derive(Clone, Debug)]
         pub struct PriceDropRequest {
             account_ids: ::std::result::Result<
                 ::std::option::Option<::std::vec::Vec<::uuid::Uuid>>,
@@ -7639,6 +14560,322 @@ pub mod types {
             }
         }
         #[derive(Clone, Debug)]
+        pub struct PriceEstimation {
+            curve: ::std::result::Result<
+                ::std::option::Option<::std::vec::Vec<super::PriceEstimationPoint>>,
+                ::std::string::String,
+            >,
+            distribution: ::std::result::Result<
+                ::std::option::Option<super::MarketPriceDistribution>,
+                ::std::string::String,
+            >,
+            evaluated_price: ::std::result::Result<super::Money, ::std::string::String>,
+            from_model: ::std::result::Result<bool, ::std::string::String>,
+            listing_price: ::std::result::Result<super::Money, ::std::string::String>,
+            median_beyond_days: ::std::result::Result<
+                ::std::option::Option<i64>,
+                ::std::string::String,
+            >,
+            median_days: ::std::result::Result<
+                ::std::option::Option<f64>,
+                ::std::string::String,
+            >,
+            model_version: ::std::result::Result<
+                ::std::option::Option<::std::string::String>,
+                ::std::string::String,
+            >,
+            net_price: ::std::result::Result<super::Money, ::std::string::String>,
+            price_range: ::std::result::Result<super::MoneyRange, ::std::string::String>,
+            sale_probability30d: ::std::result::Result<
+                ::std::option::Option<f64>,
+                ::std::string::String,
+            >,
+        }
+        impl ::std::default::Default for PriceEstimation {
+            fn default() -> Self {
+                Self {
+                    curve: Ok(Default::default()),
+                    distribution: Ok(Default::default()),
+                    evaluated_price: Err(
+                        "no value supplied for evaluated_price".to_string(),
+                    ),
+                    from_model: Err("no value supplied for from_model".to_string()),
+                    listing_price: Err(
+                        "no value supplied for listing_price".to_string(),
+                    ),
+                    median_beyond_days: Ok(Default::default()),
+                    median_days: Ok(Default::default()),
+                    model_version: Ok(Default::default()),
+                    net_price: Err("no value supplied for net_price".to_string()),
+                    price_range: Err("no value supplied for price_range".to_string()),
+                    sale_probability30d: Ok(Default::default()),
+                }
+            }
+        }
+        impl PriceEstimation {
+            pub fn curve<T>(mut self, value: T) -> Self
+            where
+                T: ::std::convert::TryInto<
+                    ::std::option::Option<::std::vec::Vec<super::PriceEstimationPoint>>,
+                >,
+                T::Error: ::std::fmt::Display,
+            {
+                self.curve = value
+                    .try_into()
+                    .map_err(|e| {
+                        format!("error converting supplied value for curve: {e}")
+                    });
+                self
+            }
+            pub fn distribution<T>(mut self, value: T) -> Self
+            where
+                T: ::std::convert::TryInto<
+                    ::std::option::Option<super::MarketPriceDistribution>,
+                >,
+                T::Error: ::std::fmt::Display,
+            {
+                self.distribution = value
+                    .try_into()
+                    .map_err(|e| {
+                        format!("error converting supplied value for distribution: {e}")
+                    });
+                self
+            }
+            pub fn evaluated_price<T>(mut self, value: T) -> Self
+            where
+                T: ::std::convert::TryInto<super::Money>,
+                T::Error: ::std::fmt::Display,
+            {
+                self.evaluated_price = value
+                    .try_into()
+                    .map_err(|e| {
+                        format!(
+                            "error converting supplied value for evaluated_price: {e}"
+                        )
+                    });
+                self
+            }
+            pub fn from_model<T>(mut self, value: T) -> Self
+            where
+                T: ::std::convert::TryInto<bool>,
+                T::Error: ::std::fmt::Display,
+            {
+                self.from_model = value
+                    .try_into()
+                    .map_err(|e| {
+                        format!("error converting supplied value for from_model: {e}")
+                    });
+                self
+            }
+            pub fn listing_price<T>(mut self, value: T) -> Self
+            where
+                T: ::std::convert::TryInto<super::Money>,
+                T::Error: ::std::fmt::Display,
+            {
+                self.listing_price = value
+                    .try_into()
+                    .map_err(|e| {
+                        format!("error converting supplied value for listing_price: {e}")
+                    });
+                self
+            }
+            pub fn median_beyond_days<T>(mut self, value: T) -> Self
+            where
+                T: ::std::convert::TryInto<::std::option::Option<i64>>,
+                T::Error: ::std::fmt::Display,
+            {
+                self.median_beyond_days = value
+                    .try_into()
+                    .map_err(|e| {
+                        format!(
+                            "error converting supplied value for median_beyond_days: {e}"
+                        )
+                    });
+                self
+            }
+            pub fn median_days<T>(mut self, value: T) -> Self
+            where
+                T: ::std::convert::TryInto<::std::option::Option<f64>>,
+                T::Error: ::std::fmt::Display,
+            {
+                self.median_days = value
+                    .try_into()
+                    .map_err(|e| {
+                        format!("error converting supplied value for median_days: {e}")
+                    });
+                self
+            }
+            pub fn model_version<T>(mut self, value: T) -> Self
+            where
+                T: ::std::convert::TryInto<::std::option::Option<::std::string::String>>,
+                T::Error: ::std::fmt::Display,
+            {
+                self.model_version = value
+                    .try_into()
+                    .map_err(|e| {
+                        format!("error converting supplied value for model_version: {e}")
+                    });
+                self
+            }
+            pub fn net_price<T>(mut self, value: T) -> Self
+            where
+                T: ::std::convert::TryInto<super::Money>,
+                T::Error: ::std::fmt::Display,
+            {
+                self.net_price = value
+                    .try_into()
+                    .map_err(|e| {
+                        format!("error converting supplied value for net_price: {e}")
+                    });
+                self
+            }
+            pub fn price_range<T>(mut self, value: T) -> Self
+            where
+                T: ::std::convert::TryInto<super::MoneyRange>,
+                T::Error: ::std::fmt::Display,
+            {
+                self.price_range = value
+                    .try_into()
+                    .map_err(|e| {
+                        format!("error converting supplied value for price_range: {e}")
+                    });
+                self
+            }
+            pub fn sale_probability30d<T>(mut self, value: T) -> Self
+            where
+                T: ::std::convert::TryInto<::std::option::Option<f64>>,
+                T::Error: ::std::fmt::Display,
+            {
+                self.sale_probability30d = value
+                    .try_into()
+                    .map_err(|e| {
+                        format!(
+                            "error converting supplied value for sale_probability30d: {e}"
+                        )
+                    });
+                self
+            }
+        }
+        impl ::std::convert::TryFrom<PriceEstimation> for super::PriceEstimation {
+            type Error = super::error::ConversionError;
+            fn try_from(
+                value: PriceEstimation,
+            ) -> ::std::result::Result<Self, super::error::ConversionError> {
+                Ok(Self {
+                    curve: value.curve?,
+                    distribution: value.distribution?,
+                    evaluated_price: value.evaluated_price?,
+                    from_model: value.from_model?,
+                    listing_price: value.listing_price?,
+                    median_beyond_days: value.median_beyond_days?,
+                    median_days: value.median_days?,
+                    model_version: value.model_version?,
+                    net_price: value.net_price?,
+                    price_range: value.price_range?,
+                    sale_probability30d: value.sale_probability30d?,
+                })
+            }
+        }
+        impl ::std::convert::From<super::PriceEstimation> for PriceEstimation {
+            fn from(value: super::PriceEstimation) -> Self {
+                Self {
+                    curve: Ok(value.curve),
+                    distribution: Ok(value.distribution),
+                    evaluated_price: Ok(value.evaluated_price),
+                    from_model: Ok(value.from_model),
+                    listing_price: Ok(value.listing_price),
+                    median_beyond_days: Ok(value.median_beyond_days),
+                    median_days: Ok(value.median_days),
+                    model_version: Ok(value.model_version),
+                    net_price: Ok(value.net_price),
+                    price_range: Ok(value.price_range),
+                    sale_probability30d: Ok(value.sale_probability30d),
+                }
+            }
+        }
+        #[derive(Clone, Debug)]
+        pub struct PriceEstimationPoint {
+            median_days: ::std::result::Result<
+                ::std::option::Option<f64>,
+                ::std::string::String,
+            >,
+            price: ::std::result::Result<super::Money, ::std::string::String>,
+            sale_probability30d: ::std::result::Result<f64, ::std::string::String>,
+        }
+        impl ::std::default::Default for PriceEstimationPoint {
+            fn default() -> Self {
+                Self {
+                    median_days: Ok(Default::default()),
+                    price: Err("no value supplied for price".to_string()),
+                    sale_probability30d: Err(
+                        "no value supplied for sale_probability30d".to_string(),
+                    ),
+                }
+            }
+        }
+        impl PriceEstimationPoint {
+            pub fn median_days<T>(mut self, value: T) -> Self
+            where
+                T: ::std::convert::TryInto<::std::option::Option<f64>>,
+                T::Error: ::std::fmt::Display,
+            {
+                self.median_days = value
+                    .try_into()
+                    .map_err(|e| {
+                        format!("error converting supplied value for median_days: {e}")
+                    });
+                self
+            }
+            pub fn price<T>(mut self, value: T) -> Self
+            where
+                T: ::std::convert::TryInto<super::Money>,
+                T::Error: ::std::fmt::Display,
+            {
+                self.price = value
+                    .try_into()
+                    .map_err(|e| {
+                        format!("error converting supplied value for price: {e}")
+                    });
+                self
+            }
+            pub fn sale_probability30d<T>(mut self, value: T) -> Self
+            where
+                T: ::std::convert::TryInto<f64>,
+                T::Error: ::std::fmt::Display,
+            {
+                self.sale_probability30d = value
+                    .try_into()
+                    .map_err(|e| {
+                        format!(
+                            "error converting supplied value for sale_probability30d: {e}"
+                        )
+                    });
+                self
+            }
+        }
+        impl ::std::convert::TryFrom<PriceEstimationPoint>
+        for super::PriceEstimationPoint {
+            type Error = super::error::ConversionError;
+            fn try_from(
+                value: PriceEstimationPoint,
+            ) -> ::std::result::Result<Self, super::error::ConversionError> {
+                Ok(Self {
+                    median_days: value.median_days?,
+                    price: value.price?,
+                    sale_probability30d: value.sale_probability30d?,
+                })
+            }
+        }
+        impl ::std::convert::From<super::PriceEstimationPoint> for PriceEstimationPoint {
+            fn from(value: super::PriceEstimationPoint) -> Self {
+                Self {
+                    median_days: Ok(value.median_days),
+                    price: Ok(value.price),
+                    sale_probability30d: Ok(value.sale_probability30d),
+                }
+            }
+        }
+        #[derive(Clone, Debug)]
         pub struct PublishRequest {
             account_ids: ::std::result::Result<
                 ::std::vec::Vec<::uuid::Uuid>,
@@ -7726,9 +14963,1146 @@ pub mod types {
             }
         }
         #[derive(Clone, Debug)]
+        pub struct PurchasePriceApplication {
+            errors: ::std::result::Result<
+                ::std::vec::Vec<super::PurchasePriceSkip>,
+                ::std::string::String,
+            >,
+            items: ::std::result::Result<
+                ::std::vec::Vec<super::PurchasePriceWrite>,
+                ::std::string::String,
+            >,
+            remaining: ::std::result::Result<i64, ::std::string::String>,
+            skipped: ::std::result::Result<
+                ::std::vec::Vec<super::PurchasePriceSkip>,
+                ::std::string::String,
+            >,
+            written: ::std::result::Result<i64, ::std::string::String>,
+        }
+        impl ::std::default::Default for PurchasePriceApplication {
+            fn default() -> Self {
+                Self {
+                    errors: Err("no value supplied for errors".to_string()),
+                    items: Err("no value supplied for items".to_string()),
+                    remaining: Err("no value supplied for remaining".to_string()),
+                    skipped: Err("no value supplied for skipped".to_string()),
+                    written: Err("no value supplied for written".to_string()),
+                }
+            }
+        }
+        impl PurchasePriceApplication {
+            pub fn errors<T>(mut self, value: T) -> Self
+            where
+                T: ::std::convert::TryInto<::std::vec::Vec<super::PurchasePriceSkip>>,
+                T::Error: ::std::fmt::Display,
+            {
+                self.errors = value
+                    .try_into()
+                    .map_err(|e| {
+                        format!("error converting supplied value for errors: {e}")
+                    });
+                self
+            }
+            pub fn items<T>(mut self, value: T) -> Self
+            where
+                T: ::std::convert::TryInto<::std::vec::Vec<super::PurchasePriceWrite>>,
+                T::Error: ::std::fmt::Display,
+            {
+                self.items = value
+                    .try_into()
+                    .map_err(|e| {
+                        format!("error converting supplied value for items: {e}")
+                    });
+                self
+            }
+            pub fn remaining<T>(mut self, value: T) -> Self
+            where
+                T: ::std::convert::TryInto<i64>,
+                T::Error: ::std::fmt::Display,
+            {
+                self.remaining = value
+                    .try_into()
+                    .map_err(|e| {
+                        format!("error converting supplied value for remaining: {e}")
+                    });
+                self
+            }
+            pub fn skipped<T>(mut self, value: T) -> Self
+            where
+                T: ::std::convert::TryInto<::std::vec::Vec<super::PurchasePriceSkip>>,
+                T::Error: ::std::fmt::Display,
+            {
+                self.skipped = value
+                    .try_into()
+                    .map_err(|e| {
+                        format!("error converting supplied value for skipped: {e}")
+                    });
+                self
+            }
+            pub fn written<T>(mut self, value: T) -> Self
+            where
+                T: ::std::convert::TryInto<i64>,
+                T::Error: ::std::fmt::Display,
+            {
+                self.written = value
+                    .try_into()
+                    .map_err(|e| {
+                        format!("error converting supplied value for written: {e}")
+                    });
+                self
+            }
+        }
+        impl ::std::convert::TryFrom<PurchasePriceApplication>
+        for super::PurchasePriceApplication {
+            type Error = super::error::ConversionError;
+            fn try_from(
+                value: PurchasePriceApplication,
+            ) -> ::std::result::Result<Self, super::error::ConversionError> {
+                Ok(Self {
+                    errors: value.errors?,
+                    items: value.items?,
+                    remaining: value.remaining?,
+                    skipped: value.skipped?,
+                    written: value.written?,
+                })
+            }
+        }
+        impl ::std::convert::From<super::PurchasePriceApplication>
+        for PurchasePriceApplication {
+            fn from(value: super::PurchasePriceApplication) -> Self {
+                Self {
+                    errors: Ok(value.errors),
+                    items: Ok(value.items),
+                    remaining: Ok(value.remaining),
+                    skipped: Ok(value.skipped),
+                    written: Ok(value.written),
+                }
+            }
+        }
+        #[derive(Clone, Debug)]
+        pub struct PurchasePriceApplicationRequest {
+            batch_size: ::std::result::Result<
+                ::std::option::Option<i64>,
+                ::std::string::String,
+            >,
+            item_ids: ::std::result::Result<
+                ::std::option::Option<::std::vec::Vec<i64>>,
+                ::std::string::String,
+            >,
+            rules: ::std::result::Result<
+                ::std::vec::Vec<super::PurchasePriceRule>,
+                ::std::string::String,
+            >,
+        }
+        impl ::std::default::Default for PurchasePriceApplicationRequest {
+            fn default() -> Self {
+                Self {
+                    batch_size: Ok(Default::default()),
+                    item_ids: Ok(Default::default()),
+                    rules: Err("no value supplied for rules".to_string()),
+                }
+            }
+        }
+        impl PurchasePriceApplicationRequest {
+            pub fn batch_size<T>(mut self, value: T) -> Self
+            where
+                T: ::std::convert::TryInto<::std::option::Option<i64>>,
+                T::Error: ::std::fmt::Display,
+            {
+                self.batch_size = value
+                    .try_into()
+                    .map_err(|e| {
+                        format!("error converting supplied value for batch_size: {e}")
+                    });
+                self
+            }
+            pub fn item_ids<T>(mut self, value: T) -> Self
+            where
+                T: ::std::convert::TryInto<::std::option::Option<::std::vec::Vec<i64>>>,
+                T::Error: ::std::fmt::Display,
+            {
+                self.item_ids = value
+                    .try_into()
+                    .map_err(|e| {
+                        format!("error converting supplied value for item_ids: {e}")
+                    });
+                self
+            }
+            pub fn rules<T>(mut self, value: T) -> Self
+            where
+                T: ::std::convert::TryInto<::std::vec::Vec<super::PurchasePriceRule>>,
+                T::Error: ::std::fmt::Display,
+            {
+                self.rules = value
+                    .try_into()
+                    .map_err(|e| {
+                        format!("error converting supplied value for rules: {e}")
+                    });
+                self
+            }
+        }
+        impl ::std::convert::TryFrom<PurchasePriceApplicationRequest>
+        for super::PurchasePriceApplicationRequest {
+            type Error = super::error::ConversionError;
+            fn try_from(
+                value: PurchasePriceApplicationRequest,
+            ) -> ::std::result::Result<Self, super::error::ConversionError> {
+                Ok(Self {
+                    batch_size: value.batch_size?,
+                    item_ids: value.item_ids?,
+                    rules: value.rules?,
+                })
+            }
+        }
+        impl ::std::convert::From<super::PurchasePriceApplicationRequest>
+        for PurchasePriceApplicationRequest {
+            fn from(value: super::PurchasePriceApplicationRequest) -> Self {
+                Self {
+                    batch_size: Ok(value.batch_size),
+                    item_ids: Ok(value.item_ids),
+                    rules: Ok(value.rules),
+                }
+            }
+        }
+        #[derive(Clone, Debug)]
+        pub struct PurchasePriceCount {
+            sold: ::std::result::Result<i64, ::std::string::String>,
+            total: ::std::result::Result<i64, ::std::string::String>,
+            unsold: ::std::result::Result<i64, ::std::string::String>,
+        }
+        impl ::std::default::Default for PurchasePriceCount {
+            fn default() -> Self {
+                Self {
+                    sold: Err("no value supplied for sold".to_string()),
+                    total: Err("no value supplied for total".to_string()),
+                    unsold: Err("no value supplied for unsold".to_string()),
+                }
+            }
+        }
+        impl PurchasePriceCount {
+            pub fn sold<T>(mut self, value: T) -> Self
+            where
+                T: ::std::convert::TryInto<i64>,
+                T::Error: ::std::fmt::Display,
+            {
+                self.sold = value
+                    .try_into()
+                    .map_err(|e| {
+                        format!("error converting supplied value for sold: {e}")
+                    });
+                self
+            }
+            pub fn total<T>(mut self, value: T) -> Self
+            where
+                T: ::std::convert::TryInto<i64>,
+                T::Error: ::std::fmt::Display,
+            {
+                self.total = value
+                    .try_into()
+                    .map_err(|e| {
+                        format!("error converting supplied value for total: {e}")
+                    });
+                self
+            }
+            pub fn unsold<T>(mut self, value: T) -> Self
+            where
+                T: ::std::convert::TryInto<i64>,
+                T::Error: ::std::fmt::Display,
+            {
+                self.unsold = value
+                    .try_into()
+                    .map_err(|e| {
+                        format!("error converting supplied value for unsold: {e}")
+                    });
+                self
+            }
+        }
+        impl ::std::convert::TryFrom<PurchasePriceCount> for super::PurchasePriceCount {
+            type Error = super::error::ConversionError;
+            fn try_from(
+                value: PurchasePriceCount,
+            ) -> ::std::result::Result<Self, super::error::ConversionError> {
+                Ok(Self {
+                    sold: value.sold?,
+                    total: value.total?,
+                    unsold: value.unsold?,
+                })
+            }
+        }
+        impl ::std::convert::From<super::PurchasePriceCount> for PurchasePriceCount {
+            fn from(value: super::PurchasePriceCount) -> Self {
+                Self {
+                    sold: Ok(value.sold),
+                    total: Ok(value.total),
+                    unsold: Ok(value.unsold),
+                }
+            }
+        }
+        #[derive(Clone, Debug)]
+        pub struct PurchasePriceItem {
+            id: ::std::result::Result<i64, ::std::string::String>,
+            name: ::std::result::Result<::std::string::String, ::std::string::String>,
+            rules: ::std::result::Result<::std::vec::Vec<i64>, ::std::string::String>,
+            sold: ::std::result::Result<bool, ::std::string::String>,
+        }
+        impl ::std::default::Default for PurchasePriceItem {
+            fn default() -> Self {
+                Self {
+                    id: Err("no value supplied for id".to_string()),
+                    name: Err("no value supplied for name".to_string()),
+                    rules: Err("no value supplied for rules".to_string()),
+                    sold: Err("no value supplied for sold".to_string()),
+                }
+            }
+        }
+        impl PurchasePriceItem {
+            pub fn id<T>(mut self, value: T) -> Self
+            where
+                T: ::std::convert::TryInto<i64>,
+                T::Error: ::std::fmt::Display,
+            {
+                self.id = value
+                    .try_into()
+                    .map_err(|e| format!("error converting supplied value for id: {e}"));
+                self
+            }
+            pub fn name<T>(mut self, value: T) -> Self
+            where
+                T: ::std::convert::TryInto<::std::string::String>,
+                T::Error: ::std::fmt::Display,
+            {
+                self.name = value
+                    .try_into()
+                    .map_err(|e| {
+                        format!("error converting supplied value for name: {e}")
+                    });
+                self
+            }
+            pub fn rules<T>(mut self, value: T) -> Self
+            where
+                T: ::std::convert::TryInto<::std::vec::Vec<i64>>,
+                T::Error: ::std::fmt::Display,
+            {
+                self.rules = value
+                    .try_into()
+                    .map_err(|e| {
+                        format!("error converting supplied value for rules: {e}")
+                    });
+                self
+            }
+            pub fn sold<T>(mut self, value: T) -> Self
+            where
+                T: ::std::convert::TryInto<bool>,
+                T::Error: ::std::fmt::Display,
+            {
+                self.sold = value
+                    .try_into()
+                    .map_err(|e| {
+                        format!("error converting supplied value for sold: {e}")
+                    });
+                self
+            }
+        }
+        impl ::std::convert::TryFrom<PurchasePriceItem> for super::PurchasePriceItem {
+            type Error = super::error::ConversionError;
+            fn try_from(
+                value: PurchasePriceItem,
+            ) -> ::std::result::Result<Self, super::error::ConversionError> {
+                Ok(Self {
+                    id: value.id?,
+                    name: value.name?,
+                    rules: value.rules?,
+                    sold: value.sold?,
+                })
+            }
+        }
+        impl ::std::convert::From<super::PurchasePriceItem> for PurchasePriceItem {
+            fn from(value: super::PurchasePriceItem) -> Self {
+                Self {
+                    id: Ok(value.id),
+                    name: Ok(value.name),
+                    rules: Ok(value.rules),
+                    sold: Ok(value.sold),
+                }
+            }
+        }
+        #[derive(Clone, Debug)]
+        pub struct PurchasePriceRule {
+            all_of: ::std::result::Result<
+                ::std::vec::Vec<::std::vec::Vec<::std::string::String>>,
+                ::std::string::String,
+            >,
+            name: ::std::result::Result<
+                ::std::option::Option<::std::string::String>,
+                ::std::string::String,
+            >,
+            none_of: ::std::result::Result<
+                ::std::vec::Vec<::std::string::String>,
+                ::std::string::String,
+            >,
+            price: ::std::result::Result<super::Money, ::std::string::String>,
+        }
+        impl ::std::default::Default for PurchasePriceRule {
+            fn default() -> Self {
+                Self {
+                    all_of: Err("no value supplied for all_of".to_string()),
+                    name: Ok(Default::default()),
+                    none_of: Ok(Default::default()),
+                    price: Err("no value supplied for price".to_string()),
+                }
+            }
+        }
+        impl PurchasePriceRule {
+            pub fn all_of<T>(mut self, value: T) -> Self
+            where
+                T: ::std::convert::TryInto<
+                    ::std::vec::Vec<::std::vec::Vec<::std::string::String>>,
+                >,
+                T::Error: ::std::fmt::Display,
+            {
+                self.all_of = value
+                    .try_into()
+                    .map_err(|e| {
+                        format!("error converting supplied value for all_of: {e}")
+                    });
+                self
+            }
+            pub fn name<T>(mut self, value: T) -> Self
+            where
+                T: ::std::convert::TryInto<::std::option::Option<::std::string::String>>,
+                T::Error: ::std::fmt::Display,
+            {
+                self.name = value
+                    .try_into()
+                    .map_err(|e| {
+                        format!("error converting supplied value for name: {e}")
+                    });
+                self
+            }
+            pub fn none_of<T>(mut self, value: T) -> Self
+            where
+                T: ::std::convert::TryInto<::std::vec::Vec<::std::string::String>>,
+                T::Error: ::std::fmt::Display,
+            {
+                self.none_of = value
+                    .try_into()
+                    .map_err(|e| {
+                        format!("error converting supplied value for none_of: {e}")
+                    });
+                self
+            }
+            pub fn price<T>(mut self, value: T) -> Self
+            where
+                T: ::std::convert::TryInto<super::Money>,
+                T::Error: ::std::fmt::Display,
+            {
+                self.price = value
+                    .try_into()
+                    .map_err(|e| {
+                        format!("error converting supplied value for price: {e}")
+                    });
+                self
+            }
+        }
+        impl ::std::convert::TryFrom<PurchasePriceRule> for super::PurchasePriceRule {
+            type Error = super::error::ConversionError;
+            fn try_from(
+                value: PurchasePriceRule,
+            ) -> ::std::result::Result<Self, super::error::ConversionError> {
+                Ok(Self {
+                    all_of: value.all_of?,
+                    name: value.name?,
+                    none_of: value.none_of?,
+                    price: value.price?,
+                })
+            }
+        }
+        impl ::std::convert::From<super::PurchasePriceRule> for PurchasePriceRule {
+            fn from(value: super::PurchasePriceRule) -> Self {
+                Self {
+                    all_of: Ok(value.all_of),
+                    name: Ok(value.name),
+                    none_of: Ok(value.none_of),
+                    price: Ok(value.price),
+                }
+            }
+        }
+        #[derive(Clone, Debug)]
+        pub struct PurchasePriceRuleOutcome {
+            already_set: ::std::result::Result<i64, ::std::string::String>,
+            examples: ::std::result::Result<
+                ::std::vec::Vec<super::PurchasePriceItem>,
+                ::std::string::String,
+            >,
+            name: ::std::result::Result<
+                ::std::option::Option<::std::string::String>,
+                ::std::string::String,
+            >,
+            price: ::std::result::Result<super::Money, ::std::string::String>,
+            rule: ::std::result::Result<i64, ::std::string::String>,
+            to_write: ::std::result::Result<
+                super::PurchasePriceCount,
+                ::std::string::String,
+            >,
+        }
+        impl ::std::default::Default for PurchasePriceRuleOutcome {
+            fn default() -> Self {
+                Self {
+                    already_set: Err("no value supplied for already_set".to_string()),
+                    examples: Err("no value supplied for examples".to_string()),
+                    name: Ok(Default::default()),
+                    price: Err("no value supplied for price".to_string()),
+                    rule: Err("no value supplied for rule".to_string()),
+                    to_write: Err("no value supplied for to_write".to_string()),
+                }
+            }
+        }
+        impl PurchasePriceRuleOutcome {
+            pub fn already_set<T>(mut self, value: T) -> Self
+            where
+                T: ::std::convert::TryInto<i64>,
+                T::Error: ::std::fmt::Display,
+            {
+                self.already_set = value
+                    .try_into()
+                    .map_err(|e| {
+                        format!("error converting supplied value for already_set: {e}")
+                    });
+                self
+            }
+            pub fn examples<T>(mut self, value: T) -> Self
+            where
+                T: ::std::convert::TryInto<::std::vec::Vec<super::PurchasePriceItem>>,
+                T::Error: ::std::fmt::Display,
+            {
+                self.examples = value
+                    .try_into()
+                    .map_err(|e| {
+                        format!("error converting supplied value for examples: {e}")
+                    });
+                self
+            }
+            pub fn name<T>(mut self, value: T) -> Self
+            where
+                T: ::std::convert::TryInto<::std::option::Option<::std::string::String>>,
+                T::Error: ::std::fmt::Display,
+            {
+                self.name = value
+                    .try_into()
+                    .map_err(|e| {
+                        format!("error converting supplied value for name: {e}")
+                    });
+                self
+            }
+            pub fn price<T>(mut self, value: T) -> Self
+            where
+                T: ::std::convert::TryInto<super::Money>,
+                T::Error: ::std::fmt::Display,
+            {
+                self.price = value
+                    .try_into()
+                    .map_err(|e| {
+                        format!("error converting supplied value for price: {e}")
+                    });
+                self
+            }
+            pub fn rule<T>(mut self, value: T) -> Self
+            where
+                T: ::std::convert::TryInto<i64>,
+                T::Error: ::std::fmt::Display,
+            {
+                self.rule = value
+                    .try_into()
+                    .map_err(|e| {
+                        format!("error converting supplied value for rule: {e}")
+                    });
+                self
+            }
+            pub fn to_write<T>(mut self, value: T) -> Self
+            where
+                T: ::std::convert::TryInto<super::PurchasePriceCount>,
+                T::Error: ::std::fmt::Display,
+            {
+                self.to_write = value
+                    .try_into()
+                    .map_err(|e| {
+                        format!("error converting supplied value for to_write: {e}")
+                    });
+                self
+            }
+        }
+        impl ::std::convert::TryFrom<PurchasePriceRuleOutcome>
+        for super::PurchasePriceRuleOutcome {
+            type Error = super::error::ConversionError;
+            fn try_from(
+                value: PurchasePriceRuleOutcome,
+            ) -> ::std::result::Result<Self, super::error::ConversionError> {
+                Ok(Self {
+                    already_set: value.already_set?,
+                    examples: value.examples?,
+                    name: value.name?,
+                    price: value.price?,
+                    rule: value.rule?,
+                    to_write: value.to_write?,
+                })
+            }
+        }
+        impl ::std::convert::From<super::PurchasePriceRuleOutcome>
+        for PurchasePriceRuleOutcome {
+            fn from(value: super::PurchasePriceRuleOutcome) -> Self {
+                Self {
+                    already_set: Ok(value.already_set),
+                    examples: Ok(value.examples),
+                    name: Ok(value.name),
+                    price: Ok(value.price),
+                    rule: Ok(value.rule),
+                    to_write: Ok(value.to_write),
+                }
+            }
+        }
+        #[derive(Clone, Debug)]
+        pub struct PurchasePriceSimulation {
+            already_set: ::std::result::Result<
+                super::PurchasePriceCount,
+                ::std::string::String,
+            >,
+            ambiguous: ::std::result::Result<i64, ::std::string::String>,
+            ambiguous_items: ::std::result::Result<
+                ::std::vec::Vec<super::PurchasePriceItem>,
+                ::std::string::String,
+            >,
+            items: ::std::result::Result<i64, ::std::string::String>,
+            next_offset: ::std::result::Result<
+                ::std::option::Option<i64>,
+                ::std::string::String,
+            >,
+            rules: ::std::result::Result<
+                ::std::vec::Vec<super::PurchasePriceRuleOutcome>,
+                ::std::string::String,
+            >,
+            to_write: ::std::result::Result<
+                super::PurchasePriceCount,
+                ::std::string::String,
+            >,
+            unmatched: ::std::result::Result<
+                super::PurchasePriceCount,
+                ::std::string::String,
+            >,
+            unmatched_items: ::std::result::Result<
+                ::std::vec::Vec<super::PurchasePriceItem>,
+                ::std::string::String,
+            >,
+        }
+        impl ::std::default::Default for PurchasePriceSimulation {
+            fn default() -> Self {
+                Self {
+                    already_set: Err("no value supplied for already_set".to_string()),
+                    ambiguous: Err("no value supplied for ambiguous".to_string()),
+                    ambiguous_items: Err(
+                        "no value supplied for ambiguous_items".to_string(),
+                    ),
+                    items: Err("no value supplied for items".to_string()),
+                    next_offset: Ok(Default::default()),
+                    rules: Err("no value supplied for rules".to_string()),
+                    to_write: Err("no value supplied for to_write".to_string()),
+                    unmatched: Err("no value supplied for unmatched".to_string()),
+                    unmatched_items: Err(
+                        "no value supplied for unmatched_items".to_string(),
+                    ),
+                }
+            }
+        }
+        impl PurchasePriceSimulation {
+            pub fn already_set<T>(mut self, value: T) -> Self
+            where
+                T: ::std::convert::TryInto<super::PurchasePriceCount>,
+                T::Error: ::std::fmt::Display,
+            {
+                self.already_set = value
+                    .try_into()
+                    .map_err(|e| {
+                        format!("error converting supplied value for already_set: {e}")
+                    });
+                self
+            }
+            pub fn ambiguous<T>(mut self, value: T) -> Self
+            where
+                T: ::std::convert::TryInto<i64>,
+                T::Error: ::std::fmt::Display,
+            {
+                self.ambiguous = value
+                    .try_into()
+                    .map_err(|e| {
+                        format!("error converting supplied value for ambiguous: {e}")
+                    });
+                self
+            }
+            pub fn ambiguous_items<T>(mut self, value: T) -> Self
+            where
+                T: ::std::convert::TryInto<::std::vec::Vec<super::PurchasePriceItem>>,
+                T::Error: ::std::fmt::Display,
+            {
+                self.ambiguous_items = value
+                    .try_into()
+                    .map_err(|e| {
+                        format!(
+                            "error converting supplied value for ambiguous_items: {e}"
+                        )
+                    });
+                self
+            }
+            pub fn items<T>(mut self, value: T) -> Self
+            where
+                T: ::std::convert::TryInto<i64>,
+                T::Error: ::std::fmt::Display,
+            {
+                self.items = value
+                    .try_into()
+                    .map_err(|e| {
+                        format!("error converting supplied value for items: {e}")
+                    });
+                self
+            }
+            pub fn next_offset<T>(mut self, value: T) -> Self
+            where
+                T: ::std::convert::TryInto<::std::option::Option<i64>>,
+                T::Error: ::std::fmt::Display,
+            {
+                self.next_offset = value
+                    .try_into()
+                    .map_err(|e| {
+                        format!("error converting supplied value for next_offset: {e}")
+                    });
+                self
+            }
+            pub fn rules<T>(mut self, value: T) -> Self
+            where
+                T: ::std::convert::TryInto<
+                    ::std::vec::Vec<super::PurchasePriceRuleOutcome>,
+                >,
+                T::Error: ::std::fmt::Display,
+            {
+                self.rules = value
+                    .try_into()
+                    .map_err(|e| {
+                        format!("error converting supplied value for rules: {e}")
+                    });
+                self
+            }
+            pub fn to_write<T>(mut self, value: T) -> Self
+            where
+                T: ::std::convert::TryInto<super::PurchasePriceCount>,
+                T::Error: ::std::fmt::Display,
+            {
+                self.to_write = value
+                    .try_into()
+                    .map_err(|e| {
+                        format!("error converting supplied value for to_write: {e}")
+                    });
+                self
+            }
+            pub fn unmatched<T>(mut self, value: T) -> Self
+            where
+                T: ::std::convert::TryInto<super::PurchasePriceCount>,
+                T::Error: ::std::fmt::Display,
+            {
+                self.unmatched = value
+                    .try_into()
+                    .map_err(|e| {
+                        format!("error converting supplied value for unmatched: {e}")
+                    });
+                self
+            }
+            pub fn unmatched_items<T>(mut self, value: T) -> Self
+            where
+                T: ::std::convert::TryInto<::std::vec::Vec<super::PurchasePriceItem>>,
+                T::Error: ::std::fmt::Display,
+            {
+                self.unmatched_items = value
+                    .try_into()
+                    .map_err(|e| {
+                        format!(
+                            "error converting supplied value for unmatched_items: {e}"
+                        )
+                    });
+                self
+            }
+        }
+        impl ::std::convert::TryFrom<PurchasePriceSimulation>
+        for super::PurchasePriceSimulation {
+            type Error = super::error::ConversionError;
+            fn try_from(
+                value: PurchasePriceSimulation,
+            ) -> ::std::result::Result<Self, super::error::ConversionError> {
+                Ok(Self {
+                    already_set: value.already_set?,
+                    ambiguous: value.ambiguous?,
+                    ambiguous_items: value.ambiguous_items?,
+                    items: value.items?,
+                    next_offset: value.next_offset?,
+                    rules: value.rules?,
+                    to_write: value.to_write?,
+                    unmatched: value.unmatched?,
+                    unmatched_items: value.unmatched_items?,
+                })
+            }
+        }
+        impl ::std::convert::From<super::PurchasePriceSimulation>
+        for PurchasePriceSimulation {
+            fn from(value: super::PurchasePriceSimulation) -> Self {
+                Self {
+                    already_set: Ok(value.already_set),
+                    ambiguous: Ok(value.ambiguous),
+                    ambiguous_items: Ok(value.ambiguous_items),
+                    items: Ok(value.items),
+                    next_offset: Ok(value.next_offset),
+                    rules: Ok(value.rules),
+                    to_write: Ok(value.to_write),
+                    unmatched: Ok(value.unmatched),
+                    unmatched_items: Ok(value.unmatched_items),
+                }
+            }
+        }
+        #[derive(Clone, Debug)]
+        pub struct PurchasePriceSimulationRequest {
+            limit: ::std::result::Result<
+                ::std::option::Option<i64>,
+                ::std::string::String,
+            >,
+            offset: ::std::result::Result<
+                ::std::option::Option<i64>,
+                ::std::string::String,
+            >,
+            rules: ::std::result::Result<
+                ::std::vec::Vec<super::PurchasePriceRule>,
+                ::std::string::String,
+            >,
+        }
+        impl ::std::default::Default for PurchasePriceSimulationRequest {
+            fn default() -> Self {
+                Self {
+                    limit: Ok(Default::default()),
+                    offset: Ok(Default::default()),
+                    rules: Err("no value supplied for rules".to_string()),
+                }
+            }
+        }
+        impl PurchasePriceSimulationRequest {
+            pub fn limit<T>(mut self, value: T) -> Self
+            where
+                T: ::std::convert::TryInto<::std::option::Option<i64>>,
+                T::Error: ::std::fmt::Display,
+            {
+                self.limit = value
+                    .try_into()
+                    .map_err(|e| {
+                        format!("error converting supplied value for limit: {e}")
+                    });
+                self
+            }
+            pub fn offset<T>(mut self, value: T) -> Self
+            where
+                T: ::std::convert::TryInto<::std::option::Option<i64>>,
+                T::Error: ::std::fmt::Display,
+            {
+                self.offset = value
+                    .try_into()
+                    .map_err(|e| {
+                        format!("error converting supplied value for offset: {e}")
+                    });
+                self
+            }
+            pub fn rules<T>(mut self, value: T) -> Self
+            where
+                T: ::std::convert::TryInto<::std::vec::Vec<super::PurchasePriceRule>>,
+                T::Error: ::std::fmt::Display,
+            {
+                self.rules = value
+                    .try_into()
+                    .map_err(|e| {
+                        format!("error converting supplied value for rules: {e}")
+                    });
+                self
+            }
+        }
+        impl ::std::convert::TryFrom<PurchasePriceSimulationRequest>
+        for super::PurchasePriceSimulationRequest {
+            type Error = super::error::ConversionError;
+            fn try_from(
+                value: PurchasePriceSimulationRequest,
+            ) -> ::std::result::Result<Self, super::error::ConversionError> {
+                Ok(Self {
+                    limit: value.limit?,
+                    offset: value.offset?,
+                    rules: value.rules?,
+                })
+            }
+        }
+        impl ::std::convert::From<super::PurchasePriceSimulationRequest>
+        for PurchasePriceSimulationRequest {
+            fn from(value: super::PurchasePriceSimulationRequest) -> Self {
+                Self {
+                    limit: Ok(value.limit),
+                    offset: Ok(value.offset),
+                    rules: Ok(value.rules),
+                }
+            }
+        }
+        #[derive(Clone, Debug)]
+        pub struct PurchasePriceSkip {
+            id: ::std::result::Result<i64, ::std::string::String>,
+            reason: ::std::result::Result<::std::string::String, ::std::string::String>,
+        }
+        impl ::std::default::Default for PurchasePriceSkip {
+            fn default() -> Self {
+                Self {
+                    id: Err("no value supplied for id".to_string()),
+                    reason: Err("no value supplied for reason".to_string()),
+                }
+            }
+        }
+        impl PurchasePriceSkip {
+            pub fn id<T>(mut self, value: T) -> Self
+            where
+                T: ::std::convert::TryInto<i64>,
+                T::Error: ::std::fmt::Display,
+            {
+                self.id = value
+                    .try_into()
+                    .map_err(|e| format!("error converting supplied value for id: {e}"));
+                self
+            }
+            pub fn reason<T>(mut self, value: T) -> Self
+            where
+                T: ::std::convert::TryInto<::std::string::String>,
+                T::Error: ::std::fmt::Display,
+            {
+                self.reason = value
+                    .try_into()
+                    .map_err(|e| {
+                        format!("error converting supplied value for reason: {e}")
+                    });
+                self
+            }
+        }
+        impl ::std::convert::TryFrom<PurchasePriceSkip> for super::PurchasePriceSkip {
+            type Error = super::error::ConversionError;
+            fn try_from(
+                value: PurchasePriceSkip,
+            ) -> ::std::result::Result<Self, super::error::ConversionError> {
+                Ok(Self {
+                    id: value.id?,
+                    reason: value.reason?,
+                })
+            }
+        }
+        impl ::std::convert::From<super::PurchasePriceSkip> for PurchasePriceSkip {
+            fn from(value: super::PurchasePriceSkip) -> Self {
+                Self {
+                    id: Ok(value.id),
+                    reason: Ok(value.reason),
+                }
+            }
+        }
+        #[derive(Clone, Debug)]
+        pub struct PurchasePriceWrite {
+            after: ::std::result::Result<
+                ::std::option::Option<super::Money>,
+                ::std::string::String,
+            >,
+            before: ::std::result::Result<
+                ::std::option::Option<super::Money>,
+                ::std::string::String,
+            >,
+            id: ::std::result::Result<i64, ::std::string::String>,
+            name: ::std::result::Result<::std::string::String, ::std::string::String>,
+            rule: ::std::result::Result<i64, ::std::string::String>,
+            sold: ::std::result::Result<bool, ::std::string::String>,
+        }
+        impl ::std::default::Default for PurchasePriceWrite {
+            fn default() -> Self {
+                Self {
+                    after: Ok(Default::default()),
+                    before: Ok(Default::default()),
+                    id: Err("no value supplied for id".to_string()),
+                    name: Err("no value supplied for name".to_string()),
+                    rule: Err("no value supplied for rule".to_string()),
+                    sold: Err("no value supplied for sold".to_string()),
+                }
+            }
+        }
+        impl PurchasePriceWrite {
+            pub fn after<T>(mut self, value: T) -> Self
+            where
+                T: ::std::convert::TryInto<::std::option::Option<super::Money>>,
+                T::Error: ::std::fmt::Display,
+            {
+                self.after = value
+                    .try_into()
+                    .map_err(|e| {
+                        format!("error converting supplied value for after: {e}")
+                    });
+                self
+            }
+            pub fn before<T>(mut self, value: T) -> Self
+            where
+                T: ::std::convert::TryInto<::std::option::Option<super::Money>>,
+                T::Error: ::std::fmt::Display,
+            {
+                self.before = value
+                    .try_into()
+                    .map_err(|e| {
+                        format!("error converting supplied value for before: {e}")
+                    });
+                self
+            }
+            pub fn id<T>(mut self, value: T) -> Self
+            where
+                T: ::std::convert::TryInto<i64>,
+                T::Error: ::std::fmt::Display,
+            {
+                self.id = value
+                    .try_into()
+                    .map_err(|e| format!("error converting supplied value for id: {e}"));
+                self
+            }
+            pub fn name<T>(mut self, value: T) -> Self
+            where
+                T: ::std::convert::TryInto<::std::string::String>,
+                T::Error: ::std::fmt::Display,
+            {
+                self.name = value
+                    .try_into()
+                    .map_err(|e| {
+                        format!("error converting supplied value for name: {e}")
+                    });
+                self
+            }
+            pub fn rule<T>(mut self, value: T) -> Self
+            where
+                T: ::std::convert::TryInto<i64>,
+                T::Error: ::std::fmt::Display,
+            {
+                self.rule = value
+                    .try_into()
+                    .map_err(|e| {
+                        format!("error converting supplied value for rule: {e}")
+                    });
+                self
+            }
+            pub fn sold<T>(mut self, value: T) -> Self
+            where
+                T: ::std::convert::TryInto<bool>,
+                T::Error: ::std::fmt::Display,
+            {
+                self.sold = value
+                    .try_into()
+                    .map_err(|e| {
+                        format!("error converting supplied value for sold: {e}")
+                    });
+                self
+            }
+        }
+        impl ::std::convert::TryFrom<PurchasePriceWrite> for super::PurchasePriceWrite {
+            type Error = super::error::ConversionError;
+            fn try_from(
+                value: PurchasePriceWrite,
+            ) -> ::std::result::Result<Self, super::error::ConversionError> {
+                Ok(Self {
+                    after: value.after?,
+                    before: value.before?,
+                    id: value.id?,
+                    name: value.name?,
+                    rule: value.rule?,
+                    sold: value.sold?,
+                })
+            }
+        }
+        impl ::std::convert::From<super::PurchasePriceWrite> for PurchasePriceWrite {
+            fn from(value: super::PurchasePriceWrite) -> Self {
+                Self {
+                    after: Ok(value.after),
+                    before: Ok(value.before),
+                    id: Ok(value.id),
+                    name: Ok(value.name),
+                    rule: Ok(value.rule),
+                    sold: Ok(value.sold),
+                }
+            }
+        }
+        #[derive(Clone, Debug)]
+        pub struct RepublishAiPhotos {
+            background_ids: ::std::result::Result<
+                ::std::option::Option<::std::vec::Vec<::std::string::String>>,
+                ::std::string::String,
+            >,
+            enabled: ::std::result::Result<bool, ::std::string::String>,
+        }
+        impl ::std::default::Default for RepublishAiPhotos {
+            fn default() -> Self {
+                Self {
+                    background_ids: Ok(Default::default()),
+                    enabled: Err("no value supplied for enabled".to_string()),
+                }
+            }
+        }
+        impl RepublishAiPhotos {
+            pub fn background_ids<T>(mut self, value: T) -> Self
+            where
+                T: ::std::convert::TryInto<
+                    ::std::option::Option<::std::vec::Vec<::std::string::String>>,
+                >,
+                T::Error: ::std::fmt::Display,
+            {
+                self.background_ids = value
+                    .try_into()
+                    .map_err(|e| {
+                        format!(
+                            "error converting supplied value for background_ids: {e}"
+                        )
+                    });
+                self
+            }
+            pub fn enabled<T>(mut self, value: T) -> Self
+            where
+                T: ::std::convert::TryInto<bool>,
+                T::Error: ::std::fmt::Display,
+            {
+                self.enabled = value
+                    .try_into()
+                    .map_err(|e| {
+                        format!("error converting supplied value for enabled: {e}")
+                    });
+                self
+            }
+        }
+        impl ::std::convert::TryFrom<RepublishAiPhotos> for super::RepublishAiPhotos {
+            type Error = super::error::ConversionError;
+            fn try_from(
+                value: RepublishAiPhotos,
+            ) -> ::std::result::Result<Self, super::error::ConversionError> {
+                Ok(Self {
+                    background_ids: value.background_ids?,
+                    enabled: value.enabled?,
+                })
+            }
+        }
+        impl ::std::convert::From<super::RepublishAiPhotos> for RepublishAiPhotos {
+            fn from(value: super::RepublishAiPhotos) -> Self {
+                Self {
+                    background_ids: Ok(value.background_ids),
+                    enabled: Ok(value.enabled),
+                }
+            }
+        }
+        #[derive(Clone, Debug)]
         pub struct RepublishRequest {
             account_ids: ::std::result::Result<
                 ::std::option::Option<::std::vec::Vec<::uuid::Uuid>>,
+                ::std::string::String,
+            >,
+            ai_photos: ::std::result::Result<
+                ::std::option::Option<super::RepublishAiPhotos>,
                 ::std::string::String,
             >,
             allow_if_deleted: ::std::result::Result<
@@ -7747,15 +16121,21 @@ pub mod types {
                 ::std::option::Option<::chrono::DateTime<::chrono::offset::Utc>>,
                 ::std::string::String,
             >,
+            target_price: ::std::result::Result<
+                ::std::option::Option<super::Money>,
+                ::std::string::String,
+            >,
         }
         impl ::std::default::Default for RepublishRequest {
             fn default() -> Self {
                 Self {
                     account_ids: Ok(Default::default()),
+                    ai_photos: Ok(Default::default()),
                     allow_if_deleted: Ok(Default::default()),
                     price_drop: Ok(Default::default()),
                     price_variation: Ok(Default::default()),
                     scheduled_at: Ok(Default::default()),
+                    target_price: Ok(Default::default()),
                 }
             }
         }
@@ -7771,6 +16151,20 @@ pub mod types {
                     .try_into()
                     .map_err(|e| {
                         format!("error converting supplied value for account_ids: {e}")
+                    });
+                self
+            }
+            pub fn ai_photos<T>(mut self, value: T) -> Self
+            where
+                T: ::std::convert::TryInto<
+                    ::std::option::Option<super::RepublishAiPhotos>,
+                >,
+                T::Error: ::std::fmt::Display,
+            {
+                self.ai_photos = value
+                    .try_into()
+                    .map_err(|e| {
+                        format!("error converting supplied value for ai_photos: {e}")
                     });
                 self
             }
@@ -7830,6 +16224,18 @@ pub mod types {
                     });
                 self
             }
+            pub fn target_price<T>(mut self, value: T) -> Self
+            where
+                T: ::std::convert::TryInto<::std::option::Option<super::Money>>,
+                T::Error: ::std::fmt::Display,
+            {
+                self.target_price = value
+                    .try_into()
+                    .map_err(|e| {
+                        format!("error converting supplied value for target_price: {e}")
+                    });
+                self
+            }
         }
         impl ::std::convert::TryFrom<RepublishRequest> for super::RepublishRequest {
             type Error = super::error::ConversionError;
@@ -7838,10 +16244,12 @@ pub mod types {
             ) -> ::std::result::Result<Self, super::error::ConversionError> {
                 Ok(Self {
                     account_ids: value.account_ids?,
+                    ai_photos: value.ai_photos?,
                     allow_if_deleted: value.allow_if_deleted?,
                     price_drop: value.price_drop?,
                     price_variation: value.price_variation?,
                     scheduled_at: value.scheduled_at?,
+                    target_price: value.target_price?,
                 })
             }
         }
@@ -7849,10 +16257,511 @@ pub mod types {
             fn from(value: super::RepublishRequest) -> Self {
                 Self {
                     account_ids: Ok(value.account_ids),
+                    ai_photos: Ok(value.ai_photos),
                     allow_if_deleted: Ok(value.allow_if_deleted),
                     price_drop: Ok(value.price_drop),
                     price_variation: Ok(value.price_variation),
                     scheduled_at: Ok(value.scheduled_at),
+                    target_price: Ok(value.target_price),
+                }
+            }
+        }
+        #[derive(Clone, Debug)]
+        pub struct SavedFilter {
+            criteria: ::std::result::Result<
+                super::SavedFilterCriteria,
+                ::std::string::String,
+            >,
+            id: ::std::result::Result<::uuid::Uuid, ::std::string::String>,
+        }
+        impl ::std::default::Default for SavedFilter {
+            fn default() -> Self {
+                Self {
+                    criteria: Err("no value supplied for criteria".to_string()),
+                    id: Err("no value supplied for id".to_string()),
+                }
+            }
+        }
+        impl SavedFilter {
+            pub fn criteria<T>(mut self, value: T) -> Self
+            where
+                T: ::std::convert::TryInto<super::SavedFilterCriteria>,
+                T::Error: ::std::fmt::Display,
+            {
+                self.criteria = value
+                    .try_into()
+                    .map_err(|e| {
+                        format!("error converting supplied value for criteria: {e}")
+                    });
+                self
+            }
+            pub fn id<T>(mut self, value: T) -> Self
+            where
+                T: ::std::convert::TryInto<::uuid::Uuid>,
+                T::Error: ::std::fmt::Display,
+            {
+                self.id = value
+                    .try_into()
+                    .map_err(|e| format!("error converting supplied value for id: {e}"));
+                self
+            }
+        }
+        impl ::std::convert::TryFrom<SavedFilter> for super::SavedFilter {
+            type Error = super::error::ConversionError;
+            fn try_from(
+                value: SavedFilter,
+            ) -> ::std::result::Result<Self, super::error::ConversionError> {
+                Ok(Self {
+                    criteria: value.criteria?,
+                    id: value.id?,
+                })
+            }
+        }
+        impl ::std::convert::From<super::SavedFilter> for SavedFilter {
+            fn from(value: super::SavedFilter) -> Self {
+                Self {
+                    criteria: Ok(value.criteria),
+                    id: Ok(value.id),
+                }
+            }
+        }
+        #[derive(Clone, Debug)]
+        pub struct SavedFilterCreateRequest {
+            criteria: ::std::result::Result<
+                super::SavedFilterCriteria,
+                ::std::string::String,
+            >,
+        }
+        impl ::std::default::Default for SavedFilterCreateRequest {
+            fn default() -> Self {
+                Self {
+                    criteria: Err("no value supplied for criteria".to_string()),
+                }
+            }
+        }
+        impl SavedFilterCreateRequest {
+            pub fn criteria<T>(mut self, value: T) -> Self
+            where
+                T: ::std::convert::TryInto<super::SavedFilterCriteria>,
+                T::Error: ::std::fmt::Display,
+            {
+                self.criteria = value
+                    .try_into()
+                    .map_err(|e| {
+                        format!("error converting supplied value for criteria: {e}")
+                    });
+                self
+            }
+        }
+        impl ::std::convert::TryFrom<SavedFilterCreateRequest>
+        for super::SavedFilterCreateRequest {
+            type Error = super::error::ConversionError;
+            fn try_from(
+                value: SavedFilterCreateRequest,
+            ) -> ::std::result::Result<Self, super::error::ConversionError> {
+                Ok(Self { criteria: value.criteria? })
+            }
+        }
+        impl ::std::convert::From<super::SavedFilterCreateRequest>
+        for SavedFilterCreateRequest {
+            fn from(value: super::SavedFilterCreateRequest) -> Self {
+                Self {
+                    criteria: Ok(value.criteria),
+                }
+            }
+        }
+        #[derive(Clone, Debug)]
+        pub struct SavedFilterCriteria {
+            account_ids: ::std::result::Result<
+                ::std::option::Option<::std::vec::Vec<::uuid::Uuid>>,
+                ::std::string::String,
+            >,
+            brand_ids: ::std::result::Result<
+                ::std::option::Option<::std::vec::Vec<i64>>,
+                ::std::string::String,
+            >,
+            category_ids: ::std::result::Result<
+                ::std::option::Option<::std::vec::Vec<i64>>,
+                ::std::string::String,
+            >,
+            estimated_price: ::std::result::Result<
+                ::std::option::Option<super::MoneyRange>,
+                ::std::string::String,
+            >,
+            favorites_count: ::std::result::Result<
+                ::std::option::Option<super::CountRange>,
+                ::std::string::String,
+            >,
+            label_ids: ::std::result::Result<
+                ::std::option::Option<::std::vec::Vec<i64>>,
+                ::std::string::String,
+            >,
+            platforms: ::std::result::Result<
+                ::std::option::Option<::std::vec::Vec<::std::string::String>>,
+                ::std::string::String,
+            >,
+            purchase_date: ::std::result::Result<
+                ::std::option::Option<super::DateRange>,
+                ::std::string::String,
+            >,
+            selling_date: ::std::result::Result<
+                ::std::option::Option<super::DateRange>,
+                ::std::string::String,
+            >,
+            size_ids: ::std::result::Result<
+                ::std::option::Option<::std::vec::Vec<i64>>,
+                ::std::string::String,
+            >,
+            time_ranges: ::std::result::Result<
+                ::std::option::Option<::std::vec::Vec<super::TimeRange>>,
+                ::std::string::String,
+            >,
+            transaction_type: ::std::result::Result<
+                ::std::option::Option<::std::string::String>,
+                ::std::string::String,
+            >,
+            views_count: ::std::result::Result<
+                ::std::option::Option<super::CountRange>,
+                ::std::string::String,
+            >,
+        }
+        impl ::std::default::Default for SavedFilterCriteria {
+            fn default() -> Self {
+                Self {
+                    account_ids: Ok(Default::default()),
+                    brand_ids: Ok(Default::default()),
+                    category_ids: Ok(Default::default()),
+                    estimated_price: Ok(Default::default()),
+                    favorites_count: Ok(Default::default()),
+                    label_ids: Ok(Default::default()),
+                    platforms: Ok(Default::default()),
+                    purchase_date: Ok(Default::default()),
+                    selling_date: Ok(Default::default()),
+                    size_ids: Ok(Default::default()),
+                    time_ranges: Ok(Default::default()),
+                    transaction_type: Ok(Default::default()),
+                    views_count: Ok(Default::default()),
+                }
+            }
+        }
+        impl SavedFilterCriteria {
+            pub fn account_ids<T>(mut self, value: T) -> Self
+            where
+                T: ::std::convert::TryInto<
+                    ::std::option::Option<::std::vec::Vec<::uuid::Uuid>>,
+                >,
+                T::Error: ::std::fmt::Display,
+            {
+                self.account_ids = value
+                    .try_into()
+                    .map_err(|e| {
+                        format!("error converting supplied value for account_ids: {e}")
+                    });
+                self
+            }
+            pub fn brand_ids<T>(mut self, value: T) -> Self
+            where
+                T: ::std::convert::TryInto<::std::option::Option<::std::vec::Vec<i64>>>,
+                T::Error: ::std::fmt::Display,
+            {
+                self.brand_ids = value
+                    .try_into()
+                    .map_err(|e| {
+                        format!("error converting supplied value for brand_ids: {e}")
+                    });
+                self
+            }
+            pub fn category_ids<T>(mut self, value: T) -> Self
+            where
+                T: ::std::convert::TryInto<::std::option::Option<::std::vec::Vec<i64>>>,
+                T::Error: ::std::fmt::Display,
+            {
+                self.category_ids = value
+                    .try_into()
+                    .map_err(|e| {
+                        format!("error converting supplied value for category_ids: {e}")
+                    });
+                self
+            }
+            pub fn estimated_price<T>(mut self, value: T) -> Self
+            where
+                T: ::std::convert::TryInto<::std::option::Option<super::MoneyRange>>,
+                T::Error: ::std::fmt::Display,
+            {
+                self.estimated_price = value
+                    .try_into()
+                    .map_err(|e| {
+                        format!(
+                            "error converting supplied value for estimated_price: {e}"
+                        )
+                    });
+                self
+            }
+            pub fn favorites_count<T>(mut self, value: T) -> Self
+            where
+                T: ::std::convert::TryInto<::std::option::Option<super::CountRange>>,
+                T::Error: ::std::fmt::Display,
+            {
+                self.favorites_count = value
+                    .try_into()
+                    .map_err(|e| {
+                        format!(
+                            "error converting supplied value for favorites_count: {e}"
+                        )
+                    });
+                self
+            }
+            pub fn label_ids<T>(mut self, value: T) -> Self
+            where
+                T: ::std::convert::TryInto<::std::option::Option<::std::vec::Vec<i64>>>,
+                T::Error: ::std::fmt::Display,
+            {
+                self.label_ids = value
+                    .try_into()
+                    .map_err(|e| {
+                        format!("error converting supplied value for label_ids: {e}")
+                    });
+                self
+            }
+            pub fn platforms<T>(mut self, value: T) -> Self
+            where
+                T: ::std::convert::TryInto<
+                    ::std::option::Option<::std::vec::Vec<::std::string::String>>,
+                >,
+                T::Error: ::std::fmt::Display,
+            {
+                self.platforms = value
+                    .try_into()
+                    .map_err(|e| {
+                        format!("error converting supplied value for platforms: {e}")
+                    });
+                self
+            }
+            pub fn purchase_date<T>(mut self, value: T) -> Self
+            where
+                T: ::std::convert::TryInto<::std::option::Option<super::DateRange>>,
+                T::Error: ::std::fmt::Display,
+            {
+                self.purchase_date = value
+                    .try_into()
+                    .map_err(|e| {
+                        format!("error converting supplied value for purchase_date: {e}")
+                    });
+                self
+            }
+            pub fn selling_date<T>(mut self, value: T) -> Self
+            where
+                T: ::std::convert::TryInto<::std::option::Option<super::DateRange>>,
+                T::Error: ::std::fmt::Display,
+            {
+                self.selling_date = value
+                    .try_into()
+                    .map_err(|e| {
+                        format!("error converting supplied value for selling_date: {e}")
+                    });
+                self
+            }
+            pub fn size_ids<T>(mut self, value: T) -> Self
+            where
+                T: ::std::convert::TryInto<::std::option::Option<::std::vec::Vec<i64>>>,
+                T::Error: ::std::fmt::Display,
+            {
+                self.size_ids = value
+                    .try_into()
+                    .map_err(|e| {
+                        format!("error converting supplied value for size_ids: {e}")
+                    });
+                self
+            }
+            pub fn time_ranges<T>(mut self, value: T) -> Self
+            where
+                T: ::std::convert::TryInto<
+                    ::std::option::Option<::std::vec::Vec<super::TimeRange>>,
+                >,
+                T::Error: ::std::fmt::Display,
+            {
+                self.time_ranges = value
+                    .try_into()
+                    .map_err(|e| {
+                        format!("error converting supplied value for time_ranges: {e}")
+                    });
+                self
+            }
+            pub fn transaction_type<T>(mut self, value: T) -> Self
+            where
+                T: ::std::convert::TryInto<::std::option::Option<::std::string::String>>,
+                T::Error: ::std::fmt::Display,
+            {
+                self.transaction_type = value
+                    .try_into()
+                    .map_err(|e| {
+                        format!(
+                            "error converting supplied value for transaction_type: {e}"
+                        )
+                    });
+                self
+            }
+            pub fn views_count<T>(mut self, value: T) -> Self
+            where
+                T: ::std::convert::TryInto<::std::option::Option<super::CountRange>>,
+                T::Error: ::std::fmt::Display,
+            {
+                self.views_count = value
+                    .try_into()
+                    .map_err(|e| {
+                        format!("error converting supplied value for views_count: {e}")
+                    });
+                self
+            }
+        }
+        impl ::std::convert::TryFrom<SavedFilterCriteria>
+        for super::SavedFilterCriteria {
+            type Error = super::error::ConversionError;
+            fn try_from(
+                value: SavedFilterCriteria,
+            ) -> ::std::result::Result<Self, super::error::ConversionError> {
+                Ok(Self {
+                    account_ids: value.account_ids?,
+                    brand_ids: value.brand_ids?,
+                    category_ids: value.category_ids?,
+                    estimated_price: value.estimated_price?,
+                    favorites_count: value.favorites_count?,
+                    label_ids: value.label_ids?,
+                    platforms: value.platforms?,
+                    purchase_date: value.purchase_date?,
+                    selling_date: value.selling_date?,
+                    size_ids: value.size_ids?,
+                    time_ranges: value.time_ranges?,
+                    transaction_type: value.transaction_type?,
+                    views_count: value.views_count?,
+                })
+            }
+        }
+        impl ::std::convert::From<super::SavedFilterCriteria> for SavedFilterCriteria {
+            fn from(value: super::SavedFilterCriteria) -> Self {
+                Self {
+                    account_ids: Ok(value.account_ids),
+                    brand_ids: Ok(value.brand_ids),
+                    category_ids: Ok(value.category_ids),
+                    estimated_price: Ok(value.estimated_price),
+                    favorites_count: Ok(value.favorites_count),
+                    label_ids: Ok(value.label_ids),
+                    platforms: Ok(value.platforms),
+                    purchase_date: Ok(value.purchase_date),
+                    selling_date: Ok(value.selling_date),
+                    size_ids: Ok(value.size_ids),
+                    time_ranges: Ok(value.time_ranges),
+                    transaction_type: Ok(value.transaction_type),
+                    views_count: Ok(value.views_count),
+                }
+            }
+        }
+        #[derive(Clone, Debug)]
+        pub struct SavedFilterPage {
+            data: ::std::result::Result<
+                ::std::vec::Vec<super::SavedFilter>,
+                ::std::string::String,
+            >,
+            next_cursor: ::std::result::Result<
+                ::std::option::Option<::std::string::String>,
+                ::std::string::String,
+            >,
+        }
+        impl ::std::default::Default for SavedFilterPage {
+            fn default() -> Self {
+                Self {
+                    data: Err("no value supplied for data".to_string()),
+                    next_cursor: Ok(Default::default()),
+                }
+            }
+        }
+        impl SavedFilterPage {
+            pub fn data<T>(mut self, value: T) -> Self
+            where
+                T: ::std::convert::TryInto<::std::vec::Vec<super::SavedFilter>>,
+                T::Error: ::std::fmt::Display,
+            {
+                self.data = value
+                    .try_into()
+                    .map_err(|e| {
+                        format!("error converting supplied value for data: {e}")
+                    });
+                self
+            }
+            pub fn next_cursor<T>(mut self, value: T) -> Self
+            where
+                T: ::std::convert::TryInto<::std::option::Option<::std::string::String>>,
+                T::Error: ::std::fmt::Display,
+            {
+                self.next_cursor = value
+                    .try_into()
+                    .map_err(|e| {
+                        format!("error converting supplied value for next_cursor: {e}")
+                    });
+                self
+            }
+        }
+        impl ::std::convert::TryFrom<SavedFilterPage> for super::SavedFilterPage {
+            type Error = super::error::ConversionError;
+            fn try_from(
+                value: SavedFilterPage,
+            ) -> ::std::result::Result<Self, super::error::ConversionError> {
+                Ok(Self {
+                    data: value.data?,
+                    next_cursor: value.next_cursor?,
+                })
+            }
+        }
+        impl ::std::convert::From<super::SavedFilterPage> for SavedFilterPage {
+            fn from(value: super::SavedFilterPage) -> Self {
+                Self {
+                    data: Ok(value.data),
+                    next_cursor: Ok(value.next_cursor),
+                }
+            }
+        }
+        #[derive(Clone, Debug)]
+        pub struct SavedFilterUpdateRequest {
+            criteria: ::std::result::Result<
+                super::SavedFilterCriteria,
+                ::std::string::String,
+            >,
+        }
+        impl ::std::default::Default for SavedFilterUpdateRequest {
+            fn default() -> Self {
+                Self {
+                    criteria: Err("no value supplied for criteria".to_string()),
+                }
+            }
+        }
+        impl SavedFilterUpdateRequest {
+            pub fn criteria<T>(mut self, value: T) -> Self
+            where
+                T: ::std::convert::TryInto<super::SavedFilterCriteria>,
+                T::Error: ::std::fmt::Display,
+            {
+                self.criteria = value
+                    .try_into()
+                    .map_err(|e| {
+                        format!("error converting supplied value for criteria: {e}")
+                    });
+                self
+            }
+        }
+        impl ::std::convert::TryFrom<SavedFilterUpdateRequest>
+        for super::SavedFilterUpdateRequest {
+            type Error = super::error::ConversionError;
+            fn try_from(
+                value: SavedFilterUpdateRequest,
+            ) -> ::std::result::Result<Self, super::error::ConversionError> {
+                Ok(Self { criteria: value.criteria? })
+            }
+        }
+        impl ::std::convert::From<super::SavedFilterUpdateRequest>
+        for SavedFilterUpdateRequest {
+            fn from(value: super::SavedFilterUpdateRequest) -> Self {
+                Self {
+                    criteria: Ok(value.criteria),
                 }
             }
         }
@@ -8050,6 +16959,914 @@ pub mod types {
                 Self {
                     price: Ok(value.price),
                     transaction_id: Ok(value.transaction_id),
+                }
+            }
+        }
+        #[derive(Clone, Debug)]
+        pub struct ShippingExtension {
+            order_id: ::std::result::Result<
+                ::std::option::Option<::uuid::Uuid>,
+                ::std::string::String,
+            >,
+            state: ::std::result::Result<::std::string::String, ::std::string::String>,
+        }
+        impl ::std::default::Default for ShippingExtension {
+            fn default() -> Self {
+                Self {
+                    order_id: Ok(Default::default()),
+                    state: Err("no value supplied for state".to_string()),
+                }
+            }
+        }
+        impl ShippingExtension {
+            pub fn order_id<T>(mut self, value: T) -> Self
+            where
+                T: ::std::convert::TryInto<::std::option::Option<::uuid::Uuid>>,
+                T::Error: ::std::fmt::Display,
+            {
+                self.order_id = value
+                    .try_into()
+                    .map_err(|e| {
+                        format!("error converting supplied value for order_id: {e}")
+                    });
+                self
+            }
+            pub fn state<T>(mut self, value: T) -> Self
+            where
+                T: ::std::convert::TryInto<::std::string::String>,
+                T::Error: ::std::fmt::Display,
+            {
+                self.state = value
+                    .try_into()
+                    .map_err(|e| {
+                        format!("error converting supplied value for state: {e}")
+                    });
+                self
+            }
+        }
+        impl ::std::convert::TryFrom<ShippingExtension> for super::ShippingExtension {
+            type Error = super::error::ConversionError;
+            fn try_from(
+                value: ShippingExtension,
+            ) -> ::std::result::Result<Self, super::error::ConversionError> {
+                Ok(Self {
+                    order_id: value.order_id?,
+                    state: value.state?,
+                })
+            }
+        }
+        impl ::std::convert::From<super::ShippingExtension> for ShippingExtension {
+            fn from(value: super::ShippingExtension) -> Self {
+                Self {
+                    order_id: Ok(value.order_id),
+                    state: Ok(value.state),
+                }
+            }
+        }
+        #[derive(Clone, Debug)]
+        pub struct ShippingExtensionRequest {
+            order_id: ::std::result::Result<::uuid::Uuid, ::std::string::String>,
+        }
+        impl ::std::default::Default for ShippingExtensionRequest {
+            fn default() -> Self {
+                Self {
+                    order_id: Err("no value supplied for order_id".to_string()),
+                }
+            }
+        }
+        impl ShippingExtensionRequest {
+            pub fn order_id<T>(mut self, value: T) -> Self
+            where
+                T: ::std::convert::TryInto<::uuid::Uuid>,
+                T::Error: ::std::fmt::Display,
+            {
+                self.order_id = value
+                    .try_into()
+                    .map_err(|e| {
+                        format!("error converting supplied value for order_id: {e}")
+                    });
+                self
+            }
+        }
+        impl ::std::convert::TryFrom<ShippingExtensionRequest>
+        for super::ShippingExtensionRequest {
+            type Error = super::error::ConversionError;
+            fn try_from(
+                value: ShippingExtensionRequest,
+            ) -> ::std::result::Result<Self, super::error::ConversionError> {
+                Ok(Self { order_id: value.order_id? })
+            }
+        }
+        impl ::std::convert::From<super::ShippingExtensionRequest>
+        for ShippingExtensionRequest {
+            fn from(value: super::ShippingExtensionRequest) -> Self {
+                Self {
+                    order_id: Ok(value.order_id),
+                }
+            }
+        }
+        #[derive(Clone, Debug)]
+        pub struct Subscription {
+            billing_interval: ::std::result::Result<
+                ::std::option::Option<::std::string::String>,
+                ::std::string::String,
+            >,
+            cancel_at: ::std::result::Result<
+                ::std::option::Option<::chrono::DateTime<::chrono::offset::Utc>>,
+                ::std::string::String,
+            >,
+            current_period_end: ::std::result::Result<
+                ::std::option::Option<::chrono::DateTime<::chrono::offset::Utc>>,
+                ::std::string::String,
+            >,
+            features: ::std::result::Result<
+                ::std::vec::Vec<super::SubscriptionFeature>,
+                ::std::string::String,
+            >,
+            limits: ::std::result::Result<
+                ::std::vec::Vec<super::SubscriptionLimit>,
+                ::std::string::String,
+            >,
+            pause_starts_at: ::std::result::Result<
+                ::std::option::Option<::chrono::DateTime<::chrono::offset::Utc>>,
+                ::std::string::String,
+            >,
+            plans: ::std::result::Result<
+                ::std::vec::Vec<super::SubscriptionPlan>,
+                ::std::string::String,
+            >,
+            renewal_amount: ::std::result::Result<
+                ::std::option::Option<super::Money>,
+                ::std::string::String,
+            >,
+            resumes_at: ::std::result::Result<
+                ::std::option::Option<::chrono::DateTime<::chrono::offset::Utc>>,
+                ::std::string::String,
+            >,
+            state: ::std::result::Result<::std::string::String, ::std::string::String>,
+            trial_days_remaining: ::std::result::Result<
+                ::std::option::Option<i64>,
+                ::std::string::String,
+            >,
+        }
+        impl ::std::default::Default for Subscription {
+            fn default() -> Self {
+                Self {
+                    billing_interval: Ok(Default::default()),
+                    cancel_at: Ok(Default::default()),
+                    current_period_end: Ok(Default::default()),
+                    features: Err("no value supplied for features".to_string()),
+                    limits: Err("no value supplied for limits".to_string()),
+                    pause_starts_at: Ok(Default::default()),
+                    plans: Err("no value supplied for plans".to_string()),
+                    renewal_amount: Ok(Default::default()),
+                    resumes_at: Ok(Default::default()),
+                    state: Err("no value supplied for state".to_string()),
+                    trial_days_remaining: Ok(Default::default()),
+                }
+            }
+        }
+        impl Subscription {
+            pub fn billing_interval<T>(mut self, value: T) -> Self
+            where
+                T: ::std::convert::TryInto<::std::option::Option<::std::string::String>>,
+                T::Error: ::std::fmt::Display,
+            {
+                self.billing_interval = value
+                    .try_into()
+                    .map_err(|e| {
+                        format!(
+                            "error converting supplied value for billing_interval: {e}"
+                        )
+                    });
+                self
+            }
+            pub fn cancel_at<T>(mut self, value: T) -> Self
+            where
+                T: ::std::convert::TryInto<
+                    ::std::option::Option<::chrono::DateTime<::chrono::offset::Utc>>,
+                >,
+                T::Error: ::std::fmt::Display,
+            {
+                self.cancel_at = value
+                    .try_into()
+                    .map_err(|e| {
+                        format!("error converting supplied value for cancel_at: {e}")
+                    });
+                self
+            }
+            pub fn current_period_end<T>(mut self, value: T) -> Self
+            where
+                T: ::std::convert::TryInto<
+                    ::std::option::Option<::chrono::DateTime<::chrono::offset::Utc>>,
+                >,
+                T::Error: ::std::fmt::Display,
+            {
+                self.current_period_end = value
+                    .try_into()
+                    .map_err(|e| {
+                        format!(
+                            "error converting supplied value for current_period_end: {e}"
+                        )
+                    });
+                self
+            }
+            pub fn features<T>(mut self, value: T) -> Self
+            where
+                T: ::std::convert::TryInto<::std::vec::Vec<super::SubscriptionFeature>>,
+                T::Error: ::std::fmt::Display,
+            {
+                self.features = value
+                    .try_into()
+                    .map_err(|e| {
+                        format!("error converting supplied value for features: {e}")
+                    });
+                self
+            }
+            pub fn limits<T>(mut self, value: T) -> Self
+            where
+                T: ::std::convert::TryInto<::std::vec::Vec<super::SubscriptionLimit>>,
+                T::Error: ::std::fmt::Display,
+            {
+                self.limits = value
+                    .try_into()
+                    .map_err(|e| {
+                        format!("error converting supplied value for limits: {e}")
+                    });
+                self
+            }
+            pub fn pause_starts_at<T>(mut self, value: T) -> Self
+            where
+                T: ::std::convert::TryInto<
+                    ::std::option::Option<::chrono::DateTime<::chrono::offset::Utc>>,
+                >,
+                T::Error: ::std::fmt::Display,
+            {
+                self.pause_starts_at = value
+                    .try_into()
+                    .map_err(|e| {
+                        format!(
+                            "error converting supplied value for pause_starts_at: {e}"
+                        )
+                    });
+                self
+            }
+            pub fn plans<T>(mut self, value: T) -> Self
+            where
+                T: ::std::convert::TryInto<::std::vec::Vec<super::SubscriptionPlan>>,
+                T::Error: ::std::fmt::Display,
+            {
+                self.plans = value
+                    .try_into()
+                    .map_err(|e| {
+                        format!("error converting supplied value for plans: {e}")
+                    });
+                self
+            }
+            pub fn renewal_amount<T>(mut self, value: T) -> Self
+            where
+                T: ::std::convert::TryInto<::std::option::Option<super::Money>>,
+                T::Error: ::std::fmt::Display,
+            {
+                self.renewal_amount = value
+                    .try_into()
+                    .map_err(|e| {
+                        format!(
+                            "error converting supplied value for renewal_amount: {e}"
+                        )
+                    });
+                self
+            }
+            pub fn resumes_at<T>(mut self, value: T) -> Self
+            where
+                T: ::std::convert::TryInto<
+                    ::std::option::Option<::chrono::DateTime<::chrono::offset::Utc>>,
+                >,
+                T::Error: ::std::fmt::Display,
+            {
+                self.resumes_at = value
+                    .try_into()
+                    .map_err(|e| {
+                        format!("error converting supplied value for resumes_at: {e}")
+                    });
+                self
+            }
+            pub fn state<T>(mut self, value: T) -> Self
+            where
+                T: ::std::convert::TryInto<::std::string::String>,
+                T::Error: ::std::fmt::Display,
+            {
+                self.state = value
+                    .try_into()
+                    .map_err(|e| {
+                        format!("error converting supplied value for state: {e}")
+                    });
+                self
+            }
+            pub fn trial_days_remaining<T>(mut self, value: T) -> Self
+            where
+                T: ::std::convert::TryInto<::std::option::Option<i64>>,
+                T::Error: ::std::fmt::Display,
+            {
+                self.trial_days_remaining = value
+                    .try_into()
+                    .map_err(|e| {
+                        format!(
+                            "error converting supplied value for trial_days_remaining: {e}"
+                        )
+                    });
+                self
+            }
+        }
+        impl ::std::convert::TryFrom<Subscription> for super::Subscription {
+            type Error = super::error::ConversionError;
+            fn try_from(
+                value: Subscription,
+            ) -> ::std::result::Result<Self, super::error::ConversionError> {
+                Ok(Self {
+                    billing_interval: value.billing_interval?,
+                    cancel_at: value.cancel_at?,
+                    current_period_end: value.current_period_end?,
+                    features: value.features?,
+                    limits: value.limits?,
+                    pause_starts_at: value.pause_starts_at?,
+                    plans: value.plans?,
+                    renewal_amount: value.renewal_amount?,
+                    resumes_at: value.resumes_at?,
+                    state: value.state?,
+                    trial_days_remaining: value.trial_days_remaining?,
+                })
+            }
+        }
+        impl ::std::convert::From<super::Subscription> for Subscription {
+            fn from(value: super::Subscription) -> Self {
+                Self {
+                    billing_interval: Ok(value.billing_interval),
+                    cancel_at: Ok(value.cancel_at),
+                    current_period_end: Ok(value.current_period_end),
+                    features: Ok(value.features),
+                    limits: Ok(value.limits),
+                    pause_starts_at: Ok(value.pause_starts_at),
+                    plans: Ok(value.plans),
+                    renewal_amount: Ok(value.renewal_amount),
+                    resumes_at: Ok(value.resumes_at),
+                    state: Ok(value.state),
+                    trial_days_remaining: Ok(value.trial_days_remaining),
+                }
+            }
+        }
+        #[derive(Clone, Debug)]
+        pub struct SubscriptionCancellationRequest {
+            comment: ::std::result::Result<
+                ::std::option::Option<::std::string::String>,
+                ::std::string::String,
+            >,
+            competitor: ::std::result::Result<
+                ::std::option::Option<::std::string::String>,
+                ::std::string::String,
+            >,
+            missing_feature: ::std::result::Result<
+                ::std::option::Option<::std::string::String>,
+                ::std::string::String,
+            >,
+            reason: ::std::result::Result<::std::string::String, ::std::string::String>,
+        }
+        impl ::std::default::Default for SubscriptionCancellationRequest {
+            fn default() -> Self {
+                Self {
+                    comment: Ok(Default::default()),
+                    competitor: Ok(Default::default()),
+                    missing_feature: Ok(Default::default()),
+                    reason: Err("no value supplied for reason".to_string()),
+                }
+            }
+        }
+        impl SubscriptionCancellationRequest {
+            pub fn comment<T>(mut self, value: T) -> Self
+            where
+                T: ::std::convert::TryInto<::std::option::Option<::std::string::String>>,
+                T::Error: ::std::fmt::Display,
+            {
+                self.comment = value
+                    .try_into()
+                    .map_err(|e| {
+                        format!("error converting supplied value for comment: {e}")
+                    });
+                self
+            }
+            pub fn competitor<T>(mut self, value: T) -> Self
+            where
+                T: ::std::convert::TryInto<::std::option::Option<::std::string::String>>,
+                T::Error: ::std::fmt::Display,
+            {
+                self.competitor = value
+                    .try_into()
+                    .map_err(|e| {
+                        format!("error converting supplied value for competitor: {e}")
+                    });
+                self
+            }
+            pub fn missing_feature<T>(mut self, value: T) -> Self
+            where
+                T: ::std::convert::TryInto<::std::option::Option<::std::string::String>>,
+                T::Error: ::std::fmt::Display,
+            {
+                self.missing_feature = value
+                    .try_into()
+                    .map_err(|e| {
+                        format!(
+                            "error converting supplied value for missing_feature: {e}"
+                        )
+                    });
+                self
+            }
+            pub fn reason<T>(mut self, value: T) -> Self
+            where
+                T: ::std::convert::TryInto<::std::string::String>,
+                T::Error: ::std::fmt::Display,
+            {
+                self.reason = value
+                    .try_into()
+                    .map_err(|e| {
+                        format!("error converting supplied value for reason: {e}")
+                    });
+                self
+            }
+        }
+        impl ::std::convert::TryFrom<SubscriptionCancellationRequest>
+        for super::SubscriptionCancellationRequest {
+            type Error = super::error::ConversionError;
+            fn try_from(
+                value: SubscriptionCancellationRequest,
+            ) -> ::std::result::Result<Self, super::error::ConversionError> {
+                Ok(Self {
+                    comment: value.comment?,
+                    competitor: value.competitor?,
+                    missing_feature: value.missing_feature?,
+                    reason: value.reason?,
+                })
+            }
+        }
+        impl ::std::convert::From<super::SubscriptionCancellationRequest>
+        for SubscriptionCancellationRequest {
+            fn from(value: super::SubscriptionCancellationRequest) -> Self {
+                Self {
+                    comment: Ok(value.comment),
+                    competitor: Ok(value.competitor),
+                    missing_feature: Ok(value.missing_feature),
+                    reason: Ok(value.reason),
+                }
+            }
+        }
+        #[derive(Clone, Debug)]
+        pub struct SubscriptionFeature {
+            included: ::std::result::Result<bool, ::std::string::String>,
+            name: ::std::result::Result<::std::string::String, ::std::string::String>,
+        }
+        impl ::std::default::Default for SubscriptionFeature {
+            fn default() -> Self {
+                Self {
+                    included: Err("no value supplied for included".to_string()),
+                    name: Err("no value supplied for name".to_string()),
+                }
+            }
+        }
+        impl SubscriptionFeature {
+            pub fn included<T>(mut self, value: T) -> Self
+            where
+                T: ::std::convert::TryInto<bool>,
+                T::Error: ::std::fmt::Display,
+            {
+                self.included = value
+                    .try_into()
+                    .map_err(|e| {
+                        format!("error converting supplied value for included: {e}")
+                    });
+                self
+            }
+            pub fn name<T>(mut self, value: T) -> Self
+            where
+                T: ::std::convert::TryInto<::std::string::String>,
+                T::Error: ::std::fmt::Display,
+            {
+                self.name = value
+                    .try_into()
+                    .map_err(|e| {
+                        format!("error converting supplied value for name: {e}")
+                    });
+                self
+            }
+        }
+        impl ::std::convert::TryFrom<SubscriptionFeature>
+        for super::SubscriptionFeature {
+            type Error = super::error::ConversionError;
+            fn try_from(
+                value: SubscriptionFeature,
+            ) -> ::std::result::Result<Self, super::error::ConversionError> {
+                Ok(Self {
+                    included: value.included?,
+                    name: value.name?,
+                })
+            }
+        }
+        impl ::std::convert::From<super::SubscriptionFeature> for SubscriptionFeature {
+            fn from(value: super::SubscriptionFeature) -> Self {
+                Self {
+                    included: Ok(value.included),
+                    name: Ok(value.name),
+                }
+            }
+        }
+        #[derive(Clone, Debug)]
+        pub struct SubscriptionLimit {
+            extra_unit_price: ::std::result::Result<
+                ::std::option::Option<super::Money>,
+                ::std::string::String,
+            >,
+            included: ::std::result::Result<
+                ::std::option::Option<i64>,
+                ::std::string::String,
+            >,
+            name: ::std::result::Result<::std::string::String, ::std::string::String>,
+            period: ::std::result::Result<
+                ::std::option::Option<::std::string::String>,
+                ::std::string::String,
+            >,
+            used: ::std::result::Result<i64, ::std::string::String>,
+        }
+        impl ::std::default::Default for SubscriptionLimit {
+            fn default() -> Self {
+                Self {
+                    extra_unit_price: Ok(Default::default()),
+                    included: Ok(Default::default()),
+                    name: Err("no value supplied for name".to_string()),
+                    period: Ok(Default::default()),
+                    used: Err("no value supplied for used".to_string()),
+                }
+            }
+        }
+        impl SubscriptionLimit {
+            pub fn extra_unit_price<T>(mut self, value: T) -> Self
+            where
+                T: ::std::convert::TryInto<::std::option::Option<super::Money>>,
+                T::Error: ::std::fmt::Display,
+            {
+                self.extra_unit_price = value
+                    .try_into()
+                    .map_err(|e| {
+                        format!(
+                            "error converting supplied value for extra_unit_price: {e}"
+                        )
+                    });
+                self
+            }
+            pub fn included<T>(mut self, value: T) -> Self
+            where
+                T: ::std::convert::TryInto<::std::option::Option<i64>>,
+                T::Error: ::std::fmt::Display,
+            {
+                self.included = value
+                    .try_into()
+                    .map_err(|e| {
+                        format!("error converting supplied value for included: {e}")
+                    });
+                self
+            }
+            pub fn name<T>(mut self, value: T) -> Self
+            where
+                T: ::std::convert::TryInto<::std::string::String>,
+                T::Error: ::std::fmt::Display,
+            {
+                self.name = value
+                    .try_into()
+                    .map_err(|e| {
+                        format!("error converting supplied value for name: {e}")
+                    });
+                self
+            }
+            pub fn period<T>(mut self, value: T) -> Self
+            where
+                T: ::std::convert::TryInto<::std::option::Option<::std::string::String>>,
+                T::Error: ::std::fmt::Display,
+            {
+                self.period = value
+                    .try_into()
+                    .map_err(|e| {
+                        format!("error converting supplied value for period: {e}")
+                    });
+                self
+            }
+            pub fn used<T>(mut self, value: T) -> Self
+            where
+                T: ::std::convert::TryInto<i64>,
+                T::Error: ::std::fmt::Display,
+            {
+                self.used = value
+                    .try_into()
+                    .map_err(|e| {
+                        format!("error converting supplied value for used: {e}")
+                    });
+                self
+            }
+        }
+        impl ::std::convert::TryFrom<SubscriptionLimit> for super::SubscriptionLimit {
+            type Error = super::error::ConversionError;
+            fn try_from(
+                value: SubscriptionLimit,
+            ) -> ::std::result::Result<Self, super::error::ConversionError> {
+                Ok(Self {
+                    extra_unit_price: value.extra_unit_price?,
+                    included: value.included?,
+                    name: value.name?,
+                    period: value.period?,
+                    used: value.used?,
+                })
+            }
+        }
+        impl ::std::convert::From<super::SubscriptionLimit> for SubscriptionLimit {
+            fn from(value: super::SubscriptionLimit) -> Self {
+                Self {
+                    extra_unit_price: Ok(value.extra_unit_price),
+                    included: Ok(value.included),
+                    name: Ok(value.name),
+                    period: Ok(value.period),
+                    used: Ok(value.used),
+                }
+            }
+        }
+        #[derive(Clone, Debug)]
+        pub struct SubscriptionPauseRequest {
+            months: ::std::result::Result<i64, ::std::string::String>,
+        }
+        impl ::std::default::Default for SubscriptionPauseRequest {
+            fn default() -> Self {
+                Self {
+                    months: Err("no value supplied for months".to_string()),
+                }
+            }
+        }
+        impl SubscriptionPauseRequest {
+            pub fn months<T>(mut self, value: T) -> Self
+            where
+                T: ::std::convert::TryInto<i64>,
+                T::Error: ::std::fmt::Display,
+            {
+                self.months = value
+                    .try_into()
+                    .map_err(|e| {
+                        format!("error converting supplied value for months: {e}")
+                    });
+                self
+            }
+        }
+        impl ::std::convert::TryFrom<SubscriptionPauseRequest>
+        for super::SubscriptionPauseRequest {
+            type Error = super::error::ConversionError;
+            fn try_from(
+                value: SubscriptionPauseRequest,
+            ) -> ::std::result::Result<Self, super::error::ConversionError> {
+                Ok(Self { months: value.months? })
+            }
+        }
+        impl ::std::convert::From<super::SubscriptionPauseRequest>
+        for SubscriptionPauseRequest {
+            fn from(value: super::SubscriptionPauseRequest) -> Self {
+                Self { months: Ok(value.months) }
+            }
+        }
+        #[derive(Clone, Debug)]
+        pub struct SubscriptionPlan {
+            id: ::std::result::Result<i64, ::std::string::String>,
+            name: ::std::result::Result<::std::string::String, ::std::string::String>,
+            quantity: ::std::result::Result<i64, ::std::string::String>,
+        }
+        impl ::std::default::Default for SubscriptionPlan {
+            fn default() -> Self {
+                Self {
+                    id: Err("no value supplied for id".to_string()),
+                    name: Err("no value supplied for name".to_string()),
+                    quantity: Err("no value supplied for quantity".to_string()),
+                }
+            }
+        }
+        impl SubscriptionPlan {
+            pub fn id<T>(mut self, value: T) -> Self
+            where
+                T: ::std::convert::TryInto<i64>,
+                T::Error: ::std::fmt::Display,
+            {
+                self.id = value
+                    .try_into()
+                    .map_err(|e| format!("error converting supplied value for id: {e}"));
+                self
+            }
+            pub fn name<T>(mut self, value: T) -> Self
+            where
+                T: ::std::convert::TryInto<::std::string::String>,
+                T::Error: ::std::fmt::Display,
+            {
+                self.name = value
+                    .try_into()
+                    .map_err(|e| {
+                        format!("error converting supplied value for name: {e}")
+                    });
+                self
+            }
+            pub fn quantity<T>(mut self, value: T) -> Self
+            where
+                T: ::std::convert::TryInto<i64>,
+                T::Error: ::std::fmt::Display,
+            {
+                self.quantity = value
+                    .try_into()
+                    .map_err(|e| {
+                        format!("error converting supplied value for quantity: {e}")
+                    });
+                self
+            }
+        }
+        impl ::std::convert::TryFrom<SubscriptionPlan> for super::SubscriptionPlan {
+            type Error = super::error::ConversionError;
+            fn try_from(
+                value: SubscriptionPlan,
+            ) -> ::std::result::Result<Self, super::error::ConversionError> {
+                Ok(Self {
+                    id: value.id?,
+                    name: value.name?,
+                    quantity: value.quantity?,
+                })
+            }
+        }
+        impl ::std::convert::From<super::SubscriptionPlan> for SubscriptionPlan {
+            fn from(value: super::SubscriptionPlan) -> Self {
+                Self {
+                    id: Ok(value.id),
+                    name: Ok(value.name),
+                    quantity: Ok(value.quantity),
+                }
+            }
+        }
+        #[derive(Clone, Debug)]
+        pub struct TimeRange {
+            from: ::std::result::Result<::std::string::String, ::std::string::String>,
+            to: ::std::result::Result<::std::string::String, ::std::string::String>,
+        }
+        impl ::std::default::Default for TimeRange {
+            fn default() -> Self {
+                Self {
+                    from: Err("no value supplied for from".to_string()),
+                    to: Err("no value supplied for to".to_string()),
+                }
+            }
+        }
+        impl TimeRange {
+            pub fn from<T>(mut self, value: T) -> Self
+            where
+                T: ::std::convert::TryInto<::std::string::String>,
+                T::Error: ::std::fmt::Display,
+            {
+                self.from = value
+                    .try_into()
+                    .map_err(|e| {
+                        format!("error converting supplied value for from: {e}")
+                    });
+                self
+            }
+            pub fn to<T>(mut self, value: T) -> Self
+            where
+                T: ::std::convert::TryInto<::std::string::String>,
+                T::Error: ::std::fmt::Display,
+            {
+                self.to = value
+                    .try_into()
+                    .map_err(|e| format!("error converting supplied value for to: {e}"));
+                self
+            }
+        }
+        impl ::std::convert::TryFrom<TimeRange> for super::TimeRange {
+            type Error = super::error::ConversionError;
+            fn try_from(
+                value: TimeRange,
+            ) -> ::std::result::Result<Self, super::error::ConversionError> {
+                Ok(Self {
+                    from: value.from?,
+                    to: value.to?,
+                })
+            }
+        }
+        impl ::std::convert::From<super::TimeRange> for TimeRange {
+            fn from(value: super::TimeRange) -> Self {
+                Self {
+                    from: Ok(value.from),
+                    to: Ok(value.to),
+                }
+            }
+        }
+        #[derive(Clone, Debug)]
+        pub struct UpdateListingsRequest {
+            account_ids: ::std::result::Result<
+                ::std::option::Option<::std::vec::Vec<::uuid::Uuid>>,
+                ::std::string::String,
+            >,
+            include_price: ::std::result::Result<
+                ::std::option::Option<bool>,
+                ::std::string::String,
+            >,
+            include_text: ::std::result::Result<
+                ::std::option::Option<bool>,
+                ::std::string::String,
+            >,
+            scheduled_at: ::std::result::Result<
+                ::std::option::Option<::chrono::DateTime<::chrono::offset::Utc>>,
+                ::std::string::String,
+            >,
+        }
+        impl ::std::default::Default for UpdateListingsRequest {
+            fn default() -> Self {
+                Self {
+                    account_ids: Ok(Default::default()),
+                    include_price: Ok(Default::default()),
+                    include_text: Ok(Default::default()),
+                    scheduled_at: Ok(Default::default()),
+                }
+            }
+        }
+        impl UpdateListingsRequest {
+            pub fn account_ids<T>(mut self, value: T) -> Self
+            where
+                T: ::std::convert::TryInto<
+                    ::std::option::Option<::std::vec::Vec<::uuid::Uuid>>,
+                >,
+                T::Error: ::std::fmt::Display,
+            {
+                self.account_ids = value
+                    .try_into()
+                    .map_err(|e| {
+                        format!("error converting supplied value for account_ids: {e}")
+                    });
+                self
+            }
+            pub fn include_price<T>(mut self, value: T) -> Self
+            where
+                T: ::std::convert::TryInto<::std::option::Option<bool>>,
+                T::Error: ::std::fmt::Display,
+            {
+                self.include_price = value
+                    .try_into()
+                    .map_err(|e| {
+                        format!("error converting supplied value for include_price: {e}")
+                    });
+                self
+            }
+            pub fn include_text<T>(mut self, value: T) -> Self
+            where
+                T: ::std::convert::TryInto<::std::option::Option<bool>>,
+                T::Error: ::std::fmt::Display,
+            {
+                self.include_text = value
+                    .try_into()
+                    .map_err(|e| {
+                        format!("error converting supplied value for include_text: {e}")
+                    });
+                self
+            }
+            pub fn scheduled_at<T>(mut self, value: T) -> Self
+            where
+                T: ::std::convert::TryInto<
+                    ::std::option::Option<::chrono::DateTime<::chrono::offset::Utc>>,
+                >,
+                T::Error: ::std::fmt::Display,
+            {
+                self.scheduled_at = value
+                    .try_into()
+                    .map_err(|e| {
+                        format!("error converting supplied value for scheduled_at: {e}")
+                    });
+                self
+            }
+        }
+        impl ::std::convert::TryFrom<UpdateListingsRequest>
+        for super::UpdateListingsRequest {
+            type Error = super::error::ConversionError;
+            fn try_from(
+                value: UpdateListingsRequest,
+            ) -> ::std::result::Result<Self, super::error::ConversionError> {
+                Ok(Self {
+                    account_ids: value.account_ids?,
+                    include_price: value.include_price?,
+                    include_text: value.include_text?,
+                    scheduled_at: value.scheduled_at?,
+                })
+            }
+        }
+        impl ::std::convert::From<super::UpdateListingsRequest>
+        for UpdateListingsRequest {
+            fn from(value: super::UpdateListingsRequest) -> Self {
+                Self {
+                    account_ids: Ok(value.account_ids),
+                    include_price: Ok(value.include_price),
+                    include_text: Ok(value.include_text),
+                    scheduled_at: Ok(value.scheduled_at),
                 }
             }
         }
@@ -9610,6 +19427,244 @@ let response = client.get_account()
     pub fn get_account(&self) -> builder::GetAccount<'_> {
         builder::GetAccount::new(self)
     }
+    /**Delete a marketplace account
+
+Deletes one of the seller's marketplace accounts from ControlResell, exactly as the app's « Supprimer » on the accounts screen and the MCP tool `delete_account` do. `name` must be the account's `name` as `GET /accounts/{id}` gives it, letter for letter and case included (spaces around it ignored): absent or written otherwise, nothing is deleted (`422 account_name_mismatch`). An account without a name, or with the same name as another of the seller's accounts on the same platform, is not deleted this way (`422 account_name_not_distinct`): the seller deletes it in the app. It cannot be undone: ControlResell no longer publishes, republishes nor answers anything on the account, and its scheduled publications and republications are cancelled (the transfers of its items to another account are kept); its listings stay online on the marketplace, but the stock and the statistics no longer follow them; its items stay in the stock and can be transferred to another account. Connecting the account again makes a new account. No `Idempotency-Key` is needed: a second call is a 404. Requires `accounts:delete`.
+
+Sends a `DELETE` request to `/api/public/v1/accounts/{id}`
+
+Arguments:
+- `id`: The account's identifier, a UUID.
+- `name`: The account's `name`, letter for letter, case included.
+```ignore
+let response = client.delete_account()
+    .id(id)
+    .name(name)
+    .send()
+    .await;
+```*/
+    pub fn delete_account(&self) -> builder::DeleteAccount<'_> {
+        builder::DeleteAccount::new(self)
+    }
+    /**Read the Vitrine of a Vinted account
+
+The Vitrine of one of the seller's Vinted accounts, as the app's accounts page shows it: whether it runs and until when, the automatic Vitrine, whether the app's button can buy one now, and the history with what each one cost. The Vitrine (closet promotion) puts up to 15 listings of a Vinted account at the top of Vinted's catalogue for 7 days, for a price Vinted sets for each seller and charges to the seller. The state is the one last read from Vinted (`readAt`): `active` is `null` when it is unknown, never « not in the Vitrine ». An account that is not Vinted is refused (`closet_promotion_refused`, `params.reason` = `NOT_SUPPORTED`). No price of the next Vitrine: the app shows none before the purchase. Requires `accounts:read`.
+
+Sends a `GET` request to `/api/public/v1/accounts/{id}/closet-promotion`
+
+Arguments:
+- `id`: The account's identifier, a UUID.
+```ignore
+let response = client.get_closet_promotion()
+    .id(id)
+    .send()
+    .await;
+```*/
+    pub fn get_closet_promotion(&self) -> builder::GetClosetPromotion<'_> {
+        builder::GetClosetPromotion::new(self)
+    }
+    /**Switch the automatic Vitrine of a Vinted account on or off
+
+Switches the automatic Vitrine of one of the seller's Vinted accounts on (`enabled: true`) or off (`enabled: false`), like the switch of « Vitrine automatique » in the app. On, ControlResell buys a new Vitrine at the end of each one, between 8 h and 21 h (Paris), charged to the seller by Vinted at its price of the day: switching it on with no Vitrine running can buy one within the hour. On needs a Business plan or above (`closet_promotion_auto_requires_business`, nothing written) and clears a suspension after a payment failure, even when it is already on, so the purchases start again; off is always allowed and clears it too. Outside a suspension, sending the same value again changes nothing. The Vitrine (closet promotion) puts up to 15 listings of a Vinted account at the top of Vinted's catalogue for 7 days, for a price Vinted sets for each seller and charges to the seller. The state is the one last read from Vinted (`readAt`): `active` is `null` when it is unknown, never « not in the Vitrine ». An account that is not Vinted is refused (`closet_promotion_refused`, `params.reason` = `NOT_SUPPORTED`). Requires `closet_promotion:write`.
+
+Sends a `PUT` request to `/api/public/v1/accounts/{id}/closet-promotion/auto`
+
+Arguments:
+- `id`: The account's identifier, a UUID.
+- `body`
+```ignore
+let response = client.set_closet_promotion_auto()
+    .id(id)
+    .body(body)
+    .send()
+    .await;
+```*/
+    pub fn set_closet_promotion_auto(&self) -> builder::SetClosetPromotionAuto<'_> {
+        builder::SetClosetPromotionAuto::new(self)
+    }
+    /**Unlock a locked marketplace account
+
+Unlocks one of the seller's marketplace accounts whose `status` is `LOCKED`, exactly as the app's « unlock » button and the MCP tool `unlock_account` do. The account goes back to `CONNECTED` and ControlResell works on it again. If the marketplace really locked or banned it, the next connection locks it again. An account that is not `LOCKED` is refused (`409 account_not_locked`, its status in `params.status`), and so is an unlock while the seller's subscription is paused (`409 subscriptions_paused`) or cannot be checked (`503 subscriptions_state_unavailable`): nothing is done. An account deleted while it was being unlocked is a `404 account_not_found`. When the connector was asked but the status of the account, still there, could not be saved, the answer is `500 account_status_not_saved`: read the account again before retrying. No `Idempotency-Key` is needed: a second call is a `409 account_not_locked`. Requires `accounts:write`.
+
+Sends a `DELETE` request to `/api/public/v1/accounts/{id}/lock`
+
+Arguments:
+- `id`: The account's identifier, a UUID.
+```ignore
+let response = client.unlock_account()
+    .id(id)
+    .send()
+    .await;
+```*/
+    pub fn unlock_account(&self) -> builder::UnlockAccount<'_> {
+        builder::UnlockAccount::new(self)
+    }
+    /**Lift the listing restriction of a marketplace account
+
+Lifts the listing restriction ControlResell still holds on one of the seller's marketplace accounts (`restrictedUntil` in the future), exactly as the app's « lift the restriction » button and the MCP tool `clear_account_restriction` do, when the marketplace has already lifted it on its side (an appeal won, say). Publishing resumes on the account if its `status` is `CONNECTED`: lifting it reconnects nothing. If the marketplace still restricts it, the next publication fails and the restriction comes back on its own. No restriction running (none, or a `restrictedUntil` already past) is refused (`409 account_not_restricted`), nothing written. No `Idempotency-Key` is needed: a second call is that 409. Requires `accounts:write`.
+
+Sends a `DELETE` request to `/api/public/v1/accounts/{id}/restriction`
+
+Arguments:
+- `id`: The account's identifier, a UUID.
+```ignore
+let response = client.lift_account_restriction()
+    .id(id)
+    .send()
+    .await;
+```*/
+    pub fn lift_account_restriction(&self) -> builder::LiftAccountRestriction<'_> {
+        builder::LiftAccountRestriction::new(self)
+    }
+    /**What ControlResell did and plans on the seller's accounts
+
+The activity feed of the app, the most recent first, one page at a time: each publication, republication, price drop, update, deletion and boost, each message, offer and read of the favorites or conversations, done, planned, late, failed or canceled, with why. The window is the last 7 days and the day to come by default, 8 days at most, within the last 31 days and the next 31. Requires `items:read`; the messages also need `conversations:read` and the sales `orders:read`: without them, they are left out unless named in `kinds`, which is then a 403.
+
+Sends a `GET` request to `/api/public/v1/activity`
+
+Arguments:
+- `account_id`: Only the actions of this marketplace account (`GET /accounts`).
+- `cursor`: The `nextCursor` of the previous page.
+- `from`: Only the actions dated at or after this instant (inclusive), ISO-8601 with its offset, such as `2026-10-01T00:00:00Z`.
+- `kinds`: Only these kinds, comma separated (`PUBLICATION,REPUBLICATION`) or repeated. By default every kind but `SALE` and `SCENARIO_WAKEUP`, which come only when named.
+- `limit`: Page size, 1 to 100 (50 by default).
+- `to`: Only the actions dated before this instant (exclusive), ISO-8601 with its offset; after `from`.
+```ignore
+let response = client.list_activity()
+    .account_id(account_id)
+    .cursor(cursor)
+    .from(from)
+    .kinds(kinds)
+    .limit(limit)
+    .to(to)
+    .send()
+    .await;
+```*/
+    pub fn list_activity(&self) -> builder::ListActivity<'_> {
+        builder::ListActivity::new(self)
+    }
+    /**List an item's AI photos
+
+The AI photos asked for an item, the newest first, one page at a time, as the app's « Photos IA » screen lists them: the item's 200 newest AI photos at most. AI photos are the app's « Photos IA »: one of the item's photos redone by AI (cut out, set on a background, worn…), paid with the seller's AI credits exactly as in the app, on top of the call's own price: the price of each type is in `GET /ai-photos/offer`, a photo that ends without a result gives its credits back, and without enough credits nothing is made nor charged (402 `ai_photos_not_enough_credits`). The seller accepts once, in the app, that their photos are processed by our AI partners: until then a 409 `ai_photos_consent_required`. A photo made is only proposed: it reaches the item once kept (`POST /ai-photos/{id}/keep`). Requires `items:read`.
+
+Sends a `GET` request to `/api/public/v1/ai-photos`
+
+Arguments:
+- `cursor`: The `nextCursor` of the previous page.
+- `item_id`: The item whose AI photos are read.
+- `limit`: Page size, 1 to 100 (50 by default).
+```ignore
+let response = client.list_ai_photos()
+    .cursor(cursor)
+    .item_id(item_id)
+    .limit(limit)
+    .send()
+    .await;
+```*/
+    pub fn list_ai_photos(&self) -> builder::ListAiPhotos<'_> {
+        builder::ListAiPhotos::new(self)
+    }
+    /**Make an AI photo of an item
+
+Asks for an AI photo of one of the item's photos, like the app's « Photos IA » screen: its credits are debited now and the photo is made in the background. The answer is `SENT`: read `GET /ai-photos/{id}` again a few seconds later, until `DELIVERED` (then keep or discard it) or `FAILED` (credits given back). AI photos are the app's « Photos IA »: one of the item's photos redone by AI (cut out, set on a background, worn…), paid with the seller's AI credits exactly as in the app, on top of the call's own price: the price of each type is in `GET /ai-photos/offer`, a photo that ends without a result gives its credits back, and without enough credits nothing is made nor charged (402 `ai_photos_not_enough_credits`). The seller accepts once, in the app, that their photos are processed by our AI partners: until then a 409 `ai_photos_consent_required`. A photo made is only proposed: it reaches the item once kept (`POST /ai-photos/{id}/keep`). Requires `items:write` and an `Idempotency-Key`.
+
+Sends a `POST` request to `/api/public/v1/ai-photos`
+
+```ignore
+let response = client.create_ai_photo()
+    .body(body)
+    .send()
+    .await;
+```*/
+    pub fn create_ai_photo(&self) -> builder::CreateAiPhoto<'_> {
+        builder::CreateAiPhoto::new(self)
+    }
+    /**Read the AI photo types and their price
+
+The types of AI photo the seller can ask for, the AI credits each costs, and whether the seller has accepted the processing of their photos, as the app's « Photos IA » screen shows them. AI photos are the app's « Photos IA »: one of the item's photos redone by AI (cut out, set on a background, worn…), paid with the seller's AI credits exactly as in the app, on top of the call's own price: the price of each type is in `GET /ai-photos/offer`, a photo that ends without a result gives its credits back, and without enough credits nothing is made nor charged (402 `ai_photos_not_enough_credits`). The seller accepts once, in the app, that their photos are processed by our AI partners: until then a 409 `ai_photos_consent_required`. A photo made is only proposed: it reaches the item once kept (`POST /ai-photos/{id}/keep`). Requires `items:read`.
+
+Sends a `GET` request to `/api/public/v1/ai-photos/offer`
+
+```ignore
+let response = client.get_ai_photo_offer()
+    .send()
+    .await;
+```*/
+    pub fn get_ai_photo_offer(&self) -> builder::GetAiPhotoOffer<'_> {
+        builder::GetAiPhotoOffer::new(self)
+    }
+    /**List the AI republication's backgrounds
+
+The backgrounds the AI republication draws the photos' new backgrounds from (the app's « Republication IA » setting), by identifier, one page at a time: what `aiPhotos.backgroundIds` of `POST /items/{id}/republish` names. Requires `items:read`.
+
+Sends a `GET` request to `/api/public/v1/ai-photos/republication-backgrounds`
+
+Arguments:
+- `cursor`: The `nextCursor` of the previous page.
+- `limit`: Page size, 1 to 100 (50 by default).
+```ignore
+let response = client.list_ai_republication_backgrounds()
+    .cursor(cursor)
+    .limit(limit)
+    .send()
+    .await;
+```*/
+    pub fn list_ai_republication_backgrounds(
+        &self,
+    ) -> builder::ListAiRepublicationBackgrounds<'_> {
+        builder::ListAiRepublicationBackgrounds::new(self)
+    }
+    /**Read an AI photo
+
+One AI photo and where it stands: read it again until it is `DELIVERED` or `FAILED`. AI photos are the app's « Photos IA »: one of the item's photos redone by AI (cut out, set on a background, worn…), paid with the seller's AI credits exactly as in the app, on top of the call's own price: the price of each type is in `GET /ai-photos/offer`, a photo that ends without a result gives its credits back, and without enough credits nothing is made nor charged (402 `ai_photos_not_enough_credits`). The seller accepts once, in the app, that their photos are processed by our AI partners: until then a 409 `ai_photos_consent_required`. A photo made is only proposed: it reaches the item once kept (`POST /ai-photos/{id}/keep`). Requires `items:read`.
+
+Sends a `GET` request to `/api/public/v1/ai-photos/{id}`
+
+Arguments:
+- `id`: The AI photo's identifier, a UUID.
+```ignore
+let response = client.get_ai_photo()
+    .id(id)
+    .send()
+    .await;
+```*/
+    pub fn get_ai_photo(&self) -> builder::GetAiPhoto<'_> {
+        builder::GetAiPhoto::new(self)
+    }
+    /**Set an AI photo aside
+
+Sets a `DELIVERED` AI photo aside, as the seller does in the app: the item is unchanged and the credits stay spent. Discarding it again answers the same. Requires `items:write` and an `Idempotency-Key`.
+
+Sends a `POST` request to `/api/public/v1/ai-photos/{id}/discard`
+
+Arguments:
+- `id`: The AI photo's identifier, a UUID.
+```ignore
+let response = client.discard_ai_photo()
+    .id(id)
+    .send()
+    .await;
+```*/
+    pub fn discard_ai_photo(&self) -> builder::DiscardAiPhoto<'_> {
+        builder::DiscardAiPhoto::new(self)
+    }
+    /**Keep an AI photo on its item
+
+Keeps a `DELIVERED` AI photo, as the seller does in the app: it becomes the item's first photo (20 at most), and reaches the listings with the item's next publication or update. Keeping it again answers the same. Nothing is charged here. Requires `items:write` and an `Idempotency-Key`.
+
+Sends a `POST` request to `/api/public/v1/ai-photos/{id}/keep`
+
+Arguments:
+- `id`: The AI photo's identifier, a UUID.
+```ignore
+let response = client.keep_ai_photo()
+    .id(id)
+    .send()
+    .await;
+```*/
+    pub fn keep_ai_photo(&self) -> builder::KeepAiPhoto<'_> {
+        builder::KeepAiPhoto::new(self)
+    }
     /**List the brands
 
 The brands an item's `brandId` takes: the global ones and the seller's own (`custom`), by identifier, or with `q` the brands whose name starts with it, by name (case and accents ignored). Requires `items:read`.
@@ -9843,6 +19898,42 @@ let response = client.get_conversation()
     pub fn get_conversation(&self) -> builder::GetConversation<'_> {
         builder::GetConversation::new(self)
     }
+    /**Turn the AI on or off in a conversation
+
+Turns the AI on (`enabled: true`) or off (`enabled: false`) in one of the seller's conversations, like the AI switch of the conversation in the app: off, the AI writes nothing more to this buyer; the other conversations keep the seller's settings. Sending the same value again changes nothing. Requires `conversations:write`.
+
+Sends a `PUT` request to `/api/public/v1/conversations/{id}/ai`
+
+Arguments:
+- `id`: The conversation's identifier, a UUID.
+- `body`
+```ignore
+let response = client.set_conversation_ai()
+    .id(id)
+    .body(body)
+    .send()
+    .await;
+```*/
+    pub fn set_conversation_ai(&self) -> builder::SetConversationAi<'_> {
+        builder::SetConversationAi::new(self)
+    }
+    /**List the items of a conversation
+
+The seller's items a conversation is about, in one page (`nextCursor` is `null`), by identifier: a bundle the buyer made gives all its items. An item comes from a sale of the conversation, an offer or a bundle of it on the marketplace, or was removed from it (`link`). Each is a summary: the whole item is `GET /items/{id}`, its price is the listing's price now. The items of an offer's transaction (`transactionId`) are those whose `transactionIds` contain it, as known now; the offer's `originalPrice` is the total recorded with it. Requires `conversations:read`.
+
+Sends a `GET` request to `/api/public/v1/conversations/{id}/items`
+
+Arguments:
+- `id`: The conversation's identifier, a UUID.
+```ignore
+let response = client.list_conversation_items()
+    .id(id)
+    .send()
+    .await;
+```*/
+    pub fn list_conversation_items(&self) -> builder::ListConversationItems<'_> {
+        builder::ListConversationItems::new(self)
+    }
     /**List the messages of a conversation
 
 The messages of one conversation, oldest first, one page at a time: at most its 1 000 most recent messages (of the period, with `from` or `to`). Pass the `nextCursor` of a page as `cursor` with the same `from` and `to` (a cursor reused with others is an `invalid_cursor`). `from` and `to` go straight to a period: `from` is inclusive, `to` exclusive. Requires `conversations:read`.
@@ -9905,6 +19996,63 @@ let response = client.send_offer()
 ```*/
     pub fn send_offer(&self) -> builder::SendOffer<'_> {
         builder::SendOffer::new(self)
+    }
+    /**Accept or decline a buyer's offer
+
+Accepts (`accept: true`) or declines (`accept: false`) a buyer's offer in one of the seller's conversations, like the « Accepter » / « Refuser » buttons of the app. Accepting fixes the sale price at the offer's price; neither can be undone. The offer's status is written at once and the account's browser does it on the marketplace. `offerId` is the `offer.id` of a message of the conversation; only a buyer's offer still `PENDING` is answered: an offer already settled another way (the other answer, canceled, expired), or the seller's own, is a 409 `offer_not_pending`. The same answer sent again goes to the marketplace again, as from the app: this is how an answer whose job failed is retried. Requires `conversations:write`.
+
+Sends a `PUT` request to `/api/public/v1/conversations/{id}/offers/{offerId}`
+
+Arguments:
+- `id`: The conversation's identifier, a UUID.
+- `offer_id`: The offer's identifier, a UUID: the `offer.id` of one of the conversation's messages.
+- `body`
+```ignore
+let response = client.answer_offer()
+    .id(id)
+    .offer_id(offer_id)
+    .body(body)
+    .send()
+    .await;
+```*/
+    pub fn answer_offer(&self) -> builder::AnswerOffer<'_> {
+        builder::AnswerOffer::new(self)
+    }
+    /**Read the shipping-deadline extension of a conversation's sale
+
+Where the extension of the shipping deadline of the sale in one of the seller's conversations stands, as the conversation's « Prolonger le délai d'envoi » button of the app reads it. A conversation with several sales to ship is about the oldest one that can still be asked for. On Vinted, a sale still to ship can receive ONE request for more time to ship, ever: Vinted asks the buyer to accept up to 5 more business days (the longest option it offers), and a buyer who refuses leaves the deadline unchanged. The state comes from ControlResell's data only (Vinted is not read): `AVAILABLE` (a Vinted sale still to ship, placed less than 14 days ago, never asked for: `orderId` can be asked now), `IN_PROGRESS` (sent, Vinted has not answered yet), `REQUESTED` (the buyer still has to accept it), `NOT_ALLOWED` (Vinted no longer offers it for this sale: nothing was sent), `UNAVAILABLE` (nothing to ask for: no sale to ship of less than 14 days, an account not connected or not on Vinted, or a request that kept failing). Requires `conversations:read`.
+
+Sends a `GET` request to `/api/public/v1/conversations/{id}/shipping-extension`
+
+Arguments:
+- `id`: The conversation's identifier, a UUID.
+```ignore
+let response = client.get_shipping_extension()
+    .id(id)
+    .send()
+    .await;
+```*/
+    pub fn get_shipping_extension(&self) -> builder::GetShippingExtension<'_> {
+        builder::GetShippingExtension::new(self)
+    }
+    /**Ask Vinted for more time to ship a sale
+
+Asks Vinted now for more time to ship the sale `orderId` of one of the seller's conversations, like the conversation's « Prolonger le délai d'envoi » button of the app once confirmed: the sale's only request, which cannot be taken back; a message also goes to the buyer when the seller's automatic answers are on. Only the sale `GET` gives as `AVAILABLE` is asked for: another one, or nothing to ask for, is a 409 `shipping_extension_unavailable`, nothing sent, with where the named sale stands in `error.params` (`state`, `orderId`) and `saleToAsk` when the conversation's sale to ask for is now another one, which the seller has to confirm. The answer is `IN_PROGRESS`: read `GET` again later for Vinted's answer. On Vinted, a sale still to ship can receive ONE request for more time to ship, ever: Vinted asks the buyer to accept up to 5 more business days (the longest option it offers), and a buyer who refuses leaves the deadline unchanged. The state comes from ControlResell's data only (Vinted is not read): `AVAILABLE` (a Vinted sale still to ship, placed less than 14 days ago, never asked for: `orderId` can be asked now), `IN_PROGRESS` (sent, Vinted has not answered yet), `REQUESTED` (the buyer still has to accept it), `NOT_ALLOWED` (Vinted no longer offers it for this sale: nothing was sent), `UNAVAILABLE` (nothing to ask for: no sale to ship of less than 14 days, an account not connected or not on Vinted, or a request that kept failing). Requires `conversations:write` and an `Idempotency-Key`.
+
+Sends a `POST` request to `/api/public/v1/conversations/{id}/shipping-extension`
+
+Arguments:
+- `id`: The conversation's identifier, a UUID.
+- `body`
+```ignore
+let response = client.request_shipping_extension()
+    .id(id)
+    .body(body)
+    .send()
+    .await;
+```*/
+    pub fn request_shipping_extension(&self) -> builder::RequestShippingExtension<'_> {
+        builder::RequestShippingExtension::new(self)
     }
     /**List the seller's customers
 
@@ -9998,6 +20146,82 @@ let response = client.list_favorites()
     pub fn list_favorites(&self) -> builder::ListFavorites<'_> {
         builder::ListFavorites::new(self)
     }
+    /**Register a file to send
+
+Registers a file in the seller's library and returns its identifier and the address where to send its bytes: an HTTP `PUT` of the file to `uploadUrl`, with the same `Content-Type` and exactly `size` bytes as the body, and no `Authorization` header, within 30 minutes. Photos only (`image/jpeg`, `image/png`, `image/webp`, `image/heic`, `image/heif`), at most 20 MiB. Then put the identifier in `photoIds` of `POST /items`, `PATCH /items/{id}` or `POST /items/analysis`; an identifier whose bytes were never sent is refused there (`404 photo_not_found`). The address is valid for 30 minutes: a replay of the same `Idempotency-Key` returns the same address, so register the file again with a new key once it has expired. A photo already on the web: `POST /files/import`. Requires `items:write` and an `Idempotency-Key`.
+
+Sends a `POST` request to `/api/public/v1/files`
+
+```ignore
+let response = client.upload_file()
+    .body(body)
+    .send()
+    .await;
+```*/
+    pub fn upload_file(&self) -> builder::UploadFile<'_> {
+        builder::UploadFile::new(self)
+    }
+    /**Import a photo from a web address
+
+Stores in the seller's library a photo read from a public web address, for a program or an assistant that cannot send the bytes itself (`POST /files` then a `PUT`). The address is `https`, and public: an address of a private or internal network, credentials in it, or a redirection to such an address are refused; 3 redirections at most are followed, each checked again. One import at a time per seller: another one waits its turn, within the same 20 seconds. The photo is read in 20 seconds at most, 20 MiB at most, and must be a JPEG, PNG, WebP, HEIC or HEIF image by its bytes (the server's `Content-Type` is not trusted). The answer is the file, `CONFIRMED`: put its `id` in `photoIds` of `POST /items`, `PATCH /items/{id}` or `POST /items/analysis`. `filename` names it (1 to 255 characters); without it, the last segment of the address does. The extension is the image's type's. Use only an address the seller gave for this purpose. Requires `items:write` and an `Idempotency-Key`.
+
+Sends a `POST` request to `/api/public/v1/files/import`
+
+```ignore
+let response = client.import_file()
+    .body(body)
+    .send()
+    .await;
+```*/
+    pub fn import_file(&self) -> builder::ImportFile<'_> {
+        builder::ImportFile::new(self)
+    }
+    /**Read one file of the seller's library
+
+One file of the seller's library, by its identifier, with a signed link to read it (it expires: ask again rather than keep it). `status` is `PENDING` while the bytes are not on our storage yet. Requires `items:read`.
+
+Sends a `GET` request to `/api/public/v1/files/{id}`
+
+Arguments:
+- `id`: The file's identifier, a UUID.
+```ignore
+let response = client.get_file()
+    .id(id)
+    .send()
+    .await;
+```*/
+    pub fn get_file(&self) -> builder::GetFile<'_> {
+        builder::GetFile::new(self)
+    }
+    /**Read the seller's goals
+
+The seller's goals, as Settings › My goals shows them in the app. A goal is `null` until set, never a zero: `monthlyRevenue`, the revenue to reach each calendar month, an amount in `EUR` from 1 to 1,000,000; `dailyPublications`, the publications to reach each day, a whole number from 1 to 500. They only change what the app's goal widgets show: nothing is published or sent. Open to every API key, whatever its scopes.
+
+Sends a `GET` request to `/api/public/v1/goals`
+
+```ignore
+let response = client.get_goals()
+    .send()
+    .await;
+```*/
+    pub fn get_goals(&self) -> builder::GetGoals<'_> {
+        builder::GetGoals::new(self)
+    }
+    /**Change the seller's goals
+
+Changes the seller's goals, as Settings › My goals saves them in the app, with a JSON merge patch: a goal left out keeps its value, a goal set to `null` is cleared. A goal is `null` until set, never a zero: `monthlyRevenue`, the revenue to reach each calendar month, an amount in `EUR` from 1 to 1,000,000; `dailyPublications`, the publications to reach each day, a whole number from 1 to 500. They only change what the app's goal widgets show: nothing is published or sent. A goal out of its bounds is refused (`invalid_goal`, `params.field`) and nothing is written. Requires `items:write`.
+
+Sends a `PATCH` request to `/api/public/v1/goals`
+
+```ignore
+let response = client.update_goals()
+    .body(body)
+    .send()
+    .await;
+```*/
+    pub fn update_goals(&self) -> builder::UpdateGoals<'_> {
+        builder::UpdateGoals::new(self)
+    }
     /**List the seller's items
 
 The items of the seller's stock, most recently created first, one page at a time: pass the `nextCursor` of a page as `cursor` to read the next one, with the same filters. Requires `items:read`.
@@ -10023,7 +20247,7 @@ let response = client.list_items()
     }
     /**Create an item in the seller's stock
 
-Creates one item in the seller's ControlResell stock, unsold unless `sold` says otherwise, without publishing it: publish it with `POST /items/{id}/publish`. Only `name` is required. The amounts are `{amount, currency}` in the item's currency (EUR for a new item; another currency is refused with `422 currency_mismatch`). `photoIds` are files already in the seller's library: another seller's, or an unknown one, is `404 photo_not_found`. A label the seller does not have yet is created. The fields a marketplace asks for are written with the item: `packageSizeId`, `materialIds`, `measurementLength` and `measurementWidth` (centimeters), `enumValues` (the category's enumerated fields, `{enumKey, enumValue}`, one entry per picked value), `attributes` (its free-text fields, `{fieldKey, value}`, one per key) and `customFields` (the seller's own fields, `{fieldId, value}`); each list replaces the item's whole list. A place (`purchasePlaceId`, `sellingPlaceId`) or a custom field of another seller, or an unknown one, is `404 place_not_found` or `404 field_not_found`. `categoryId`, `sizeId` and `state` are ids from 1 (`0` is a 400, `null` clears them). Keys and enumerated values are trimmed and counted in characters (UTF-16 units), 1 to 100 for a key and 1 to 255 for a value; two entries that differ only by case or accents (as the database compares them) are a 400. At most 100 entries per list, and 65,535 bytes (UTF-8) per free-text value. Read back, `enumValues`, `attributes` and `customFields` are sorted by key (then value, or field id), as plain strings (upper case before lower case). Requires `items:write` and an `Idempotency-Key`.
+Creates one item in the seller's ControlResell stock, unsold unless `sold` says otherwise, without publishing it: publish it with `POST /items/{id}/publish`. Only `name` is required. The amounts are `{amount, currency}` in the item's currency (EUR for a new item; another currency is refused with `422 currency_mismatch`). `photoIds` are files already in the seller's library (`POST /files`): another seller's, an unknown one, or one whose bytes were never sent is `404 photo_not_found`. A label the seller does not have yet is created. The fields a marketplace asks for are written with the item: `packageSizeId`, `materialIds`, `measurementLength` and `measurementWidth` (centimeters), `enumValues` (the category's enumerated fields, `{enumKey, enumValue}`, one entry per picked value), `attributes` (its free-text fields, `{fieldKey, value}`, one per key) and `customFields` (the seller's own fields, `{fieldId, value}`); each list replaces the item's whole list. A place (`purchasePlaceId`, `sellingPlaceId`) or a custom field of another seller, or an unknown one, is `404 place_not_found` or `404 field_not_found`. `categoryId`, `sizeId` and `state` are ids from 1 (`0` is a 400, `null` clears them). Keys and enumerated values are trimmed and counted in characters (UTF-16 units), 1 to 100 for a key and 1 to 255 for a value; two entries that differ only by case or accents (as the database compares them) are a 400. At most 100 entries per list, and 65,535 bytes (UTF-8) per free-text value. Read back, `enumValues`, `attributes` and `customFields` are sorted by key (then value, or field id), as plain strings (upper case before lower case). Requires `items:write` and an `Idempotency-Key`.
 
 Sends a `POST` request to `/api/public/v1/items`
 
@@ -10035,6 +20259,80 @@ let response = client.create_item()
 ```*/
     pub fn create_item(&self) -> builder::CreateItem<'_> {
         builder::CreateItem::new(self)
+    }
+    /**Read the seller's AI analysis settings
+
+The seller's AI analysis settings, as « Analyse IA » shows them in the app. `instructions` is the seller's own instructions to the AI that fills in an item from its photos. `examplesSource` is where it takes its examples of titles and descriptions from: `ITEMS`, the seller's own recent items (the default), or `TEXT`, `titleExamples` and `descriptionExamples`. `leboncoinShortDescription` sends a short description, written by the AI, to Leboncoin when the item's Leboncoin tab has none of the seller's. A setting: it analyses nothing and spends no AI credit. Open to every API key, whatever its scopes.
+
+Sends a `GET` request to `/api/public/v1/items/ai-analysis-settings`
+
+```ignore
+let response = client.get_ai_analysis_settings()
+    .send()
+    .await;
+```*/
+    pub fn get_ai_analysis_settings(&self) -> builder::GetAiAnalysisSettings<'_> {
+        builder::GetAiAnalysisSettings::new(self)
+    }
+    /**Replace the seller's AI analysis settings
+
+Replaces the seller's AI analysis settings, as « Analyse IA » saves them in the app and the MCP tool `set_ai_analysis_preference` does: send the whole settings, as `GET` answers them (`leboncoinShortDescription` left out or `null` keeps its value). `instructions` is the seller's own instructions to the AI that fills in an item from its photos. `examplesSource` is where it takes its examples of titles and descriptions from: `ITEMS`, the seller's own recent items (the default), or `TEXT`, `titleExamples` and `descriptionExamples`. `leboncoinShortDescription` sends a short description, written by the AI, to Leboncoin when the item's Leboncoin tab has none of the seller's. A setting: it analyses nothing and spends no AI credit. The instructions and the examples are also copied into the seller's default style, when there is one, as the app does. `examplesSource` is one of ITEMS, TEXT; written examples with `ITEMS` and instructions longer than 65535 bytes in UTF-8 are refused (`400 bad_request`), nothing written. Requires `items:write`.
+
+Sends a `PUT` request to `/api/public/v1/items/ai-analysis-settings`
+
+```ignore
+let response = client.update_ai_analysis_settings()
+    .body(body)
+    .send()
+    .await;
+```*/
+    pub fn update_ai_analysis_settings(&self) -> builder::UpdateAiAnalysisSettings<'_> {
+        builder::UpdateAiAnalysisSettings::new(self)
+    }
+    /**Create an item from its photos, filled in by the AI analysis
+
+Creates a new item in the seller's stock with these photos and starts its AI analysis, as the app's creation screen does: the answer is `PENDING` with the new item's `itemId`; read `GET /items/{id}/analysis` again until `COMPLETED` (the item is filled in) or `FAILED`. `photoIds` are files of the seller's library, in their order (`POST /files`, `POST /files/import`); one sent twice counts once. Nothing is created on a refusal. The item is written in the body's `language` (one of the app's: de, en, es, fr, it, nl, pl, pt; any other is a 400 `item_analysis_language_invalid`), else in the language the seller picked in the app. A seller who picked none and a body without `language` are refused before anything is started or counted (422 `item_analysis_language_required`): ask the seller which language, then send it as `language`, with a new `Idempotency-Key`. `Accept-Language` is not read here. The AI analysis fills in an item from its photos (title, description, brand, category, size, colors, condition…), as the app's analysis does, following the seller's AI analysis settings (`GET /items/ai-analysis-settings`). It runs in the background and counts as one of the plan's AI listings (`AI_LISTINGS`), as in the app. No style is applied unless `autoStyle` is true, which lets the analysis choose one of the seller's styles (« Choix automatique »); the seller's default style is not applied. Requires `items:write` and an `Idempotency-Key`.
+
+Sends a `POST` request to `/api/public/v1/items/analysis`
+
+```ignore
+let response = client.create_item_from_photos()
+    .body(body)
+    .send()
+    .await;
+```*/
+    pub fn create_item_from_photos(&self) -> builder::CreateItemFromPhotos<'_> {
+        builder::CreateItemFromPhotos::new(self)
+    }
+    /**Apply a purchase-price grid, on chosen items or the next batch
+
+Writes a grid's prices and reads the items back: either `itemIds` (1 to 50 chosen items, a test: each one with its price before and after, or why it was skipped) or the next batch of `batchSize` items (1 to 500, default 200, the items to set taken by id). `remaining` says how many are left: send the same grid again until it is 0. Since only empty prices are written, a run stopped halfway resumes exactly where it stopped and never writes an item twice. `errors` lists the items written but not read back with their rule's price. The rules are checked in order and the first that matches an item wins: a rule matches when the item's name holds at least one term of every group of `allOf` and no term of `noneOf`; a term matches at the start of a word, case and accents ignored, punctuation read as a space (`short` matches « Shorts », `north face` matches « North-Face », `sport` does not match « transport »). A grid only ever writes the purchase price, only where it is empty, on every item of the stock (sold ones included, purchases excluded); nothing is sent to a marketplace. Prices are in the seller's currency (another one is `422 currency_mismatch`). At most 100 rules, 50 groups per rule and 50 terms per group or exclusion list, 100 characters per term. Requires `items:write` and an `Idempotency-Key`.
+
+Sends a `POST` request to `/api/public/v1/items/purchase-prices/apply`
+
+```ignore
+let response = client.apply_purchase_prices()
+    .body(body)
+    .send()
+    .await;
+```*/
+    pub fn apply_purchase_prices(&self) -> builder::ApplyPurchasePrices<'_> {
+        builder::ApplyPurchasePrices::new(self)
+    }
+    /**Simulate a purchase-price grid on the seller's stock
+
+Reads the whole stock and says what a grid of rules would write, without writing anything: per rule the items it would set (sold / unsold, 3 examples) and the items it matches whose price is already set; the ambiguous items (matching several rules) and the unmatched ones with an empty price, listed by pages (`offset`, `limit` up to 100, `nextOffset`); the items already priced; the totals. The rules are checked in order and the first that matches an item wins: a rule matches when the item's name holds at least one term of every group of `allOf` and no term of `noneOf`; a term matches at the start of a word, case and accents ignored, punctuation read as a space (`short` matches « Shorts », `north face` matches « North-Face », `sport` does not match « transport »). A grid only ever writes the purchase price, only where it is empty, on every item of the stock (sold ones included, purchases excluded); nothing is sent to a marketplace. Prices are in the seller's currency (another one is `422 currency_mismatch`). At most 100 rules, 50 groups per rule and 50 terms per group or exclusion list, 100 characters per term. Requires `items:read`; no `Idempotency-Key`.
+
+Sends a `POST` request to `/api/public/v1/items/purchase-prices/simulate`
+
+```ignore
+let response = client.simulate_purchase_prices()
+    .body(body)
+    .send()
+    .await;
+```*/
+    pub fn simulate_purchase_prices(&self) -> builder::SimulatePurchasePrices<'_> {
+        builder::SimulatePurchasePrices::new(self)
     }
     /**Read one item
 
@@ -10055,7 +20353,7 @@ let response = client.get_item()
     }
     /**Delete an item from the seller's stock
 
-Deletes one item of the seller's stock, with its photos links, labels and history. An item still online on a marketplace is refused (`409 item_still_listed`): its listings would stay online without ControlResell. Requires `items:write`.
+Deletes one item of the seller's stock, with its photos links, labels and history. An item still online on a marketplace is refused (`409 item_still_listed`): its listings would stay online without ControlResell; delete them first with `DELETE /items/{id}/listings/{listingId}`. Requires `items:write`.
 
 Sends a `DELETE` request to `/api/public/v1/items/{id}`
 
@@ -10072,7 +20370,7 @@ let response = client.delete_item()
     }
     /**Change an item of the seller's stock
 
-Changes one item of the seller's stock with a JSON merge patch: a field left out keeps its value, a field set to `null` is cleared (not `name`, `sold`, nor a list: send `[]` to empty a list), a list replaces the whole list. It changes the item in ControlResell only, not its listings on the marketplaces. The amounts are `{amount, currency}` in the item's currency (EUR for a new item; another currency is refused with `422 currency_mismatch`). `photoIds` are files already in the seller's library: another seller's, or an unknown one, is `404 photo_not_found`. A label the seller does not have yet is created. The fields a marketplace asks for are written with the item: `packageSizeId`, `materialIds`, `measurementLength` and `measurementWidth` (centimeters), `enumValues` (the category's enumerated fields, `{enumKey, enumValue}`, one entry per picked value), `attributes` (its free-text fields, `{fieldKey, value}`, one per key) and `customFields` (the seller's own fields, `{fieldId, value}`); each list replaces the item's whole list. A place (`purchasePlaceId`, `sellingPlaceId`) or a custom field of another seller, or an unknown one, is `404 place_not_found` or `404 field_not_found`. `categoryId`, `sizeId` and `state` are ids from 1 (`0` is a 400, `null` clears them). Keys and enumerated values are trimmed and counted in characters (UTF-16 units), 1 to 100 for a key and 1 to 255 for a value; two entries that differ only by case or accents (as the database compares them) are a 400. At most 100 entries per list, and 65,535 bytes (UTF-8) per free-text value. Read back, `enumValues`, `attributes` and `customFields` are sorted by key (then value, or field id), as plain strings (upper case before lower case). Requires `items:write`.
+Changes one item of the seller's stock with a JSON merge patch: a field left out keeps its value, a field set to `null` is cleared (not `name`, `sold`, nor a list: send `[]` to empty a list), a list replaces the whole list. A change of what a listing shows reaches the item's listings online about a minute later, as a save in the app: the whole listing on Vinted, the title, the description and the price on eBay, and on Leboncoin a change of the title, the description or the price only; `POST /items/{id}/update-listings` sends the item to them again. The amounts are `{amount, currency}` in the item's currency (EUR for a new item; another currency is refused with `422 currency_mismatch`). `photoIds` are files already in the seller's library (`POST /files`): another seller's, an unknown one, or one whose bytes were never sent is `404 photo_not_found`. A label the seller does not have yet is created. The fields a marketplace asks for are written with the item: `packageSizeId`, `materialIds`, `measurementLength` and `measurementWidth` (centimeters), `enumValues` (the category's enumerated fields, `{enumKey, enumValue}`, one entry per picked value), `attributes` (its free-text fields, `{fieldKey, value}`, one per key) and `customFields` (the seller's own fields, `{fieldId, value}`); each list replaces the item's whole list. A place (`purchasePlaceId`, `sellingPlaceId`) or a custom field of another seller, or an unknown one, is `404 place_not_found` or `404 field_not_found`. `categoryId`, `sizeId` and `state` are ids from 1 (`0` is a 400, `null` clears them). Keys and enumerated values are trimmed and counted in characters (UTF-16 units), 1 to 100 for a key and 1 to 255 for a value; two entries that differ only by case or accents (as the database compares them) are a 400. At most 100 entries per list, and 65,535 bytes (UTF-8) per free-text value. Read back, `enumValues`, `attributes` and `customFields` are sorted by key (then value, or field id), as plain strings (upper case before lower case). Requires `items:write`.
 
 Sends a `PATCH` request to `/api/public/v1/items/{id}`
 
@@ -10088,6 +20386,61 @@ let response = client.update_item()
 ```*/
     pub fn update_item(&self) -> builder::UpdateItem<'_> {
         builder::UpdateItem::new(self)
+    }
+    /**Read where an item's AI analysis stands
+
+Where the latest AI analysis of one of the seller's items stands (`PENDING`, `COMPLETED`, `FAILED`, or `NONE` when it was never analysed), with the item as it is now. The AI analysis fills in an item from its photos (title, description, brand, category, size, colors, condition…), as the app's analysis does, following the seller's AI analysis settings (`GET /items/ai-analysis-settings`). It runs in the background and counts as one of the plan's AI listings (`AI_LISTINGS`), as in the app. No style is applied unless `autoStyle` is true, which lets the analysis choose one of the seller's styles (« Choix automatique »); the seller's default style is not applied. Requires `items:read`.
+
+Sends a `GET` request to `/api/public/v1/items/{id}/analysis`
+
+Arguments:
+- `id`: The item's identifier.
+```ignore
+let response = client.get_item_analysis()
+    .id(id)
+    .send()
+    .await;
+```*/
+    pub fn get_item_analysis(&self) -> builder::GetItemAnalysis<'_> {
+        builder::GetItemAnalysis::new(self)
+    }
+    /**Fill in an item with the AI analysis
+
+Starts the AI analysis of one of the seller's items from its photos: the answer is `PENDING`, read `GET /items/{id}/analysis` again until `COMPLETED` (the item is filled in) or `FAILED`. While one runs, another is refused (`item_analysis_in_progress`). The item needs its photos first. The item is written in the body's `language` (one of the app's: de, en, es, fr, it, nl, pl, pt; any other is a 400 `item_analysis_language_invalid`), else in the language the seller picked in the app. A seller who picked none and a body without `language` are refused before anything is started or counted (422 `item_analysis_language_required`): ask the seller which language, then send it as `language`, with a new `Idempotency-Key`. `Accept-Language` is not read here. The AI analysis fills in an item from its photos (title, description, brand, category, size, colors, condition…), as the app's analysis does, following the seller's AI analysis settings (`GET /items/ai-analysis-settings`). It runs in the background and counts as one of the plan's AI listings (`AI_LISTINGS`), as in the app. No style is applied unless `autoStyle` is true, which lets the analysis choose one of the seller's styles (« Choix automatique »); the seller's default style is not applied. Requires `items:write` and an `Idempotency-Key`.
+
+Sends a `POST` request to `/api/public/v1/items/{id}/analysis`
+
+Arguments:
+- `id`: The item's identifier.
+- `body`
+```ignore
+let response = client.analyze_item()
+    .id(id)
+    .body(body)
+    .send()
+    .await;
+```*/
+    pub fn analyze_item(&self) -> builder::AnalyzeItem<'_> {
+        builder::AnalyzeItem::new(self)
+    }
+    /**Cancel an action still pending on an item
+
+Cancels the steps of one action still pending on the given accounts for one item of the seller's stock, as the seller's « Annuler » in the app and the MCP tool `cancel_item_action` do: a scheduled publication (`PUBLISH`), republication (`REPUBLISH`), price drop or other change of the listings (`UPDATE`), or listing deletion (`DELETE`); `action` is one of PUBLISH, REPUBLISH, UPDATE, DELETE. A step that already has its result is not canceled. The answer says on which accounts steps were canceled and how many; nothing pending is not an error (`canceled: 0`). An account since removed from ControlResell may be named. Requires `items:write` and an `Idempotency-Key`.
+
+Sends a `POST` request to `/api/public/v1/items/{id}/cancel`
+
+Arguments:
+- `id`: The item's identifier, a number.
+- `body`
+```ignore
+let response = client.cancel_item_action()
+    .id(id)
+    .body(body)
+    .send()
+    .await;
+```*/
+    pub fn cancel_item_action(&self) -> builder::CancelItemAction<'_> {
+        builder::CancelItemAction::new(self)
     }
     /**List the favorites of an item
 
@@ -10114,6 +20467,27 @@ let response = client.list_item_favorites()
     pub fn list_item_favorites(&self) -> builder::ListItemFavorites<'_> {
         builder::ListItemFavorites::new(self)
     }
+    /**What happened to an item
+
+The item's history, the most recent first, one page at a time: each publication, republication, update, price change and deletion planned, done, failed or canceled on the seller's accounts, with why a failed one failed. Requires `items:read`; the sale's lines (paid, sent, delivered…) also need `orders:read`, and are left out without it.
+
+Sends a `GET` request to `/api/public/v1/items/{id}/history`
+
+Arguments:
+- `id`: The item's identifier, a number.
+- `cursor`: The `nextCursor` of the previous page.
+- `limit`: Page size, 1 to 100 (50 by default).
+```ignore
+let response = client.list_item_history()
+    .id(id)
+    .cursor(cursor)
+    .limit(limit)
+    .send()
+    .await;
+```*/
+    pub fn list_item_history(&self) -> builder::ListItemHistory<'_> {
+        builder::ListItemHistory::new(self)
+    }
     /**Where an item is listed
 
 The item's listings on the seller's marketplace accounts, in one page (`nextCursor` is `null`). Requires `items:read`.
@@ -10130,6 +20504,46 @@ let response = client.list_item_listings()
 ```*/
     pub fn list_item_listings(&self) -> builder::ListItemListings<'_> {
         builder::ListItemListings::new(self)
+    }
+    /**Delete one listing of an item from its marketplace
+
+Takes one listing of an item of the seller's stock off its marketplace, the item kept in ControlResell, exactly as the app's "Delete from platforms only" and the MCP tool `delete_item_listing` do. The listing is an id of `GET /items/{id}/listings`, the one `item.sold` names as `listingId` for the listing sold. Only an `ONLINE` listing is deleted (`409 listing_not_online` otherwise, with its `status`); an account that cannot act now (disconnected, locked, paused, without subscription) is refused (`422 listing_delete_refused`, `params.temporary` is `true` when it lifts alone). Once the delete is sent, the item's scheduled publication, republication and update on that account are cancelled. The delete runs on the account's browser: read its result on `GET /items/{id}/listings` (status `DELETED`). While it runs, a new call is `409 listing_delete_in_progress`; once done, `409 listing_not_online` with `status` `DELETED`. No `Idempotency-Key` is needed. Requires `items:write`; costs 5 units of the rate limit.
+
+Sends a `DELETE` request to `/api/public/v1/items/{id}/listings/{listingId}`
+
+Arguments:
+- `id`: The item's identifier, a number.
+- `listing_id`: The listing's identifier, a UUID: an `id` of `GET /items/{id}/listings`.
+```ignore
+let response = client.delete_item_listing()
+    .id(id)
+    .listing_id(listing_id)
+    .send()
+    .await;
+```*/
+    pub fn delete_item_listing(&self) -> builder::DeleteItemListing<'_> {
+        builder::DeleteItemListing::new(self)
+    }
+    /**Set the price of an item on one marketplace
+
+Sets what the item's tab on one marketplace replaces of the item, its `price` today, as the app does when the seller types a price in the tab of a marketplace (« Modifié pour <plateforme> »): a price different from the item's own `estimatedPrice`, on Vinted, Leboncoin or any other marketplace (`platform` is one of EBAY, ETSY, SHOPIFY, SUMUP, VINTED, VESTIAIRE, LEBONCOIN). It is a JSON merge patch: a field left out keeps its value, `price: null` takes the price back to the item's own, `{}` changes nothing. The price is in the item's currency (`{amount, currency}`, EUR when it has none; another currency is a `422 currency_mismatch`), from 0.01 to 30,000. It is written on every account the seller has on the marketplace: an account where the item is not online publishes at it, the next time the item is published or republished, and an account where the item is online gets its listing edited to it at once, when the marketplace allows it (read the result on `GET /items/{id}/listings`). A republication with `targetPrice` is another way to set the price of an online listing. An item imported as a purchase is refused (`400 items_purchase_not_sellable`). Requires `items:write`.
+
+Sends a `PATCH` request to `/api/public/v1/items/{id}/platform-listings/{platform}`
+
+Arguments:
+- `id`: The item's identifier, a number.
+- `platform`: The marketplace of the tab: one of EBAY, ETSY, SHOPIFY, SUMUP, VINTED, VESTIAIRE, LEBONCOIN.
+- `body`
+```ignore
+let response = client.update_platform_listing()
+    .id(id)
+    .platform(platform)
+    .body(body)
+    .send()
+    .await;
+```*/
+    pub fn update_platform_listing(&self) -> builder::UpdatePlatformListing<'_> {
+        builder::UpdatePlatformListing::new(self)
     }
     /**Lower the price of an item's listings
 
@@ -10149,6 +20563,44 @@ let response = client.drop_item_price()
 ```*/
     pub fn drop_item_price(&self) -> builder::DropItemPrice<'_> {
         builder::DropItemPrice::new(self)
+    }
+    /**The suggested price of an item
+
+The figures the app shows under the listing price when the seller creates or edits the item: the suggested listing price, what the seller will probably get after negotiation (to show after the listing price, never alone), the chance of selling within 30 days and the delay at that price and at other prices, and the prices of comparable sales. These are predictions, not promises. `estimation` is `null` when there is nothing to suggest for this item right now: not an error, the seller keeps their own price. Reading it changes nothing on the item. Requires `items:read`.
+
+Sends a `GET` request to `/api/public/v1/items/{id}/price-estimation`
+
+Arguments:
+- `id`: The item's identifier, a number.
+```ignore
+let response = client.get_item_price_estimation()
+    .id(id)
+    .send()
+    .await;
+```*/
+    pub fn get_item_price_estimation(&self) -> builder::GetItemPriceEstimation<'_> {
+        builder::GetItemPriceEstimation::new(self)
+    }
+    /**Simulate the suggested price of an item with other values
+
+What the app's price simulator shows while the seller changes the item's form: the suggested price of the item if its condition, brand, size, category, colors, photo count, text or prices were those of the body. A JSON merge patch: a field left out keeps the saved value, a field set to `null` is cleared (not `name`, `colorIds` nor `photoCount`). Nothing is saved on the item. The answer is the one of `GET /items/{id}/price-estimation`: predictions, not promises; `estimation` is `null` when there is nothing to suggest. Amounts are in the seller's currency. Requires `items:read`; no `Idempotency-Key`.
+
+Sends a `POST` request to `/api/public/v1/items/{id}/price-estimation/simulate`
+
+Arguments:
+- `id`: The item's identifier, a number.
+- `body`
+```ignore
+let response = client.simulate_item_price_estimation()
+    .id(id)
+    .body(body)
+    .send()
+    .await;
+```*/
+    pub fn simulate_item_price_estimation(
+        &self,
+    ) -> builder::SimulateItemPriceEstimation<'_> {
+        builder::SimulateItemPriceEstimation::new(self)
     }
     /**Publish an item on the seller's accounts
 
@@ -10171,7 +20623,7 @@ let response = client.publish_item()
     }
     /**Republish an item on the seller's accounts
 
-Schedules the republication of one item of the seller's stock, now or at `scheduledAt` (at most 30 days ahead), exactly as the app and the MCP tool `republish_items` do: ControlResell deletes the listing and publishes it again from the item it holds, with the same safeguards (republication pace, publication guards). eBay, Shopify and Etsy do not republish: their accounts are refused (`republish_not_supported`). Without `accountIds`, every account the item is listed on. The republication runs on the account's browser: read its result on `GET /items/{id}/listings`.
+Schedules the republication of one item of the seller's stock, now or at `scheduledAt` (at most 30 days ahead), exactly as the app and the MCP tool `republish_items` do: ControlResell deletes the listing and publishes it again from the item it holds, with the same safeguards (republication pace, publication guards). `targetPrice` republishes at that exact price (an amount in the accounts' currency, from 1 to 30000, higher or lower than the current one; it replaces `priceDrop` and `priceVariation`): another currency is refused `currency_mismatch` and a price out of bounds `items_target_price_invalid`, before anything is scheduled. Accounts on eBay, Etsy, Shopify and Vestiaire Collective are never republished: they are refused (`republish_not_supported`). Without `accountIds`, every account the item is listed on. The republication runs on the account's browser: read its result on `GET /items/{id}/listings`.
 
 This API never relays a marketplace's own API (Vinted, eBay…): every write runs a ControlResell use case on an item of the seller's stock. To cross-list an item on another account or marketplace ("list it on eBay"), call `POST /items/{id}/publish` with that account. Requires `items:write` and an `Idempotency-Key`; costs 5 units of the rate limit.
 
@@ -10190,6 +20642,25 @@ let response = client.republish_item()
     pub fn republish_item(&self) -> builder::RepublishItem<'_> {
         builder::RepublishItem::new(self)
     }
+    /**Send an item to its listings online
+
+Schedules the update of the item's listings online with the item as ControlResell holds it, now or at `scheduledAt` (at most 30 days ahead), as the update the app schedules when the seller saves the item: the listings are edited, not republished. Vinted gets the whole listing (photos only when they changed since it went online); eBay gets the title, the description and the price; Leboncoin the title and the description with `includeText` only, the price with `includePrice` only. Changing an item (`PATCH /items/{id}`) already sends it to its listings online about a minute later; call this route to send it again (an update that failed, a listing edited on the marketplace, a change made by an AI analysis). A change that reaches the listing before `scheduledAt` sends the item a minute after it instead, with these options, and the receipt's update is replaced. `includeText` sends the item's text even over a text a republication rewrote on Vinted; `includePrice` sends the seller's price, otherwise the listing keeps its price online. Without `accountIds`, every account the item is online on. Refused per account (`update_listings_refused`, `params.refusedAccountIds` and `params.scheduledAccountIds`): no listing online there (`item_not_online`), Vestiaire Collective, Etsy, Shopify and SumUp, which ControlResell does not edit (`update_not_supported`), Leboncoin without `includeText` nor `includePrice` (`nothing_to_update`), an action already scheduled or an account that cannot act now. Online nowhere: `item_not_listed`. The update runs on the account's browser: read its result on `GET /items/{id}/listings` and `GET /items/{id}/history`. Requires `items:write` and an `Idempotency-Key`.
+
+Sends a `POST` request to `/api/public/v1/items/{id}/update-listings`
+
+Arguments:
+- `id`: The item's identifier, a number.
+- `body`
+```ignore
+let response = client.update_item_listings()
+    .id(id)
+    .body(body)
+    .send()
+    .await;
+```*/
+    pub fn update_item_listings(&self) -> builder::UpdateItemListings<'_> {
+        builder::UpdateItemListings::new(self)
+    }
     /**The seller the credential acts for
 
 The one route a plan without the public API can call.
@@ -10204,6 +20675,52 @@ let response = client.get_me()
     pub fn get_me(&self) -> builder::GetMe<'_> {
         builder::GetMe::new(self)
     }
+    /**Change the seller's username or language
+
+Changes the seller's username (the pseudonym the app shows in its rankings) or the language of their account (the one their notifications and e-mails are written in), as the app's Settings change them. A field left out keeps its value; neither can be cleared. The username is 3 to 12 letters without accent, digits, `-` or `_` (`users_username_invalid` otherwise); the language one of de, en, es, fr, it, nl, pl, pt (`users_language_invalid` otherwise); nothing is written then. An app where the seller picked a language by hand keeps showing that one. Requires `items:write`.
+
+Sends a `PATCH` request to `/api/public/v1/me`
+
+```ignore
+let response = client.update_me()
+    .body(body)
+    .send()
+    .await;
+```*/
+    pub fn update_me(&self) -> builder::UpdateMe<'_> {
+        builder::UpdateMe::new(self)
+    }
+    /**Read the seller's notification settings
+
+The seller's notification settings, as Settings › Notifications shows them in the app. `switches` lists every notification type by name (`SOLD_ITEM`, `NEW_MESSAGE`, `DAILY_RECAP`…), `true` when it is on; a type the seller never switched is on. `dailyRecapHour` is the hour, in Paris, of the recap of the day: `20`, `21`, `22`, `23`, or `0` for midnight (the default). `accountIds` is `null` for every account (one added later included), or the accounts whose notifications the seller receives (empty: none, the recaps included); a notification of no account is sent whatever it says. Open to every API key, whatever its scopes.
+
+Sends a `GET` request to `/api/public/v1/notifications/settings`
+
+```ignore
+let response = client.get_notification_settings()
+    .send()
+    .await;
+```*/
+    pub fn get_notification_settings(&self) -> builder::GetNotificationSettings<'_> {
+        builder::GetNotificationSettings::new(self)
+    }
+    /**Change the seller's notification settings
+
+Changes the seller's notification settings, as Settings › Notifications saves them in the app, with a JSON merge patch: a field left out keeps its value, and so does a type left out of `switches`; `accountIds: null` goes back to every account. `switches` lists every notification type by name (`SOLD_ITEM`, `NEW_MESSAGE`, `DAILY_RECAP`…), `true` when it is on; a type the seller never switched is on. `dailyRecapHour` is the hour, in Paris, of the recap of the day: `20`, `21`, `22`, `23`, or `0` for midnight (the default). `accountIds` is `null` for every account (one added later included), or the accounts whose notifications the seller receives (empty: none, the recaps included); a notification of no account is sent whatever it says. The save is queued and written within seconds: the answer is the settings as they read once it is. An hour that is not one of the choices is refused (`notification_preferences_recap_hour_invalid`), an account that is not the seller's too (404 `notification_preferences_account_not_found`); nothing is written. Requires `items:write`.
+
+Sends a `PATCH` request to `/api/public/v1/notifications/settings`
+
+```ignore
+let response = client.update_notification_settings()
+    .body(body)
+    .send()
+    .await;
+```*/
+    pub fn update_notification_settings(
+        &self,
+    ) -> builder::UpdateNotificationSettings<'_> {
+        builder::UpdateNotificationSettings::new(self)
+    }
     /**List the seller's orders
 
 The seller's sales and purchases, every status, the most recent first (by `date`, then `id`), one page at a time: pass the `nextCursor` of a page as `cursor` to read the next one, with the same filters (a cursor reused with other filters is an `invalid_cursor`). `bucket` narrows the list to the orders to ship or to pick up, as the app's Orders tab shows them. `from` and `to` go straight to a period: `from` is inclusive, `to` exclusive, and the period is read page by page like the whole list. An unknown filter value is a 400 `bad_request`. Requires `orders:read`.
@@ -10212,7 +20729,7 @@ Sends a `GET` request to `/api/public/v1/orders`
 
 Arguments:
 - `account_id`: Only the orders of this marketplace account (`GET /accounts`).
-- `bucket`: `to_send`: the sales to ship (with their label, or paid on a marketplace that ships without one); `to_pickup`: the purchases waiting at a pickup point. Every order when absent.
+- `bucket`: `to_send`: the sales to ship (with their label and sold within the last 21 days, or paid on a marketplace that ships without one); `to_pickup`: the purchases waiting at a pickup point. Every order when absent.
 - `cursor`: The `nextCursor` of the previous page.
 - `from`: Only the orders dated at or after this instant (inclusive), ISO-8601 with its offset, such as `2026-10-01T00:00:00Z`.
 - `limit`: Page size, 1 to 100 (50 by default).
@@ -10233,9 +20750,38 @@ let response = client.list_orders()
     pub fn list_orders(&self) -> builder::ListOrders<'_> {
         builder::ListOrders::new(self)
     }
+    /**Read the seller's shipping label settings
+
+The seller's shipping label settings, as the app shows them. `disableAutomaticLabelCreation` is `true` when ControlResell does not create a new sale's label by itself. `dropOffType` is where the parcel is dropped off. `titleType` is what the banner on top of the label shows: the item's name, its SKU, both, or `NONE` for no banner. Open to every API key, whatever its scopes.
+
+Sends a `GET` request to `/api/public/v1/orders/label-settings`
+
+```ignore
+let response = client.get_label_settings()
+    .send()
+    .await;
+```*/
+    pub fn get_label_settings(&self) -> builder::GetLabelSettings<'_> {
+        builder::GetLabelSettings::new(self)
+    }
+    /**Replace the seller's shipping label settings
+
+Replaces the seller's shipping label settings, as the app saves them and the MCP tool `set_labels_preference` does: send the whole settings, as `GET` answers them. `disableAutomaticLabelCreation` is `true` when ControlResell does not create a new sale's label by itself. `dropOffType` is where the parcel is dropped off. `titleType` is what the banner on top of the label shows: the item's name, its SKU, both, or `NONE` for no banner. `dropOffType` is one of MAILBOX, PICKUP_POINT, `titleType` one of ITEM_NAME, SKU, BOTH, NONE; another value is refused (`400 bad_request`), nothing written. Requires `items:write`.
+
+Sends a `PUT` request to `/api/public/v1/orders/label-settings`
+
+```ignore
+let response = client.update_label_settings()
+    .body(body)
+    .send()
+    .await;
+```*/
+    pub fn update_label_settings(&self) -> builder::UpdateLabelSettings<'_> {
+        builder::UpdateLabelSettings::new(self)
+    }
     /**List the shipping labels still to ship
 
-The shipping labels of the seller's orders waiting to be shipped (label ordered or sent to the seller, order not marked prepared), oldest order first, one page at a time. Each label names its order. The links are signed and expire: read them again rather than storing them. Requires `orders:read`.
+The shipping labels of the seller's orders waiting to be shipped (label ordered or sent to the seller, order not marked prepared, sold within the last 21 days), oldest order first, one page at a time. Each label names its order. The links are signed and expire: read them again rather than storing them. Requires `orders:read`.
 
 Sends a `GET` request to `/api/public/v1/orders/labels`
 
@@ -10269,6 +20815,23 @@ let response = client.get_order()
     pub fn get_order(&self) -> builder::GetOrder<'_> {
         builder::GetOrder::new(self)
     }
+    /**Make the invoice of an order, or make it again
+
+Makes the invoice of one of the seller's orders, like the « Générer la facture » button of the order in the app: an order without one gets it; an existing one is made anew with the same number, from the order and the seller's business profile as they are today (today's date, draft status, amounts and VAT recomputed; the old PDF is replaced), which cannot be taken back. It needs the seller's active business profile, set in the app: without it, a `422 no_active_business_profile`, nothing changed. A `422 invoice_generation_failed` says the new invoice could not be made after the previous one was deleted: the order may have no invoice now; retry once with a new `Idempotency-Key`. The answer gives the invoice's number, status, total and a signed link to its PDF that expires: download the PDF at once, no route reads the invoice again. Requires `orders:write` and an `Idempotency-Key`.
+
+Sends a `POST` request to `/api/public/v1/orders/{id}/invoice`
+
+Arguments:
+- `id`: The order's identifier, a UUID.
+```ignore
+let response = client.make_order_invoice()
+    .id(id)
+    .send()
+    .await;
+```*/
+    pub fn make_order_invoice(&self) -> builder::MakeOrderInvoice<'_> {
+        builder::MakeOrderInvoice::new(self)
+    }
     /**The shipping labels of an order
 
 The order's shipping labels, in one page (`nextCursor` is `null`). The links are signed and expire: read them again rather than storing them. Requires `orders:read`.
@@ -10285,6 +20848,150 @@ let response = client.list_order_labels()
 ```*/
     pub fn list_order_labels(&self) -> builder::ListOrderLabels<'_> {
         builder::ListOrderLabels::new(self)
+    }
+    /**List the seller's saved filters
+
+The seller's saved filters, each with its identifier and criteria, by identifier, one page at a time: it says what the `savedFiltersId` of a case targets. A case of a preference (negotiation, favorite messages, AI messages) applies to some items only through the saved filter its `savedFiltersId` names; a case without one is the default case. A filter's `criteria` are the ones a case is chosen on: accounts, marketplaces, transaction type, categories, brands, sizes, labels, asking price, favorite and view counts, purchase and sale dates, times of day. A criterion no case reads (a search of the Stock screen...) is not shown. Price bounds are in the seller's currency. Requires `items:read`.
+
+Sends a `GET` request to `/api/public/v1/saved-filters`
+
+Arguments:
+- `cursor`: The `nextCursor` of the previous page.
+- `limit`: Page size, 1 to 100 (50 by default).
+```ignore
+let response = client.list_saved_filters()
+    .cursor(cursor)
+    .limit(limit)
+    .send()
+    .await;
+```*/
+    pub fn list_saved_filters(&self) -> builder::ListSavedFilters<'_> {
+        builder::ListSavedFilters::new(self)
+    }
+    /**Create the saved filter of a case
+
+Creates a saved filter and gives its identifier: put it in the `savedFiltersId` of a case, then write the preference. Creating it changes nothing on its own. A case of a preference (negotiation, favorite messages, AI messages) applies to some items only through the saved filter its `savedFiltersId` names; a case without one is the default case. A filter's `criteria` are the ones a case is chosen on: accounts, marketplaces, transaction type, categories, brands, sizes, labels, asking price, favorite and view counts, purchase and sale dates, times of day. Only these criteria are accepted (`accountIds`, `platforms`, `transactionType`, `categoryIds`, `brandIds`, `sizeIds`, `labelIds`, `estimatedPrice`, `favoritesCount`, `viewsCount`, `purchaseDate`, `sellingDate`, `timeRanges`): any other field is a `400 bad_request`, and a filter without any criterion (empty lists, ranges without bounds) a `422 empty_saved_filter`, since it matches every item (leave `savedFiltersId` null for the default case). `accountIds` are accounts of the seller (`GET /accounts`; another one is a `404 account_not_found`); price bounds are in the seller's currency (another one is `422 currency_mismatch`); times of day are `HH:mm`, Europe/Paris. Nothing is created on a refusal. Requires `items:write` and an `Idempotency-Key`.
+
+Sends a `POST` request to `/api/public/v1/saved-filters`
+
+```ignore
+let response = client.create_saved_filter()
+    .body(body)
+    .send()
+    .await;
+```*/
+    pub fn create_saved_filter(&self) -> builder::CreateSavedFilter<'_> {
+        builder::CreateSavedFilter::new(self)
+    }
+    /**Change the criteria of a saved filter
+
+Replaces the case criteria of one of the seller's saved filters, as the app saves a view of the Stock screen: send every criterion to keep, as `GET /saved-filters` gives them, with what changes (a criterion left out or `null` is removed). The criteria a case does not read (the Stock screen's search, statuses, sort...), which this API does not show, are kept as they are. A case that points at the filter then applies to the new criteria. A case of a preference (negotiation, favorite messages, AI messages) applies to some items only through the saved filter its `savedFiltersId` names; a case without one is the default case. A filter's `criteria` are the ones a case is chosen on: accounts, marketplaces, transaction type, categories, brands, sizes, labels, asking price, favorite and view counts, purchase and sale dates, times of day. Only these criteria are accepted (`accountIds`, `platforms`, `transactionType`, `categoryIds`, `brandIds`, `sizeIds`, `labelIds`, `estimatedPrice`, `favoritesCount`, `viewsCount`, `purchaseDate`, `sellingDate`, `timeRanges`): any other field is a `400 bad_request`, and no criterion at all a `422 empty_saved_filter` (delete the filter instead). `accountIds` are accounts of the seller (another one is a `404 account_not_found`); price bounds are in the seller's currency (another one is `422 currency_mismatch`); times of day are `HH:mm`, Europe/Paris. Another seller's filter is a `404 saved_filter_not_found`. Nothing is changed on a refusal. Requires `items:write`.
+
+Sends a `PUT` request to `/api/public/v1/saved-filters/{id}`
+
+Arguments:
+- `id`: The saved filter's identifier, a UUID.
+- `body`
+```ignore
+let response = client.update_saved_filter()
+    .id(id)
+    .body(body)
+    .send()
+    .await;
+```*/
+    pub fn update_saved_filter(&self) -> builder::UpdateSavedFilter<'_> {
+        builder::UpdateSavedFilter::new(self)
+    }
+    /**Delete a saved filter
+
+Deletes one of the seller's saved filters, as the app deletes a saved view of the Stock screen; it cannot be undone. A case of a preference that points at it (its `savedFiltersId`) is no longer chosen for any item; an automatic republication that points at it (a lifecycle scenario or an older case) then selects every item, as without a filter, and any other scenario that points at it no longer starts. Another seller's filter, or one already deleted, is a `404 saved_filter_not_found`, nothing deleted. Requires `items:write`.
+
+Sends a `DELETE` request to `/api/public/v1/saved-filters/{id}`
+
+Arguments:
+- `id`: The saved filter's identifier, a UUID.
+```ignore
+let response = client.delete_saved_filter()
+    .id(id)
+    .send()
+    .await;
+```*/
+    pub fn delete_saved_filter(&self) -> builder::DeleteSavedFilter<'_> {
+        builder::DeleteSavedFilter::new(self)
+    }
+    /**Read the seller's subscription
+
+The seller's subscription: its state and dates (trial, renewal, scheduled cancellation or pause), the plans and add-ons held, each limit with what is used, and the features included. Open to every API key, whatever its scopes.
+
+Sends a `GET` request to `/api/public/v1/subscription`
+
+```ignore
+let response = client.get_subscription()
+    .send()
+    .await;
+```*/
+    pub fn get_subscription(&self) -> builder::GetSubscription<'_> {
+        builder::GetSubscription::new(self)
+    }
+    /**Cancel the subscription at the end of the period paid
+
+Cancels the seller's subscription as the app's cancellation confirms it, with the reason the seller picked: it ends at the end of the period paid (during a pause, just before the planned resume), the accounts keep running until then, and a confirmation e-mail is sent. Nothing is refunded, no discount is offered. `DELETE /subscription/cancellation` withdraws it until that date. Sent again while it is set, it changes nothing. Refused like on the app's Subscription page, nothing changed: 409 `subscriptions_none` (no live subscription), `subscriptions_contact_support` (several). Also 409 `subscriptions_request_in_progress` (another subscription request of the seller is running: ask again) and `subscriptions_period_end_unsettled` (the new billing cycle is still being created: ask again in a minute). The answer is the subscription as `GET /subscription` reads it after the change. Requires `subscription:write`.
+
+Sends a `PUT` request to `/api/public/v1/subscription/cancellation`
+
+```ignore
+let response = client.cancel_subscription()
+    .body(body)
+    .send()
+    .await;
+```*/
+    pub fn cancel_subscription(&self) -> builder::CancelSubscription<'_> {
+        builder::CancelSubscription::new(self)
+    }
+    /**Withdraw the scheduled cancellation
+
+Withdraws the scheduled cancellation of the seller's subscription, as « Annuler ma résiliation » in the app, as long as its date has not passed: every end set on the live subscription is lifted, one set outside the app included, and it renews again (`PAUSED` stays paused, `GRACE_PERIOD` stays unpaid). Nothing is billed now. Without a scheduled cancellation, nothing changes. The answer is the subscription as `GET /subscription` reads it after the change. Requires `subscription:write`.
+
+Sends a `DELETE` request to `/api/public/v1/subscription/cancellation`
+
+```ignore
+let response = client.undo_subscription_cancellation()
+    .send()
+    .await;
+```*/
+    pub fn undo_subscription_cancellation(
+        &self,
+    ) -> builder::UndoSubscriptionCancellation<'_> {
+        builder::UndoSubscriptionCancellation::new(self)
+    }
+    /**Pause the subscription for 1 or 2 months
+
+Pauses the seller's subscription as « Mettre en pause » in the app: the pause starts at the end of the period paid (until then the state stays `ACTIVE`, with `pauseStartsAt` and `resumesAt`), then 1 or 2 months go without an invoice, the marketplace accounts are disconnected and the AI stops; stock, listings and settings are kept, and billing resumes on its own at `resumesAt`. Only a plainly active monthly subscription is paused: in a trial, unpaid, cancelling, annual, or already paused or about to be, it is refused (409 `subscriptions_not_pausable`), except the same pause sent again, answered as set; another length than 1 or 2 months is refused (400 `subscriptions_invalid_pause_duration`). Refused like on the app's Subscription page, nothing changed: 409 `subscriptions_none` (no live subscription), `subscriptions_contact_support` (several). The answer is the subscription as `GET /subscription` reads it after the change. Requires `subscription:write`.
+
+Sends a `PUT` request to `/api/public/v1/subscription/pause`
+
+```ignore
+let response = client.pause_subscription()
+    .body(body)
+    .send()
+    .await;
+```*/
+    pub fn pause_subscription(&self) -> builder::PauseSubscription<'_> {
+        builder::PauseSubscription::new(self)
+    }
+    /**End the pause, or cancel it before it starts
+
+Ends the pause of the seller's subscription, as the app does: a pause that has not started yet is cancelled (« Annuler la pause »), nothing is billed; a running pause ends now (« Reprendre maintenant »): **a new cycle starts today and is billed in full today**, and the marketplace accounts are reconnected by the seller. Refused while a cancellation made during the pause stands (409 `subscriptions_resume_not_allowed`: withdraw it first). Without a pause, nothing changes. The answer is the subscription as `GET /subscription` reads it after the change. Requires `subscription:write`.
+
+Sends a `DELETE` request to `/api/public/v1/subscription/pause`
+
+```ignore
+let response = client.resume_subscription()
+    .send()
+    .await;
+```*/
+    pub fn resume_subscription(&self) -> builder::ResumeSubscription<'_> {
+        builder::ResumeSubscription::new(self)
     }
     /**List the seller's webhook endpoints
 
@@ -10768,6 +21475,1931 @@ pub mod builder {
                     )
                 }
                 500u16..=599u16 => {
+                    Err(
+                        Error::ErrorResponse(
+                            ResponseValue::from_response(response).await?,
+                        ),
+                    )
+                }
+                _ => Err(Error::UnexpectedResponse(response)),
+            }
+        }
+    }
+    /**Builder for [`Client::delete_account`]
+
+[`Client::delete_account`]: super::Client::delete_account*/
+    #[derive(Debug, Clone)]
+    pub struct DeleteAccount<'a> {
+        client: &'a super::Client,
+        id: Result<::uuid::Uuid, String>,
+        name: Result<::std::string::String, String>,
+    }
+    impl<'a> DeleteAccount<'a> {
+        pub fn new(client: &'a super::Client) -> Self {
+            Self {
+                client: client,
+                id: Err("id was not initialized".to_string()),
+                name: Err("name was not initialized".to_string()),
+            }
+        }
+        pub fn id<V>(mut self, value: V) -> Self
+        where
+            V: std::convert::TryInto<::uuid::Uuid>,
+        {
+            self.id = value
+                .try_into()
+                .map_err(|_| {
+                    "conversion to `:: uuid :: Uuid` for id failed".to_string()
+                });
+            self
+        }
+        pub fn name<V>(mut self, value: V) -> Self
+        where
+            V: std::convert::TryInto<::std::string::String>,
+        {
+            self.name = value
+                .try_into()
+                .map_err(|_| {
+                    "conversion to `:: std :: string :: String` for name failed"
+                        .to_string()
+                });
+            self
+        }
+        ///Sends a `DELETE` request to `/api/public/v1/accounts/{id}`
+        pub async fn send(
+            self,
+        ) -> Result<ResponseValue<()>, Error<types::ErrorResponse>> {
+            let Self { client, id, name } = self;
+            let id = id.map_err(Error::InvalidRequest)?;
+            let name = name.map_err(Error::InvalidRequest)?;
+            let url = format!(
+                "{}/api/public/v1/accounts/{}", client.baseurl, encode_path(& id
+                .to_string()),
+            );
+            let mut header_map = ::reqwest::header::HeaderMap::with_capacity(1usize);
+            header_map
+                .append(
+                    ::reqwest::header::HeaderName::from_static("api-version"),
+                    ::reqwest::header::HeaderValue::from_static(
+                        super::Client::api_version(),
+                    ),
+                );
+            #[allow(unused_mut)]
+            let mut request = client
+                .client
+                .delete(url)
+                .header(
+                    ::reqwest::header::ACCEPT,
+                    ::reqwest::header::HeaderValue::from_static("application/json"),
+                )
+                .query(&progenitor_client::QueryParam::new("name", &name))
+                .headers(header_map)
+                .build()?;
+            let info = OperationInfo {
+                operation_id: "delete_account",
+            };
+            client.pre(&mut request, &info).await?;
+            let result = client.exec(request, &info).await;
+            client.post(&result, &info).await?;
+            let response = result?;
+            match response.status().as_u16() {
+                204u16 => Ok(ResponseValue::empty(response)),
+                400u16 => {
+                    Err(
+                        Error::ErrorResponse(
+                            ResponseValue::from_response(response).await?,
+                        ),
+                    )
+                }
+                400u16..=499u16 => {
+                    Err(
+                        Error::ErrorResponse(
+                            ResponseValue::from_response(response).await?,
+                        ),
+                    )
+                }
+                401u16 => {
+                    Err(
+                        Error::ErrorResponse(
+                            ResponseValue::from_response(response).await?,
+                        ),
+                    )
+                }
+                402u16 => {
+                    Err(
+                        Error::ErrorResponse(
+                            ResponseValue::from_response(response).await?,
+                        ),
+                    )
+                }
+                403u16 => {
+                    Err(
+                        Error::ErrorResponse(
+                            ResponseValue::from_response(response).await?,
+                        ),
+                    )
+                }
+                404u16 => {
+                    Err(
+                        Error::ErrorResponse(
+                            ResponseValue::from_response(response).await?,
+                        ),
+                    )
+                }
+                422u16 => {
+                    Err(
+                        Error::ErrorResponse(
+                            ResponseValue::from_response(response).await?,
+                        ),
+                    )
+                }
+                429u16 => {
+                    Err(
+                        Error::ErrorResponse(
+                            ResponseValue::from_response(response).await?,
+                        ),
+                    )
+                }
+                500u16 => {
+                    Err(
+                        Error::ErrorResponse(
+                            ResponseValue::from_response(response).await?,
+                        ),
+                    )
+                }
+                500u16..=599u16 => {
+                    Err(
+                        Error::ErrorResponse(
+                            ResponseValue::from_response(response).await?,
+                        ),
+                    )
+                }
+                _ => Err(Error::UnexpectedResponse(response)),
+            }
+        }
+    }
+    /**Builder for [`Client::get_closet_promotion`]
+
+[`Client::get_closet_promotion`]: super::Client::get_closet_promotion*/
+    #[derive(Debug, Clone)]
+    pub struct GetClosetPromotion<'a> {
+        client: &'a super::Client,
+        id: Result<::uuid::Uuid, String>,
+    }
+    impl<'a> GetClosetPromotion<'a> {
+        pub fn new(client: &'a super::Client) -> Self {
+            Self {
+                client: client,
+                id: Err("id was not initialized".to_string()),
+            }
+        }
+        pub fn id<V>(mut self, value: V) -> Self
+        where
+            V: std::convert::TryInto<::uuid::Uuid>,
+        {
+            self.id = value
+                .try_into()
+                .map_err(|_| {
+                    "conversion to `:: uuid :: Uuid` for id failed".to_string()
+                });
+            self
+        }
+        ///Sends a `GET` request to `/api/public/v1/accounts/{id}/closet-promotion`
+        pub async fn send(
+            self,
+        ) -> Result<ResponseValue<types::ClosetPromotion>, Error<types::ErrorResponse>> {
+            let Self { client, id } = self;
+            let id = id.map_err(Error::InvalidRequest)?;
+            let url = format!(
+                "{}/api/public/v1/accounts/{}/closet-promotion", client.baseurl,
+                encode_path(& id.to_string()),
+            );
+            let mut header_map = ::reqwest::header::HeaderMap::with_capacity(1usize);
+            header_map
+                .append(
+                    ::reqwest::header::HeaderName::from_static("api-version"),
+                    ::reqwest::header::HeaderValue::from_static(
+                        super::Client::api_version(),
+                    ),
+                );
+            #[allow(unused_mut)]
+            let mut request = client
+                .client
+                .get(url)
+                .header(
+                    ::reqwest::header::ACCEPT,
+                    ::reqwest::header::HeaderValue::from_static("application/json"),
+                )
+                .headers(header_map)
+                .build()?;
+            let info = OperationInfo {
+                operation_id: "get_closet_promotion",
+            };
+            client.pre(&mut request, &info).await?;
+            let result = client.exec(request, &info).await;
+            client.post(&result, &info).await?;
+            let response = result?;
+            match response.status().as_u16() {
+                200u16 => ResponseValue::from_response(response).await,
+                400u16 => {
+                    Err(
+                        Error::ErrorResponse(
+                            ResponseValue::from_response(response).await?,
+                        ),
+                    )
+                }
+                400u16..=499u16 => {
+                    Err(
+                        Error::ErrorResponse(
+                            ResponseValue::from_response(response).await?,
+                        ),
+                    )
+                }
+                401u16 => {
+                    Err(
+                        Error::ErrorResponse(
+                            ResponseValue::from_response(response).await?,
+                        ),
+                    )
+                }
+                402u16 => {
+                    Err(
+                        Error::ErrorResponse(
+                            ResponseValue::from_response(response).await?,
+                        ),
+                    )
+                }
+                403u16 => {
+                    Err(
+                        Error::ErrorResponse(
+                            ResponseValue::from_response(response).await?,
+                        ),
+                    )
+                }
+                404u16 => {
+                    Err(
+                        Error::ErrorResponse(
+                            ResponseValue::from_response(response).await?,
+                        ),
+                    )
+                }
+                429u16 => {
+                    Err(
+                        Error::ErrorResponse(
+                            ResponseValue::from_response(response).await?,
+                        ),
+                    )
+                }
+                500u16 => {
+                    Err(
+                        Error::ErrorResponse(
+                            ResponseValue::from_response(response).await?,
+                        ),
+                    )
+                }
+                500u16..=599u16 => {
+                    Err(
+                        Error::ErrorResponse(
+                            ResponseValue::from_response(response).await?,
+                        ),
+                    )
+                }
+                _ => Err(Error::UnexpectedResponse(response)),
+            }
+        }
+    }
+    /**Builder for [`Client::set_closet_promotion_auto`]
+
+[`Client::set_closet_promotion_auto`]: super::Client::set_closet_promotion_auto*/
+    #[derive(Debug, Clone)]
+    pub struct SetClosetPromotionAuto<'a> {
+        client: &'a super::Client,
+        id: Result<::uuid::Uuid, String>,
+        body: Result<types::builder::ClosetPromotionAutoRequest, String>,
+    }
+    impl<'a> SetClosetPromotionAuto<'a> {
+        pub fn new(client: &'a super::Client) -> Self {
+            Self {
+                client: client,
+                id: Err("id was not initialized".to_string()),
+                body: Ok(::std::default::Default::default()),
+            }
+        }
+        pub fn id<V>(mut self, value: V) -> Self
+        where
+            V: std::convert::TryInto<::uuid::Uuid>,
+        {
+            self.id = value
+                .try_into()
+                .map_err(|_| {
+                    "conversion to `:: uuid :: Uuid` for id failed".to_string()
+                });
+            self
+        }
+        pub fn body<V>(mut self, value: V) -> Self
+        where
+            V: std::convert::TryInto<types::ClosetPromotionAutoRequest>,
+            <V as std::convert::TryInto<
+                types::ClosetPromotionAutoRequest,
+            >>::Error: std::fmt::Display,
+        {
+            self.body = value
+                .try_into()
+                .map(From::from)
+                .map_err(|s| {
+                    format!(
+                        "conversion to `ClosetPromotionAutoRequest` for body failed: {}",
+                        s
+                    )
+                });
+            self
+        }
+        pub fn body_map<F>(mut self, f: F) -> Self
+        where
+            F: std::ops::FnOnce(
+                types::builder::ClosetPromotionAutoRequest,
+            ) -> types::builder::ClosetPromotionAutoRequest,
+        {
+            self.body = self.body.map(f);
+            self
+        }
+        ///Sends a `PUT` request to `/api/public/v1/accounts/{id}/closet-promotion/auto`
+        pub async fn send(
+            self,
+        ) -> Result<ResponseValue<types::ClosetPromotion>, Error<types::ErrorResponse>> {
+            let Self { client, id, body } = self;
+            let id = id.map_err(Error::InvalidRequest)?;
+            let body = body
+                .and_then(|v| {
+                    types::ClosetPromotionAutoRequest::try_from(v)
+                        .map_err(|e| e.to_string())
+                })
+                .map_err(Error::InvalidRequest)?;
+            let url = format!(
+                "{}/api/public/v1/accounts/{}/closet-promotion/auto", client.baseurl,
+                encode_path(& id.to_string()),
+            );
+            let mut header_map = ::reqwest::header::HeaderMap::with_capacity(1usize);
+            header_map
+                .append(
+                    ::reqwest::header::HeaderName::from_static("api-version"),
+                    ::reqwest::header::HeaderValue::from_static(
+                        super::Client::api_version(),
+                    ),
+                );
+            #[allow(unused_mut)]
+            let mut request = client
+                .client
+                .put(url)
+                .header(
+                    ::reqwest::header::ACCEPT,
+                    ::reqwest::header::HeaderValue::from_static("application/json"),
+                )
+                .json(&body)
+                .headers(header_map)
+                .build()?;
+            let info = OperationInfo {
+                operation_id: "set_closet_promotion_auto",
+            };
+            client.pre(&mut request, &info).await?;
+            let result = client.exec(request, &info).await;
+            client.post(&result, &info).await?;
+            let response = result?;
+            match response.status().as_u16() {
+                200u16 => ResponseValue::from_response(response).await,
+                400u16 => {
+                    Err(
+                        Error::ErrorResponse(
+                            ResponseValue::from_response(response).await?,
+                        ),
+                    )
+                }
+                400u16..=499u16 => {
+                    Err(
+                        Error::ErrorResponse(
+                            ResponseValue::from_response(response).await?,
+                        ),
+                    )
+                }
+                401u16 => {
+                    Err(
+                        Error::ErrorResponse(
+                            ResponseValue::from_response(response).await?,
+                        ),
+                    )
+                }
+                402u16 => {
+                    Err(
+                        Error::ErrorResponse(
+                            ResponseValue::from_response(response).await?,
+                        ),
+                    )
+                }
+                403u16 => {
+                    Err(
+                        Error::ErrorResponse(
+                            ResponseValue::from_response(response).await?,
+                        ),
+                    )
+                }
+                404u16 => {
+                    Err(
+                        Error::ErrorResponse(
+                            ResponseValue::from_response(response).await?,
+                        ),
+                    )
+                }
+                429u16 => {
+                    Err(
+                        Error::ErrorResponse(
+                            ResponseValue::from_response(response).await?,
+                        ),
+                    )
+                }
+                500u16 => {
+                    Err(
+                        Error::ErrorResponse(
+                            ResponseValue::from_response(response).await?,
+                        ),
+                    )
+                }
+                500u16..=599u16 => {
+                    Err(
+                        Error::ErrorResponse(
+                            ResponseValue::from_response(response).await?,
+                        ),
+                    )
+                }
+                _ => Err(Error::UnexpectedResponse(response)),
+            }
+        }
+    }
+    /**Builder for [`Client::unlock_account`]
+
+[`Client::unlock_account`]: super::Client::unlock_account*/
+    #[derive(Debug, Clone)]
+    pub struct UnlockAccount<'a> {
+        client: &'a super::Client,
+        id: Result<::uuid::Uuid, String>,
+    }
+    impl<'a> UnlockAccount<'a> {
+        pub fn new(client: &'a super::Client) -> Self {
+            Self {
+                client: client,
+                id: Err("id was not initialized".to_string()),
+            }
+        }
+        pub fn id<V>(mut self, value: V) -> Self
+        where
+            V: std::convert::TryInto<::uuid::Uuid>,
+        {
+            self.id = value
+                .try_into()
+                .map_err(|_| {
+                    "conversion to `:: uuid :: Uuid` for id failed".to_string()
+                });
+            self
+        }
+        ///Sends a `DELETE` request to `/api/public/v1/accounts/{id}/lock`
+        pub async fn send(
+            self,
+        ) -> Result<ResponseValue<()>, Error<types::ErrorResponse>> {
+            let Self { client, id } = self;
+            let id = id.map_err(Error::InvalidRequest)?;
+            let url = format!(
+                "{}/api/public/v1/accounts/{}/lock", client.baseurl, encode_path(& id
+                .to_string()),
+            );
+            let mut header_map = ::reqwest::header::HeaderMap::with_capacity(1usize);
+            header_map
+                .append(
+                    ::reqwest::header::HeaderName::from_static("api-version"),
+                    ::reqwest::header::HeaderValue::from_static(
+                        super::Client::api_version(),
+                    ),
+                );
+            #[allow(unused_mut)]
+            let mut request = client
+                .client
+                .delete(url)
+                .header(
+                    ::reqwest::header::ACCEPT,
+                    ::reqwest::header::HeaderValue::from_static("application/json"),
+                )
+                .headers(header_map)
+                .build()?;
+            let info = OperationInfo {
+                operation_id: "unlock_account",
+            };
+            client.pre(&mut request, &info).await?;
+            let result = client.exec(request, &info).await;
+            client.post(&result, &info).await?;
+            let response = result?;
+            match response.status().as_u16() {
+                204u16 => Ok(ResponseValue::empty(response)),
+                400u16 => {
+                    Err(
+                        Error::ErrorResponse(
+                            ResponseValue::from_response(response).await?,
+                        ),
+                    )
+                }
+                400u16..=499u16 => {
+                    Err(
+                        Error::ErrorResponse(
+                            ResponseValue::from_response(response).await?,
+                        ),
+                    )
+                }
+                401u16 => {
+                    Err(
+                        Error::ErrorResponse(
+                            ResponseValue::from_response(response).await?,
+                        ),
+                    )
+                }
+                402u16 => {
+                    Err(
+                        Error::ErrorResponse(
+                            ResponseValue::from_response(response).await?,
+                        ),
+                    )
+                }
+                403u16 => {
+                    Err(
+                        Error::ErrorResponse(
+                            ResponseValue::from_response(response).await?,
+                        ),
+                    )
+                }
+                404u16 => {
+                    Err(
+                        Error::ErrorResponse(
+                            ResponseValue::from_response(response).await?,
+                        ),
+                    )
+                }
+                409u16 => {
+                    Err(
+                        Error::ErrorResponse(
+                            ResponseValue::from_response(response).await?,
+                        ),
+                    )
+                }
+                429u16 => {
+                    Err(
+                        Error::ErrorResponse(
+                            ResponseValue::from_response(response).await?,
+                        ),
+                    )
+                }
+                500u16 => {
+                    Err(
+                        Error::ErrorResponse(
+                            ResponseValue::from_response(response).await?,
+                        ),
+                    )
+                }
+                500u16..=599u16 => {
+                    Err(
+                        Error::ErrorResponse(
+                            ResponseValue::from_response(response).await?,
+                        ),
+                    )
+                }
+                503u16 => {
+                    Err(
+                        Error::ErrorResponse(
+                            ResponseValue::from_response(response).await?,
+                        ),
+                    )
+                }
+                _ => Err(Error::UnexpectedResponse(response)),
+            }
+        }
+    }
+    /**Builder for [`Client::lift_account_restriction`]
+
+[`Client::lift_account_restriction`]: super::Client::lift_account_restriction*/
+    #[derive(Debug, Clone)]
+    pub struct LiftAccountRestriction<'a> {
+        client: &'a super::Client,
+        id: Result<::uuid::Uuid, String>,
+    }
+    impl<'a> LiftAccountRestriction<'a> {
+        pub fn new(client: &'a super::Client) -> Self {
+            Self {
+                client: client,
+                id: Err("id was not initialized".to_string()),
+            }
+        }
+        pub fn id<V>(mut self, value: V) -> Self
+        where
+            V: std::convert::TryInto<::uuid::Uuid>,
+        {
+            self.id = value
+                .try_into()
+                .map_err(|_| {
+                    "conversion to `:: uuid :: Uuid` for id failed".to_string()
+                });
+            self
+        }
+        ///Sends a `DELETE` request to `/api/public/v1/accounts/{id}/restriction`
+        pub async fn send(
+            self,
+        ) -> Result<ResponseValue<()>, Error<types::ErrorResponse>> {
+            let Self { client, id } = self;
+            let id = id.map_err(Error::InvalidRequest)?;
+            let url = format!(
+                "{}/api/public/v1/accounts/{}/restriction", client.baseurl, encode_path(&
+                id.to_string()),
+            );
+            let mut header_map = ::reqwest::header::HeaderMap::with_capacity(1usize);
+            header_map
+                .append(
+                    ::reqwest::header::HeaderName::from_static("api-version"),
+                    ::reqwest::header::HeaderValue::from_static(
+                        super::Client::api_version(),
+                    ),
+                );
+            #[allow(unused_mut)]
+            let mut request = client
+                .client
+                .delete(url)
+                .header(
+                    ::reqwest::header::ACCEPT,
+                    ::reqwest::header::HeaderValue::from_static("application/json"),
+                )
+                .headers(header_map)
+                .build()?;
+            let info = OperationInfo {
+                operation_id: "lift_account_restriction",
+            };
+            client.pre(&mut request, &info).await?;
+            let result = client.exec(request, &info).await;
+            client.post(&result, &info).await?;
+            let response = result?;
+            match response.status().as_u16() {
+                204u16 => Ok(ResponseValue::empty(response)),
+                400u16 => {
+                    Err(
+                        Error::ErrorResponse(
+                            ResponseValue::from_response(response).await?,
+                        ),
+                    )
+                }
+                400u16..=499u16 => {
+                    Err(
+                        Error::ErrorResponse(
+                            ResponseValue::from_response(response).await?,
+                        ),
+                    )
+                }
+                401u16 => {
+                    Err(
+                        Error::ErrorResponse(
+                            ResponseValue::from_response(response).await?,
+                        ),
+                    )
+                }
+                402u16 => {
+                    Err(
+                        Error::ErrorResponse(
+                            ResponseValue::from_response(response).await?,
+                        ),
+                    )
+                }
+                403u16 => {
+                    Err(
+                        Error::ErrorResponse(
+                            ResponseValue::from_response(response).await?,
+                        ),
+                    )
+                }
+                404u16 => {
+                    Err(
+                        Error::ErrorResponse(
+                            ResponseValue::from_response(response).await?,
+                        ),
+                    )
+                }
+                409u16 => {
+                    Err(
+                        Error::ErrorResponse(
+                            ResponseValue::from_response(response).await?,
+                        ),
+                    )
+                }
+                429u16 => {
+                    Err(
+                        Error::ErrorResponse(
+                            ResponseValue::from_response(response).await?,
+                        ),
+                    )
+                }
+                500u16 => {
+                    Err(
+                        Error::ErrorResponse(
+                            ResponseValue::from_response(response).await?,
+                        ),
+                    )
+                }
+                500u16..=599u16 => {
+                    Err(
+                        Error::ErrorResponse(
+                            ResponseValue::from_response(response).await?,
+                        ),
+                    )
+                }
+                _ => Err(Error::UnexpectedResponse(response)),
+            }
+        }
+    }
+    /**Builder for [`Client::list_activity`]
+
+[`Client::list_activity`]: super::Client::list_activity*/
+    #[derive(Debug, Clone)]
+    pub struct ListActivity<'a> {
+        client: &'a super::Client,
+        account_id: Result<Option<::uuid::Uuid>, String>,
+        cursor: Result<Option<::std::string::String>, String>,
+        from: Result<Option<::chrono::DateTime<::chrono::offset::Utc>>, String>,
+        kinds: Result<Option<::std::vec::Vec<::std::string::String>>, String>,
+        limit: Result<Option<::std::num::NonZeroU32>, String>,
+        to: Result<Option<::chrono::DateTime<::chrono::offset::Utc>>, String>,
+    }
+    impl<'a> ListActivity<'a> {
+        pub fn new(client: &'a super::Client) -> Self {
+            Self {
+                client: client,
+                account_id: Ok(None),
+                cursor: Ok(None),
+                from: Ok(None),
+                kinds: Ok(None),
+                limit: Ok(None),
+                to: Ok(None),
+            }
+        }
+        pub fn account_id<V>(mut self, value: V) -> Self
+        where
+            V: std::convert::TryInto<::uuid::Uuid>,
+        {
+            self.account_id = value
+                .try_into()
+                .map(Some)
+                .map_err(|_| {
+                    "conversion to `:: uuid :: Uuid` for account_id failed".to_string()
+                });
+            self
+        }
+        pub fn cursor<V>(mut self, value: V) -> Self
+        where
+            V: std::convert::TryInto<::std::string::String>,
+        {
+            self.cursor = value
+                .try_into()
+                .map(Some)
+                .map_err(|_| {
+                    "conversion to `:: std :: string :: String` for cursor failed"
+                        .to_string()
+                });
+            self
+        }
+        pub fn from<V>(mut self, value: V) -> Self
+        where
+            V: std::convert::TryInto<::chrono::DateTime<::chrono::offset::Utc>>,
+        {
+            self.from = value
+                .try_into()
+                .map(Some)
+                .map_err(|_| {
+                    "conversion to `:: chrono :: DateTime < :: chrono :: offset :: Utc >` for from failed"
+                        .to_string()
+                });
+            self
+        }
+        pub fn kinds<V>(mut self, value: V) -> Self
+        where
+            V: std::convert::TryInto<::std::vec::Vec<::std::string::String>>,
+        {
+            self.kinds = value
+                .try_into()
+                .map(Some)
+                .map_err(|_| {
+                    "conversion to `:: std :: vec :: Vec < :: std :: string :: String >` for kinds failed"
+                        .to_string()
+                });
+            self
+        }
+        pub fn limit<V>(mut self, value: V) -> Self
+        where
+            V: std::convert::TryInto<::std::num::NonZeroU32>,
+        {
+            self.limit = value
+                .try_into()
+                .map(Some)
+                .map_err(|_| {
+                    "conversion to `:: std :: num :: NonZeroU32` for limit failed"
+                        .to_string()
+                });
+            self
+        }
+        pub fn to<V>(mut self, value: V) -> Self
+        where
+            V: std::convert::TryInto<::chrono::DateTime<::chrono::offset::Utc>>,
+        {
+            self.to = value
+                .try_into()
+                .map(Some)
+                .map_err(|_| {
+                    "conversion to `:: chrono :: DateTime < :: chrono :: offset :: Utc >` for to failed"
+                        .to_string()
+                });
+            self
+        }
+        ///Sends a `GET` request to `/api/public/v1/activity`
+        pub async fn send(
+            self,
+        ) -> Result<ResponseValue<types::ActivityPage>, Error<types::ErrorResponse>> {
+            let Self { client, account_id, cursor, from, kinds, limit, to } = self;
+            let account_id = account_id.map_err(Error::InvalidRequest)?;
+            let cursor = cursor.map_err(Error::InvalidRequest)?;
+            let from = from.map_err(Error::InvalidRequest)?;
+            let kinds = kinds.map_err(Error::InvalidRequest)?;
+            let limit = limit.map_err(Error::InvalidRequest)?;
+            let to = to.map_err(Error::InvalidRequest)?;
+            let url = format!("{}/api/public/v1/activity", client.baseurl,);
+            let mut header_map = ::reqwest::header::HeaderMap::with_capacity(1usize);
+            header_map
+                .append(
+                    ::reqwest::header::HeaderName::from_static("api-version"),
+                    ::reqwest::header::HeaderValue::from_static(
+                        super::Client::api_version(),
+                    ),
+                );
+            #[allow(unused_mut)]
+            let mut request = client
+                .client
+                .get(url)
+                .header(
+                    ::reqwest::header::ACCEPT,
+                    ::reqwest::header::HeaderValue::from_static("application/json"),
+                )
+                .query(&progenitor_client::QueryParam::new("accountId", &account_id))
+                .query(&progenitor_client::QueryParam::new("cursor", &cursor))
+                .query(&progenitor_client::QueryParam::new("from", &from))
+                .query(&progenitor_client::QueryParam::new("kinds", &kinds))
+                .query(&progenitor_client::QueryParam::new("limit", &limit))
+                .query(&progenitor_client::QueryParam::new("to", &to))
+                .headers(header_map)
+                .build()?;
+            let info = OperationInfo {
+                operation_id: "list_activity",
+            };
+            client.pre(&mut request, &info).await?;
+            let result = client.exec(request, &info).await;
+            client.post(&result, &info).await?;
+            let response = result?;
+            match response.status().as_u16() {
+                200u16 => ResponseValue::from_response(response).await,
+                400u16 => {
+                    Err(
+                        Error::ErrorResponse(
+                            ResponseValue::from_response(response).await?,
+                        ),
+                    )
+                }
+                400u16..=499u16 => {
+                    Err(
+                        Error::ErrorResponse(
+                            ResponseValue::from_response(response).await?,
+                        ),
+                    )
+                }
+                401u16 => {
+                    Err(
+                        Error::ErrorResponse(
+                            ResponseValue::from_response(response).await?,
+                        ),
+                    )
+                }
+                402u16 => {
+                    Err(
+                        Error::ErrorResponse(
+                            ResponseValue::from_response(response).await?,
+                        ),
+                    )
+                }
+                403u16 => {
+                    Err(
+                        Error::ErrorResponse(
+                            ResponseValue::from_response(response).await?,
+                        ),
+                    )
+                }
+                429u16 => {
+                    Err(
+                        Error::ErrorResponse(
+                            ResponseValue::from_response(response).await?,
+                        ),
+                    )
+                }
+                500u16 => {
+                    Err(
+                        Error::ErrorResponse(
+                            ResponseValue::from_response(response).await?,
+                        ),
+                    )
+                }
+                500u16..=599u16 => {
+                    Err(
+                        Error::ErrorResponse(
+                            ResponseValue::from_response(response).await?,
+                        ),
+                    )
+                }
+                _ => Err(Error::UnexpectedResponse(response)),
+            }
+        }
+    }
+    /**Builder for [`Client::list_ai_photos`]
+
+[`Client::list_ai_photos`]: super::Client::list_ai_photos*/
+    #[derive(Debug, Clone)]
+    pub struct ListAiPhotos<'a> {
+        client: &'a super::Client,
+        cursor: Result<Option<::std::string::String>, String>,
+        item_id: Result<i64, String>,
+        limit: Result<Option<::std::num::NonZeroU32>, String>,
+    }
+    impl<'a> ListAiPhotos<'a> {
+        pub fn new(client: &'a super::Client) -> Self {
+            Self {
+                client: client,
+                cursor: Ok(None),
+                item_id: Err("item_id was not initialized".to_string()),
+                limit: Ok(None),
+            }
+        }
+        pub fn cursor<V>(mut self, value: V) -> Self
+        where
+            V: std::convert::TryInto<::std::string::String>,
+        {
+            self.cursor = value
+                .try_into()
+                .map(Some)
+                .map_err(|_| {
+                    "conversion to `:: std :: string :: String` for cursor failed"
+                        .to_string()
+                });
+            self
+        }
+        pub fn item_id<V>(mut self, value: V) -> Self
+        where
+            V: std::convert::TryInto<i64>,
+        {
+            self.item_id = value
+                .try_into()
+                .map_err(|_| "conversion to `i64` for item_id failed".to_string());
+            self
+        }
+        pub fn limit<V>(mut self, value: V) -> Self
+        where
+            V: std::convert::TryInto<::std::num::NonZeroU32>,
+        {
+            self.limit = value
+                .try_into()
+                .map(Some)
+                .map_err(|_| {
+                    "conversion to `:: std :: num :: NonZeroU32` for limit failed"
+                        .to_string()
+                });
+            self
+        }
+        ///Sends a `GET` request to `/api/public/v1/ai-photos`
+        pub async fn send(
+            self,
+        ) -> Result<ResponseValue<types::AiPhotoPage>, Error<types::ErrorResponse>> {
+            let Self { client, cursor, item_id, limit } = self;
+            let cursor = cursor.map_err(Error::InvalidRequest)?;
+            let item_id = item_id.map_err(Error::InvalidRequest)?;
+            let limit = limit.map_err(Error::InvalidRequest)?;
+            let url = format!("{}/api/public/v1/ai-photos", client.baseurl,);
+            let mut header_map = ::reqwest::header::HeaderMap::with_capacity(1usize);
+            header_map
+                .append(
+                    ::reqwest::header::HeaderName::from_static("api-version"),
+                    ::reqwest::header::HeaderValue::from_static(
+                        super::Client::api_version(),
+                    ),
+                );
+            #[allow(unused_mut)]
+            let mut request = client
+                .client
+                .get(url)
+                .header(
+                    ::reqwest::header::ACCEPT,
+                    ::reqwest::header::HeaderValue::from_static("application/json"),
+                )
+                .query(&progenitor_client::QueryParam::new("cursor", &cursor))
+                .query(&progenitor_client::QueryParam::new("itemId", &item_id))
+                .query(&progenitor_client::QueryParam::new("limit", &limit))
+                .headers(header_map)
+                .build()?;
+            let info = OperationInfo {
+                operation_id: "list_ai_photos",
+            };
+            client.pre(&mut request, &info).await?;
+            let result = client.exec(request, &info).await;
+            client.post(&result, &info).await?;
+            let response = result?;
+            match response.status().as_u16() {
+                200u16 => ResponseValue::from_response(response).await,
+                400u16 => {
+                    Err(
+                        Error::ErrorResponse(
+                            ResponseValue::from_response(response).await?,
+                        ),
+                    )
+                }
+                400u16..=499u16 => {
+                    Err(
+                        Error::ErrorResponse(
+                            ResponseValue::from_response(response).await?,
+                        ),
+                    )
+                }
+                401u16 => {
+                    Err(
+                        Error::ErrorResponse(
+                            ResponseValue::from_response(response).await?,
+                        ),
+                    )
+                }
+                402u16 => {
+                    Err(
+                        Error::ErrorResponse(
+                            ResponseValue::from_response(response).await?,
+                        ),
+                    )
+                }
+                403u16 => {
+                    Err(
+                        Error::ErrorResponse(
+                            ResponseValue::from_response(response).await?,
+                        ),
+                    )
+                }
+                429u16 => {
+                    Err(
+                        Error::ErrorResponse(
+                            ResponseValue::from_response(response).await?,
+                        ),
+                    )
+                }
+                500u16 => {
+                    Err(
+                        Error::ErrorResponse(
+                            ResponseValue::from_response(response).await?,
+                        ),
+                    )
+                }
+                500u16..=599u16 => {
+                    Err(
+                        Error::ErrorResponse(
+                            ResponseValue::from_response(response).await?,
+                        ),
+                    )
+                }
+                _ => Err(Error::UnexpectedResponse(response)),
+            }
+        }
+    }
+    /**Builder for [`Client::create_ai_photo`]
+
+[`Client::create_ai_photo`]: super::Client::create_ai_photo*/
+    #[derive(Debug, Clone)]
+    pub struct CreateAiPhoto<'a> {
+        client: &'a super::Client,
+        body: Result<types::builder::AiPhotoCreateRequest, String>,
+    }
+    impl<'a> CreateAiPhoto<'a> {
+        pub fn new(client: &'a super::Client) -> Self {
+            Self {
+                client: client,
+                body: Ok(::std::default::Default::default()),
+            }
+        }
+        pub fn body<V>(mut self, value: V) -> Self
+        where
+            V: std::convert::TryInto<types::AiPhotoCreateRequest>,
+            <V as std::convert::TryInto<
+                types::AiPhotoCreateRequest,
+            >>::Error: std::fmt::Display,
+        {
+            self.body = value
+                .try_into()
+                .map(From::from)
+                .map_err(|s| {
+                    format!(
+                        "conversion to `AiPhotoCreateRequest` for body failed: {}", s
+                    )
+                });
+            self
+        }
+        pub fn body_map<F>(mut self, f: F) -> Self
+        where
+            F: std::ops::FnOnce(
+                types::builder::AiPhotoCreateRequest,
+            ) -> types::builder::AiPhotoCreateRequest,
+        {
+            self.body = self.body.map(f);
+            self
+        }
+        ///Sends a `POST` request to `/api/public/v1/ai-photos`
+        pub async fn send(
+            self,
+        ) -> Result<ResponseValue<types::AiPhoto>, Error<types::ErrorResponse>> {
+            let Self { client, body } = self;
+            let body = body
+                .and_then(|v| {
+                    types::AiPhotoCreateRequest::try_from(v).map_err(|e| e.to_string())
+                })
+                .map_err(Error::InvalidRequest)?;
+            let url = format!("{}/api/public/v1/ai-photos", client.baseurl,);
+            let mut header_map = ::reqwest::header::HeaderMap::with_capacity(1usize);
+            header_map
+                .append(
+                    ::reqwest::header::HeaderName::from_static("api-version"),
+                    ::reqwest::header::HeaderValue::from_static(
+                        super::Client::api_version(),
+                    ),
+                );
+            #[allow(unused_mut)]
+            let mut request = client
+                .client
+                .post(url)
+                .header(
+                    ::reqwest::header::ACCEPT,
+                    ::reqwest::header::HeaderValue::from_static("application/json"),
+                )
+                .json(&body)
+                .headers(header_map)
+                .build()?;
+            let info = OperationInfo {
+                operation_id: "create_ai_photo",
+            };
+            client.pre(&mut request, &info).await?;
+            let result = client.exec(request, &info).await;
+            client.post(&result, &info).await?;
+            let response = result?;
+            match response.status().as_u16() {
+                202u16 => ResponseValue::from_response(response).await,
+                400u16 => {
+                    Err(
+                        Error::ErrorResponse(
+                            ResponseValue::from_response(response).await?,
+                        ),
+                    )
+                }
+                400u16..=499u16 => {
+                    Err(
+                        Error::ErrorResponse(
+                            ResponseValue::from_response(response).await?,
+                        ),
+                    )
+                }
+                401u16 => {
+                    Err(
+                        Error::ErrorResponse(
+                            ResponseValue::from_response(response).await?,
+                        ),
+                    )
+                }
+                402u16 => {
+                    Err(
+                        Error::ErrorResponse(
+                            ResponseValue::from_response(response).await?,
+                        ),
+                    )
+                }
+                403u16 => {
+                    Err(
+                        Error::ErrorResponse(
+                            ResponseValue::from_response(response).await?,
+                        ),
+                    )
+                }
+                404u16 => {
+                    Err(
+                        Error::ErrorResponse(
+                            ResponseValue::from_response(response).await?,
+                        ),
+                    )
+                }
+                409u16 => {
+                    Err(
+                        Error::ErrorResponse(
+                            ResponseValue::from_response(response).await?,
+                        ),
+                    )
+                }
+                422u16 => {
+                    Err(
+                        Error::ErrorResponse(
+                            ResponseValue::from_response(response).await?,
+                        ),
+                    )
+                }
+                429u16 => {
+                    Err(
+                        Error::ErrorResponse(
+                            ResponseValue::from_response(response).await?,
+                        ),
+                    )
+                }
+                500u16 => {
+                    Err(
+                        Error::ErrorResponse(
+                            ResponseValue::from_response(response).await?,
+                        ),
+                    )
+                }
+                500u16..=599u16 => {
+                    Err(
+                        Error::ErrorResponse(
+                            ResponseValue::from_response(response).await?,
+                        ),
+                    )
+                }
+                503u16 => {
+                    Err(
+                        Error::ErrorResponse(
+                            ResponseValue::from_response(response).await?,
+                        ),
+                    )
+                }
+                _ => Err(Error::UnexpectedResponse(response)),
+            }
+        }
+    }
+    /**Builder for [`Client::get_ai_photo_offer`]
+
+[`Client::get_ai_photo_offer`]: super::Client::get_ai_photo_offer*/
+    #[derive(Debug, Clone)]
+    pub struct GetAiPhotoOffer<'a> {
+        client: &'a super::Client,
+    }
+    impl<'a> GetAiPhotoOffer<'a> {
+        pub fn new(client: &'a super::Client) -> Self {
+            Self { client: client }
+        }
+        ///Sends a `GET` request to `/api/public/v1/ai-photos/offer`
+        pub async fn send(
+            self,
+        ) -> Result<ResponseValue<types::AiPhotoOffer>, Error<types::ErrorResponse>> {
+            let Self { client } = self;
+            let url = format!("{}/api/public/v1/ai-photos/offer", client.baseurl,);
+            let mut header_map = ::reqwest::header::HeaderMap::with_capacity(1usize);
+            header_map
+                .append(
+                    ::reqwest::header::HeaderName::from_static("api-version"),
+                    ::reqwest::header::HeaderValue::from_static(
+                        super::Client::api_version(),
+                    ),
+                );
+            #[allow(unused_mut)]
+            let mut request = client
+                .client
+                .get(url)
+                .header(
+                    ::reqwest::header::ACCEPT,
+                    ::reqwest::header::HeaderValue::from_static("application/json"),
+                )
+                .headers(header_map)
+                .build()?;
+            let info = OperationInfo {
+                operation_id: "get_ai_photo_offer",
+            };
+            client.pre(&mut request, &info).await?;
+            let result = client.exec(request, &info).await;
+            client.post(&result, &info).await?;
+            let response = result?;
+            match response.status().as_u16() {
+                200u16 => ResponseValue::from_response(response).await,
+                400u16 => {
+                    Err(
+                        Error::ErrorResponse(
+                            ResponseValue::from_response(response).await?,
+                        ),
+                    )
+                }
+                400u16..=499u16 => {
+                    Err(
+                        Error::ErrorResponse(
+                            ResponseValue::from_response(response).await?,
+                        ),
+                    )
+                }
+                401u16 => {
+                    Err(
+                        Error::ErrorResponse(
+                            ResponseValue::from_response(response).await?,
+                        ),
+                    )
+                }
+                402u16 => {
+                    Err(
+                        Error::ErrorResponse(
+                            ResponseValue::from_response(response).await?,
+                        ),
+                    )
+                }
+                403u16 => {
+                    Err(
+                        Error::ErrorResponse(
+                            ResponseValue::from_response(response).await?,
+                        ),
+                    )
+                }
+                429u16 => {
+                    Err(
+                        Error::ErrorResponse(
+                            ResponseValue::from_response(response).await?,
+                        ),
+                    )
+                }
+                500u16 => {
+                    Err(
+                        Error::ErrorResponse(
+                            ResponseValue::from_response(response).await?,
+                        ),
+                    )
+                }
+                500u16..=599u16 => {
+                    Err(
+                        Error::ErrorResponse(
+                            ResponseValue::from_response(response).await?,
+                        ),
+                    )
+                }
+                _ => Err(Error::UnexpectedResponse(response)),
+            }
+        }
+    }
+    /**Builder for [`Client::list_ai_republication_backgrounds`]
+
+[`Client::list_ai_republication_backgrounds`]: super::Client::list_ai_republication_backgrounds*/
+    #[derive(Debug, Clone)]
+    pub struct ListAiRepublicationBackgrounds<'a> {
+        client: &'a super::Client,
+        cursor: Result<Option<::std::string::String>, String>,
+        limit: Result<Option<::std::num::NonZeroU32>, String>,
+    }
+    impl<'a> ListAiRepublicationBackgrounds<'a> {
+        pub fn new(client: &'a super::Client) -> Self {
+            Self {
+                client: client,
+                cursor: Ok(None),
+                limit: Ok(None),
+            }
+        }
+        pub fn cursor<V>(mut self, value: V) -> Self
+        where
+            V: std::convert::TryInto<::std::string::String>,
+        {
+            self.cursor = value
+                .try_into()
+                .map(Some)
+                .map_err(|_| {
+                    "conversion to `:: std :: string :: String` for cursor failed"
+                        .to_string()
+                });
+            self
+        }
+        pub fn limit<V>(mut self, value: V) -> Self
+        where
+            V: std::convert::TryInto<::std::num::NonZeroU32>,
+        {
+            self.limit = value
+                .try_into()
+                .map(Some)
+                .map_err(|_| {
+                    "conversion to `:: std :: num :: NonZeroU32` for limit failed"
+                        .to_string()
+                });
+            self
+        }
+        ///Sends a `GET` request to `/api/public/v1/ai-photos/republication-backgrounds`
+        pub async fn send(
+            self,
+        ) -> Result<
+            ResponseValue<types::AiRepublicationBackgroundPage>,
+            Error<types::ErrorResponse>,
+        > {
+            let Self { client, cursor, limit } = self;
+            let cursor = cursor.map_err(Error::InvalidRequest)?;
+            let limit = limit.map_err(Error::InvalidRequest)?;
+            let url = format!(
+                "{}/api/public/v1/ai-photos/republication-backgrounds", client.baseurl,
+            );
+            let mut header_map = ::reqwest::header::HeaderMap::with_capacity(1usize);
+            header_map
+                .append(
+                    ::reqwest::header::HeaderName::from_static("api-version"),
+                    ::reqwest::header::HeaderValue::from_static(
+                        super::Client::api_version(),
+                    ),
+                );
+            #[allow(unused_mut)]
+            let mut request = client
+                .client
+                .get(url)
+                .header(
+                    ::reqwest::header::ACCEPT,
+                    ::reqwest::header::HeaderValue::from_static("application/json"),
+                )
+                .query(&progenitor_client::QueryParam::new("cursor", &cursor))
+                .query(&progenitor_client::QueryParam::new("limit", &limit))
+                .headers(header_map)
+                .build()?;
+            let info = OperationInfo {
+                operation_id: "list_ai_republication_backgrounds",
+            };
+            client.pre(&mut request, &info).await?;
+            let result = client.exec(request, &info).await;
+            client.post(&result, &info).await?;
+            let response = result?;
+            match response.status().as_u16() {
+                200u16 => ResponseValue::from_response(response).await,
+                400u16 => {
+                    Err(
+                        Error::ErrorResponse(
+                            ResponseValue::from_response(response).await?,
+                        ),
+                    )
+                }
+                400u16..=499u16 => {
+                    Err(
+                        Error::ErrorResponse(
+                            ResponseValue::from_response(response).await?,
+                        ),
+                    )
+                }
+                401u16 => {
+                    Err(
+                        Error::ErrorResponse(
+                            ResponseValue::from_response(response).await?,
+                        ),
+                    )
+                }
+                402u16 => {
+                    Err(
+                        Error::ErrorResponse(
+                            ResponseValue::from_response(response).await?,
+                        ),
+                    )
+                }
+                403u16 => {
+                    Err(
+                        Error::ErrorResponse(
+                            ResponseValue::from_response(response).await?,
+                        ),
+                    )
+                }
+                429u16 => {
+                    Err(
+                        Error::ErrorResponse(
+                            ResponseValue::from_response(response).await?,
+                        ),
+                    )
+                }
+                500u16 => {
+                    Err(
+                        Error::ErrorResponse(
+                            ResponseValue::from_response(response).await?,
+                        ),
+                    )
+                }
+                500u16..=599u16 => {
+                    Err(
+                        Error::ErrorResponse(
+                            ResponseValue::from_response(response).await?,
+                        ),
+                    )
+                }
+                _ => Err(Error::UnexpectedResponse(response)),
+            }
+        }
+    }
+    /**Builder for [`Client::get_ai_photo`]
+
+[`Client::get_ai_photo`]: super::Client::get_ai_photo*/
+    #[derive(Debug, Clone)]
+    pub struct GetAiPhoto<'a> {
+        client: &'a super::Client,
+        id: Result<::uuid::Uuid, String>,
+    }
+    impl<'a> GetAiPhoto<'a> {
+        pub fn new(client: &'a super::Client) -> Self {
+            Self {
+                client: client,
+                id: Err("id was not initialized".to_string()),
+            }
+        }
+        pub fn id<V>(mut self, value: V) -> Self
+        where
+            V: std::convert::TryInto<::uuid::Uuid>,
+        {
+            self.id = value
+                .try_into()
+                .map_err(|_| {
+                    "conversion to `:: uuid :: Uuid` for id failed".to_string()
+                });
+            self
+        }
+        ///Sends a `GET` request to `/api/public/v1/ai-photos/{id}`
+        pub async fn send(
+            self,
+        ) -> Result<ResponseValue<types::AiPhoto>, Error<types::ErrorResponse>> {
+            let Self { client, id } = self;
+            let id = id.map_err(Error::InvalidRequest)?;
+            let url = format!(
+                "{}/api/public/v1/ai-photos/{}", client.baseurl, encode_path(& id
+                .to_string()),
+            );
+            let mut header_map = ::reqwest::header::HeaderMap::with_capacity(1usize);
+            header_map
+                .append(
+                    ::reqwest::header::HeaderName::from_static("api-version"),
+                    ::reqwest::header::HeaderValue::from_static(
+                        super::Client::api_version(),
+                    ),
+                );
+            #[allow(unused_mut)]
+            let mut request = client
+                .client
+                .get(url)
+                .header(
+                    ::reqwest::header::ACCEPT,
+                    ::reqwest::header::HeaderValue::from_static("application/json"),
+                )
+                .headers(header_map)
+                .build()?;
+            let info = OperationInfo {
+                operation_id: "get_ai_photo",
+            };
+            client.pre(&mut request, &info).await?;
+            let result = client.exec(request, &info).await;
+            client.post(&result, &info).await?;
+            let response = result?;
+            match response.status().as_u16() {
+                200u16 => ResponseValue::from_response(response).await,
+                400u16 => {
+                    Err(
+                        Error::ErrorResponse(
+                            ResponseValue::from_response(response).await?,
+                        ),
+                    )
+                }
+                400u16..=499u16 => {
+                    Err(
+                        Error::ErrorResponse(
+                            ResponseValue::from_response(response).await?,
+                        ),
+                    )
+                }
+                401u16 => {
+                    Err(
+                        Error::ErrorResponse(
+                            ResponseValue::from_response(response).await?,
+                        ),
+                    )
+                }
+                402u16 => {
+                    Err(
+                        Error::ErrorResponse(
+                            ResponseValue::from_response(response).await?,
+                        ),
+                    )
+                }
+                403u16 => {
+                    Err(
+                        Error::ErrorResponse(
+                            ResponseValue::from_response(response).await?,
+                        ),
+                    )
+                }
+                404u16 => {
+                    Err(
+                        Error::ErrorResponse(
+                            ResponseValue::from_response(response).await?,
+                        ),
+                    )
+                }
+                429u16 => {
+                    Err(
+                        Error::ErrorResponse(
+                            ResponseValue::from_response(response).await?,
+                        ),
+                    )
+                }
+                500u16 => {
+                    Err(
+                        Error::ErrorResponse(
+                            ResponseValue::from_response(response).await?,
+                        ),
+                    )
+                }
+                500u16..=599u16 => {
+                    Err(
+                        Error::ErrorResponse(
+                            ResponseValue::from_response(response).await?,
+                        ),
+                    )
+                }
+                _ => Err(Error::UnexpectedResponse(response)),
+            }
+        }
+    }
+    /**Builder for [`Client::discard_ai_photo`]
+
+[`Client::discard_ai_photo`]: super::Client::discard_ai_photo*/
+    #[derive(Debug, Clone)]
+    pub struct DiscardAiPhoto<'a> {
+        client: &'a super::Client,
+        id: Result<::uuid::Uuid, String>,
+    }
+    impl<'a> DiscardAiPhoto<'a> {
+        pub fn new(client: &'a super::Client) -> Self {
+            Self {
+                client: client,
+                id: Err("id was not initialized".to_string()),
+            }
+        }
+        pub fn id<V>(mut self, value: V) -> Self
+        where
+            V: std::convert::TryInto<::uuid::Uuid>,
+        {
+            self.id = value
+                .try_into()
+                .map_err(|_| {
+                    "conversion to `:: uuid :: Uuid` for id failed".to_string()
+                });
+            self
+        }
+        ///Sends a `POST` request to `/api/public/v1/ai-photos/{id}/discard`
+        pub async fn send(
+            self,
+        ) -> Result<ResponseValue<types::AiPhoto>, Error<types::ErrorResponse>> {
+            let Self { client, id } = self;
+            let id = id.map_err(Error::InvalidRequest)?;
+            let url = format!(
+                "{}/api/public/v1/ai-photos/{}/discard", client.baseurl, encode_path(& id
+                .to_string()),
+            );
+            let mut header_map = ::reqwest::header::HeaderMap::with_capacity(1usize);
+            header_map
+                .append(
+                    ::reqwest::header::HeaderName::from_static("api-version"),
+                    ::reqwest::header::HeaderValue::from_static(
+                        super::Client::api_version(),
+                    ),
+                );
+            #[allow(unused_mut)]
+            let mut request = client
+                .client
+                .post(url)
+                .header(
+                    ::reqwest::header::ACCEPT,
+                    ::reqwest::header::HeaderValue::from_static("application/json"),
+                )
+                .headers(header_map)
+                .build()?;
+            let info = OperationInfo {
+                operation_id: "discard_ai_photo",
+            };
+            client.pre(&mut request, &info).await?;
+            let result = client.exec(request, &info).await;
+            client.post(&result, &info).await?;
+            let response = result?;
+            match response.status().as_u16() {
+                200u16 => ResponseValue::from_response(response).await,
+                400u16 => {
+                    Err(
+                        Error::ErrorResponse(
+                            ResponseValue::from_response(response).await?,
+                        ),
+                    )
+                }
+                400u16..=499u16 => {
+                    Err(
+                        Error::ErrorResponse(
+                            ResponseValue::from_response(response).await?,
+                        ),
+                    )
+                }
+                401u16 => {
+                    Err(
+                        Error::ErrorResponse(
+                            ResponseValue::from_response(response).await?,
+                        ),
+                    )
+                }
+                402u16 => {
+                    Err(
+                        Error::ErrorResponse(
+                            ResponseValue::from_response(response).await?,
+                        ),
+                    )
+                }
+                403u16 => {
+                    Err(
+                        Error::ErrorResponse(
+                            ResponseValue::from_response(response).await?,
+                        ),
+                    )
+                }
+                404u16 => {
+                    Err(
+                        Error::ErrorResponse(
+                            ResponseValue::from_response(response).await?,
+                        ),
+                    )
+                }
+                409u16 => {
+                    Err(
+                        Error::ErrorResponse(
+                            ResponseValue::from_response(response).await?,
+                        ),
+                    )
+                }
+                429u16 => {
+                    Err(
+                        Error::ErrorResponse(
+                            ResponseValue::from_response(response).await?,
+                        ),
+                    )
+                }
+                500u16 => {
+                    Err(
+                        Error::ErrorResponse(
+                            ResponseValue::from_response(response).await?,
+                        ),
+                    )
+                }
+                500u16..=599u16 => {
+                    Err(
+                        Error::ErrorResponse(
+                            ResponseValue::from_response(response).await?,
+                        ),
+                    )
+                }
+                503u16 => {
+                    Err(
+                        Error::ErrorResponse(
+                            ResponseValue::from_response(response).await?,
+                        ),
+                    )
+                }
+                _ => Err(Error::UnexpectedResponse(response)),
+            }
+        }
+    }
+    /**Builder for [`Client::keep_ai_photo`]
+
+[`Client::keep_ai_photo`]: super::Client::keep_ai_photo*/
+    #[derive(Debug, Clone)]
+    pub struct KeepAiPhoto<'a> {
+        client: &'a super::Client,
+        id: Result<::uuid::Uuid, String>,
+    }
+    impl<'a> KeepAiPhoto<'a> {
+        pub fn new(client: &'a super::Client) -> Self {
+            Self {
+                client: client,
+                id: Err("id was not initialized".to_string()),
+            }
+        }
+        pub fn id<V>(mut self, value: V) -> Self
+        where
+            V: std::convert::TryInto<::uuid::Uuid>,
+        {
+            self.id = value
+                .try_into()
+                .map_err(|_| {
+                    "conversion to `:: uuid :: Uuid` for id failed".to_string()
+                });
+            self
+        }
+        ///Sends a `POST` request to `/api/public/v1/ai-photos/{id}/keep`
+        pub async fn send(
+            self,
+        ) -> Result<ResponseValue<types::AiPhoto>, Error<types::ErrorResponse>> {
+            let Self { client, id } = self;
+            let id = id.map_err(Error::InvalidRequest)?;
+            let url = format!(
+                "{}/api/public/v1/ai-photos/{}/keep", client.baseurl, encode_path(& id
+                .to_string()),
+            );
+            let mut header_map = ::reqwest::header::HeaderMap::with_capacity(1usize);
+            header_map
+                .append(
+                    ::reqwest::header::HeaderName::from_static("api-version"),
+                    ::reqwest::header::HeaderValue::from_static(
+                        super::Client::api_version(),
+                    ),
+                );
+            #[allow(unused_mut)]
+            let mut request = client
+                .client
+                .post(url)
+                .header(
+                    ::reqwest::header::ACCEPT,
+                    ::reqwest::header::HeaderValue::from_static("application/json"),
+                )
+                .headers(header_map)
+                .build()?;
+            let info = OperationInfo {
+                operation_id: "keep_ai_photo",
+            };
+            client.pre(&mut request, &info).await?;
+            let result = client.exec(request, &info).await;
+            client.post(&result, &info).await?;
+            let response = result?;
+            match response.status().as_u16() {
+                200u16 => ResponseValue::from_response(response).await,
+                400u16 => {
+                    Err(
+                        Error::ErrorResponse(
+                            ResponseValue::from_response(response).await?,
+                        ),
+                    )
+                }
+                400u16..=499u16 => {
+                    Err(
+                        Error::ErrorResponse(
+                            ResponseValue::from_response(response).await?,
+                        ),
+                    )
+                }
+                401u16 => {
+                    Err(
+                        Error::ErrorResponse(
+                            ResponseValue::from_response(response).await?,
+                        ),
+                    )
+                }
+                402u16 => {
+                    Err(
+                        Error::ErrorResponse(
+                            ResponseValue::from_response(response).await?,
+                        ),
+                    )
+                }
+                403u16 => {
+                    Err(
+                        Error::ErrorResponse(
+                            ResponseValue::from_response(response).await?,
+                        ),
+                    )
+                }
+                404u16 => {
+                    Err(
+                        Error::ErrorResponse(
+                            ResponseValue::from_response(response).await?,
+                        ),
+                    )
+                }
+                409u16 => {
+                    Err(
+                        Error::ErrorResponse(
+                            ResponseValue::from_response(response).await?,
+                        ),
+                    )
+                }
+                429u16 => {
+                    Err(
+                        Error::ErrorResponse(
+                            ResponseValue::from_response(response).await?,
+                        ),
+                    )
+                }
+                500u16 => {
+                    Err(
+                        Error::ErrorResponse(
+                            ResponseValue::from_response(response).await?,
+                        ),
+                    )
+                }
+                500u16..=599u16 => {
+                    Err(
+                        Error::ErrorResponse(
+                            ResponseValue::from_response(response).await?,
+                        ),
+                    )
+                }
+                503u16 => {
                     Err(
                         Error::ErrorResponse(
                             ResponseValue::from_response(response).await?,
@@ -12592,6 +25224,303 @@ pub mod builder {
             }
         }
     }
+    /**Builder for [`Client::set_conversation_ai`]
+
+[`Client::set_conversation_ai`]: super::Client::set_conversation_ai*/
+    #[derive(Debug, Clone)]
+    pub struct SetConversationAi<'a> {
+        client: &'a super::Client,
+        id: Result<::uuid::Uuid, String>,
+        body: Result<types::builder::ConversationAiRequest, String>,
+    }
+    impl<'a> SetConversationAi<'a> {
+        pub fn new(client: &'a super::Client) -> Self {
+            Self {
+                client: client,
+                id: Err("id was not initialized".to_string()),
+                body: Ok(::std::default::Default::default()),
+            }
+        }
+        pub fn id<V>(mut self, value: V) -> Self
+        where
+            V: std::convert::TryInto<::uuid::Uuid>,
+        {
+            self.id = value
+                .try_into()
+                .map_err(|_| {
+                    "conversion to `:: uuid :: Uuid` for id failed".to_string()
+                });
+            self
+        }
+        pub fn body<V>(mut self, value: V) -> Self
+        where
+            V: std::convert::TryInto<types::ConversationAiRequest>,
+            <V as std::convert::TryInto<
+                types::ConversationAiRequest,
+            >>::Error: std::fmt::Display,
+        {
+            self.body = value
+                .try_into()
+                .map(From::from)
+                .map_err(|s| {
+                    format!(
+                        "conversion to `ConversationAiRequest` for body failed: {}", s
+                    )
+                });
+            self
+        }
+        pub fn body_map<F>(mut self, f: F) -> Self
+        where
+            F: std::ops::FnOnce(
+                types::builder::ConversationAiRequest,
+            ) -> types::builder::ConversationAiRequest,
+        {
+            self.body = self.body.map(f);
+            self
+        }
+        ///Sends a `PUT` request to `/api/public/v1/conversations/{id}/ai`
+        pub async fn send(
+            self,
+        ) -> Result<ResponseValue<types::Conversation>, Error<types::ErrorResponse>> {
+            let Self { client, id, body } = self;
+            let id = id.map_err(Error::InvalidRequest)?;
+            let body = body
+                .and_then(|v| {
+                    types::ConversationAiRequest::try_from(v).map_err(|e| e.to_string())
+                })
+                .map_err(Error::InvalidRequest)?;
+            let url = format!(
+                "{}/api/public/v1/conversations/{}/ai", client.baseurl, encode_path(& id
+                .to_string()),
+            );
+            let mut header_map = ::reqwest::header::HeaderMap::with_capacity(1usize);
+            header_map
+                .append(
+                    ::reqwest::header::HeaderName::from_static("api-version"),
+                    ::reqwest::header::HeaderValue::from_static(
+                        super::Client::api_version(),
+                    ),
+                );
+            #[allow(unused_mut)]
+            let mut request = client
+                .client
+                .put(url)
+                .header(
+                    ::reqwest::header::ACCEPT,
+                    ::reqwest::header::HeaderValue::from_static("application/json"),
+                )
+                .json(&body)
+                .headers(header_map)
+                .build()?;
+            let info = OperationInfo {
+                operation_id: "set_conversation_ai",
+            };
+            client.pre(&mut request, &info).await?;
+            let result = client.exec(request, &info).await;
+            client.post(&result, &info).await?;
+            let response = result?;
+            match response.status().as_u16() {
+                200u16 => ResponseValue::from_response(response).await,
+                400u16 => {
+                    Err(
+                        Error::ErrorResponse(
+                            ResponseValue::from_response(response).await?,
+                        ),
+                    )
+                }
+                400u16..=499u16 => {
+                    Err(
+                        Error::ErrorResponse(
+                            ResponseValue::from_response(response).await?,
+                        ),
+                    )
+                }
+                401u16 => {
+                    Err(
+                        Error::ErrorResponse(
+                            ResponseValue::from_response(response).await?,
+                        ),
+                    )
+                }
+                402u16 => {
+                    Err(
+                        Error::ErrorResponse(
+                            ResponseValue::from_response(response).await?,
+                        ),
+                    )
+                }
+                403u16 => {
+                    Err(
+                        Error::ErrorResponse(
+                            ResponseValue::from_response(response).await?,
+                        ),
+                    )
+                }
+                404u16 => {
+                    Err(
+                        Error::ErrorResponse(
+                            ResponseValue::from_response(response).await?,
+                        ),
+                    )
+                }
+                429u16 => {
+                    Err(
+                        Error::ErrorResponse(
+                            ResponseValue::from_response(response).await?,
+                        ),
+                    )
+                }
+                500u16 => {
+                    Err(
+                        Error::ErrorResponse(
+                            ResponseValue::from_response(response).await?,
+                        ),
+                    )
+                }
+                500u16..=599u16 => {
+                    Err(
+                        Error::ErrorResponse(
+                            ResponseValue::from_response(response).await?,
+                        ),
+                    )
+                }
+                _ => Err(Error::UnexpectedResponse(response)),
+            }
+        }
+    }
+    /**Builder for [`Client::list_conversation_items`]
+
+[`Client::list_conversation_items`]: super::Client::list_conversation_items*/
+    #[derive(Debug, Clone)]
+    pub struct ListConversationItems<'a> {
+        client: &'a super::Client,
+        id: Result<::uuid::Uuid, String>,
+    }
+    impl<'a> ListConversationItems<'a> {
+        pub fn new(client: &'a super::Client) -> Self {
+            Self {
+                client: client,
+                id: Err("id was not initialized".to_string()),
+            }
+        }
+        pub fn id<V>(mut self, value: V) -> Self
+        where
+            V: std::convert::TryInto<::uuid::Uuid>,
+        {
+            self.id = value
+                .try_into()
+                .map_err(|_| {
+                    "conversion to `:: uuid :: Uuid` for id failed".to_string()
+                });
+            self
+        }
+        ///Sends a `GET` request to `/api/public/v1/conversations/{id}/items`
+        pub async fn send(
+            self,
+        ) -> Result<
+            ResponseValue<types::ConversationItemPage>,
+            Error<types::ErrorResponse>,
+        > {
+            let Self { client, id } = self;
+            let id = id.map_err(Error::InvalidRequest)?;
+            let url = format!(
+                "{}/api/public/v1/conversations/{}/items", client.baseurl, encode_path(&
+                id.to_string()),
+            );
+            let mut header_map = ::reqwest::header::HeaderMap::with_capacity(1usize);
+            header_map
+                .append(
+                    ::reqwest::header::HeaderName::from_static("api-version"),
+                    ::reqwest::header::HeaderValue::from_static(
+                        super::Client::api_version(),
+                    ),
+                );
+            #[allow(unused_mut)]
+            let mut request = client
+                .client
+                .get(url)
+                .header(
+                    ::reqwest::header::ACCEPT,
+                    ::reqwest::header::HeaderValue::from_static("application/json"),
+                )
+                .headers(header_map)
+                .build()?;
+            let info = OperationInfo {
+                operation_id: "list_conversation_items",
+            };
+            client.pre(&mut request, &info).await?;
+            let result = client.exec(request, &info).await;
+            client.post(&result, &info).await?;
+            let response = result?;
+            match response.status().as_u16() {
+                200u16 => ResponseValue::from_response(response).await,
+                400u16 => {
+                    Err(
+                        Error::ErrorResponse(
+                            ResponseValue::from_response(response).await?,
+                        ),
+                    )
+                }
+                400u16..=499u16 => {
+                    Err(
+                        Error::ErrorResponse(
+                            ResponseValue::from_response(response).await?,
+                        ),
+                    )
+                }
+                401u16 => {
+                    Err(
+                        Error::ErrorResponse(
+                            ResponseValue::from_response(response).await?,
+                        ),
+                    )
+                }
+                402u16 => {
+                    Err(
+                        Error::ErrorResponse(
+                            ResponseValue::from_response(response).await?,
+                        ),
+                    )
+                }
+                403u16 => {
+                    Err(
+                        Error::ErrorResponse(
+                            ResponseValue::from_response(response).await?,
+                        ),
+                    )
+                }
+                404u16 => {
+                    Err(
+                        Error::ErrorResponse(
+                            ResponseValue::from_response(response).await?,
+                        ),
+                    )
+                }
+                429u16 => {
+                    Err(
+                        Error::ErrorResponse(
+                            ResponseValue::from_response(response).await?,
+                        ),
+                    )
+                }
+                500u16 => {
+                    Err(
+                        Error::ErrorResponse(
+                            ResponseValue::from_response(response).await?,
+                        ),
+                    )
+                }
+                500u16..=599u16 => {
+                    Err(
+                        Error::ErrorResponse(
+                            ResponseValue::from_response(response).await?,
+                        ),
+                    )
+                }
+                _ => Err(Error::UnexpectedResponse(response)),
+            }
+        }
+    }
     /**Builder for [`Client::list_conversation_messages`]
 
 [`Client::list_conversation_messages`]: super::Client::list_conversation_messages*/
@@ -13118,6 +26047,511 @@ pub mod builder {
                     )
                 }
                 422u16 => {
+                    Err(
+                        Error::ErrorResponse(
+                            ResponseValue::from_response(response).await?,
+                        ),
+                    )
+                }
+                429u16 => {
+                    Err(
+                        Error::ErrorResponse(
+                            ResponseValue::from_response(response).await?,
+                        ),
+                    )
+                }
+                500u16 => {
+                    Err(
+                        Error::ErrorResponse(
+                            ResponseValue::from_response(response).await?,
+                        ),
+                    )
+                }
+                500u16..=599u16 => {
+                    Err(
+                        Error::ErrorResponse(
+                            ResponseValue::from_response(response).await?,
+                        ),
+                    )
+                }
+                503u16 => {
+                    Err(
+                        Error::ErrorResponse(
+                            ResponseValue::from_response(response).await?,
+                        ),
+                    )
+                }
+                _ => Err(Error::UnexpectedResponse(response)),
+            }
+        }
+    }
+    /**Builder for [`Client::answer_offer`]
+
+[`Client::answer_offer`]: super::Client::answer_offer*/
+    #[derive(Debug, Clone)]
+    pub struct AnswerOffer<'a> {
+        client: &'a super::Client,
+        id: Result<::uuid::Uuid, String>,
+        offer_id: Result<::uuid::Uuid, String>,
+        body: Result<types::builder::AnswerOfferRequest, String>,
+    }
+    impl<'a> AnswerOffer<'a> {
+        pub fn new(client: &'a super::Client) -> Self {
+            Self {
+                client: client,
+                id: Err("id was not initialized".to_string()),
+                offer_id: Err("offer_id was not initialized".to_string()),
+                body: Ok(::std::default::Default::default()),
+            }
+        }
+        pub fn id<V>(mut self, value: V) -> Self
+        where
+            V: std::convert::TryInto<::uuid::Uuid>,
+        {
+            self.id = value
+                .try_into()
+                .map_err(|_| {
+                    "conversion to `:: uuid :: Uuid` for id failed".to_string()
+                });
+            self
+        }
+        pub fn offer_id<V>(mut self, value: V) -> Self
+        where
+            V: std::convert::TryInto<::uuid::Uuid>,
+        {
+            self.offer_id = value
+                .try_into()
+                .map_err(|_| {
+                    "conversion to `:: uuid :: Uuid` for offer_id failed".to_string()
+                });
+            self
+        }
+        pub fn body<V>(mut self, value: V) -> Self
+        where
+            V: std::convert::TryInto<types::AnswerOfferRequest>,
+            <V as std::convert::TryInto<
+                types::AnswerOfferRequest,
+            >>::Error: std::fmt::Display,
+        {
+            self.body = value
+                .try_into()
+                .map(From::from)
+                .map_err(|s| {
+                    format!("conversion to `AnswerOfferRequest` for body failed: {}", s)
+                });
+            self
+        }
+        pub fn body_map<F>(mut self, f: F) -> Self
+        where
+            F: std::ops::FnOnce(
+                types::builder::AnswerOfferRequest,
+            ) -> types::builder::AnswerOfferRequest,
+        {
+            self.body = self.body.map(f);
+            self
+        }
+        ///Sends a `PUT` request to `/api/public/v1/conversations/{id}/offers/{offerId}`
+        pub async fn send(
+            self,
+        ) -> Result<ResponseValue<types::Message>, Error<types::ErrorResponse>> {
+            let Self { client, id, offer_id, body } = self;
+            let id = id.map_err(Error::InvalidRequest)?;
+            let offer_id = offer_id.map_err(Error::InvalidRequest)?;
+            let body = body
+                .and_then(|v| {
+                    types::AnswerOfferRequest::try_from(v).map_err(|e| e.to_string())
+                })
+                .map_err(Error::InvalidRequest)?;
+            let url = format!(
+                "{}/api/public/v1/conversations/{}/offers/{}", client.baseurl,
+                encode_path(& id.to_string()), encode_path(& offer_id.to_string()),
+            );
+            let mut header_map = ::reqwest::header::HeaderMap::with_capacity(1usize);
+            header_map
+                .append(
+                    ::reqwest::header::HeaderName::from_static("api-version"),
+                    ::reqwest::header::HeaderValue::from_static(
+                        super::Client::api_version(),
+                    ),
+                );
+            #[allow(unused_mut)]
+            let mut request = client
+                .client
+                .put(url)
+                .header(
+                    ::reqwest::header::ACCEPT,
+                    ::reqwest::header::HeaderValue::from_static("application/json"),
+                )
+                .json(&body)
+                .headers(header_map)
+                .build()?;
+            let info = OperationInfo {
+                operation_id: "answer_offer",
+            };
+            client.pre(&mut request, &info).await?;
+            let result = client.exec(request, &info).await;
+            client.post(&result, &info).await?;
+            let response = result?;
+            match response.status().as_u16() {
+                200u16 => ResponseValue::from_response(response).await,
+                400u16 => {
+                    Err(
+                        Error::ErrorResponse(
+                            ResponseValue::from_response(response).await?,
+                        ),
+                    )
+                }
+                400u16..=499u16 => {
+                    Err(
+                        Error::ErrorResponse(
+                            ResponseValue::from_response(response).await?,
+                        ),
+                    )
+                }
+                401u16 => {
+                    Err(
+                        Error::ErrorResponse(
+                            ResponseValue::from_response(response).await?,
+                        ),
+                    )
+                }
+                402u16 => {
+                    Err(
+                        Error::ErrorResponse(
+                            ResponseValue::from_response(response).await?,
+                        ),
+                    )
+                }
+                403u16 => {
+                    Err(
+                        Error::ErrorResponse(
+                            ResponseValue::from_response(response).await?,
+                        ),
+                    )
+                }
+                404u16 => {
+                    Err(
+                        Error::ErrorResponse(
+                            ResponseValue::from_response(response).await?,
+                        ),
+                    )
+                }
+                409u16 => {
+                    Err(
+                        Error::ErrorResponse(
+                            ResponseValue::from_response(response).await?,
+                        ),
+                    )
+                }
+                422u16 => {
+                    Err(
+                        Error::ErrorResponse(
+                            ResponseValue::from_response(response).await?,
+                        ),
+                    )
+                }
+                429u16 => {
+                    Err(
+                        Error::ErrorResponse(
+                            ResponseValue::from_response(response).await?,
+                        ),
+                    )
+                }
+                500u16 => {
+                    Err(
+                        Error::ErrorResponse(
+                            ResponseValue::from_response(response).await?,
+                        ),
+                    )
+                }
+                500u16..=599u16 => {
+                    Err(
+                        Error::ErrorResponse(
+                            ResponseValue::from_response(response).await?,
+                        ),
+                    )
+                }
+                _ => Err(Error::UnexpectedResponse(response)),
+            }
+        }
+    }
+    /**Builder for [`Client::get_shipping_extension`]
+
+[`Client::get_shipping_extension`]: super::Client::get_shipping_extension*/
+    #[derive(Debug, Clone)]
+    pub struct GetShippingExtension<'a> {
+        client: &'a super::Client,
+        id: Result<::uuid::Uuid, String>,
+    }
+    impl<'a> GetShippingExtension<'a> {
+        pub fn new(client: &'a super::Client) -> Self {
+            Self {
+                client: client,
+                id: Err("id was not initialized".to_string()),
+            }
+        }
+        pub fn id<V>(mut self, value: V) -> Self
+        where
+            V: std::convert::TryInto<::uuid::Uuid>,
+        {
+            self.id = value
+                .try_into()
+                .map_err(|_| {
+                    "conversion to `:: uuid :: Uuid` for id failed".to_string()
+                });
+            self
+        }
+        ///Sends a `GET` request to `/api/public/v1/conversations/{id}/shipping-extension`
+        pub async fn send(
+            self,
+        ) -> Result<
+            ResponseValue<types::ShippingExtension>,
+            Error<types::ErrorResponse>,
+        > {
+            let Self { client, id } = self;
+            let id = id.map_err(Error::InvalidRequest)?;
+            let url = format!(
+                "{}/api/public/v1/conversations/{}/shipping-extension", client.baseurl,
+                encode_path(& id.to_string()),
+            );
+            let mut header_map = ::reqwest::header::HeaderMap::with_capacity(1usize);
+            header_map
+                .append(
+                    ::reqwest::header::HeaderName::from_static("api-version"),
+                    ::reqwest::header::HeaderValue::from_static(
+                        super::Client::api_version(),
+                    ),
+                );
+            #[allow(unused_mut)]
+            let mut request = client
+                .client
+                .get(url)
+                .header(
+                    ::reqwest::header::ACCEPT,
+                    ::reqwest::header::HeaderValue::from_static("application/json"),
+                )
+                .headers(header_map)
+                .build()?;
+            let info = OperationInfo {
+                operation_id: "get_shipping_extension",
+            };
+            client.pre(&mut request, &info).await?;
+            let result = client.exec(request, &info).await;
+            client.post(&result, &info).await?;
+            let response = result?;
+            match response.status().as_u16() {
+                200u16 => ResponseValue::from_response(response).await,
+                400u16 => {
+                    Err(
+                        Error::ErrorResponse(
+                            ResponseValue::from_response(response).await?,
+                        ),
+                    )
+                }
+                400u16..=499u16 => {
+                    Err(
+                        Error::ErrorResponse(
+                            ResponseValue::from_response(response).await?,
+                        ),
+                    )
+                }
+                401u16 => {
+                    Err(
+                        Error::ErrorResponse(
+                            ResponseValue::from_response(response).await?,
+                        ),
+                    )
+                }
+                402u16 => {
+                    Err(
+                        Error::ErrorResponse(
+                            ResponseValue::from_response(response).await?,
+                        ),
+                    )
+                }
+                403u16 => {
+                    Err(
+                        Error::ErrorResponse(
+                            ResponseValue::from_response(response).await?,
+                        ),
+                    )
+                }
+                404u16 => {
+                    Err(
+                        Error::ErrorResponse(
+                            ResponseValue::from_response(response).await?,
+                        ),
+                    )
+                }
+                429u16 => {
+                    Err(
+                        Error::ErrorResponse(
+                            ResponseValue::from_response(response).await?,
+                        ),
+                    )
+                }
+                500u16 => {
+                    Err(
+                        Error::ErrorResponse(
+                            ResponseValue::from_response(response).await?,
+                        ),
+                    )
+                }
+                500u16..=599u16 => {
+                    Err(
+                        Error::ErrorResponse(
+                            ResponseValue::from_response(response).await?,
+                        ),
+                    )
+                }
+                _ => Err(Error::UnexpectedResponse(response)),
+            }
+        }
+    }
+    /**Builder for [`Client::request_shipping_extension`]
+
+[`Client::request_shipping_extension`]: super::Client::request_shipping_extension*/
+    #[derive(Debug, Clone)]
+    pub struct RequestShippingExtension<'a> {
+        client: &'a super::Client,
+        id: Result<::uuid::Uuid, String>,
+        body: Result<types::builder::ShippingExtensionRequest, String>,
+    }
+    impl<'a> RequestShippingExtension<'a> {
+        pub fn new(client: &'a super::Client) -> Self {
+            Self {
+                client: client,
+                id: Err("id was not initialized".to_string()),
+                body: Ok(::std::default::Default::default()),
+            }
+        }
+        pub fn id<V>(mut self, value: V) -> Self
+        where
+            V: std::convert::TryInto<::uuid::Uuid>,
+        {
+            self.id = value
+                .try_into()
+                .map_err(|_| {
+                    "conversion to `:: uuid :: Uuid` for id failed".to_string()
+                });
+            self
+        }
+        pub fn body<V>(mut self, value: V) -> Self
+        where
+            V: std::convert::TryInto<types::ShippingExtensionRequest>,
+            <V as std::convert::TryInto<
+                types::ShippingExtensionRequest,
+            >>::Error: std::fmt::Display,
+        {
+            self.body = value
+                .try_into()
+                .map(From::from)
+                .map_err(|s| {
+                    format!(
+                        "conversion to `ShippingExtensionRequest` for body failed: {}", s
+                    )
+                });
+            self
+        }
+        pub fn body_map<F>(mut self, f: F) -> Self
+        where
+            F: std::ops::FnOnce(
+                types::builder::ShippingExtensionRequest,
+            ) -> types::builder::ShippingExtensionRequest,
+        {
+            self.body = self.body.map(f);
+            self
+        }
+        ///Sends a `POST` request to `/api/public/v1/conversations/{id}/shipping-extension`
+        pub async fn send(
+            self,
+        ) -> Result<
+            ResponseValue<types::ShippingExtension>,
+            Error<types::ErrorResponse>,
+        > {
+            let Self { client, id, body } = self;
+            let id = id.map_err(Error::InvalidRequest)?;
+            let body = body
+                .and_then(|v| {
+                    types::ShippingExtensionRequest::try_from(v)
+                        .map_err(|e| e.to_string())
+                })
+                .map_err(Error::InvalidRequest)?;
+            let url = format!(
+                "{}/api/public/v1/conversations/{}/shipping-extension", client.baseurl,
+                encode_path(& id.to_string()),
+            );
+            let mut header_map = ::reqwest::header::HeaderMap::with_capacity(1usize);
+            header_map
+                .append(
+                    ::reqwest::header::HeaderName::from_static("api-version"),
+                    ::reqwest::header::HeaderValue::from_static(
+                        super::Client::api_version(),
+                    ),
+                );
+            #[allow(unused_mut)]
+            let mut request = client
+                .client
+                .post(url)
+                .header(
+                    ::reqwest::header::ACCEPT,
+                    ::reqwest::header::HeaderValue::from_static("application/json"),
+                )
+                .json(&body)
+                .headers(header_map)
+                .build()?;
+            let info = OperationInfo {
+                operation_id: "request_shipping_extension",
+            };
+            client.pre(&mut request, &info).await?;
+            let result = client.exec(request, &info).await;
+            client.post(&result, &info).await?;
+            let response = result?;
+            match response.status().as_u16() {
+                202u16 => ResponseValue::from_response(response).await,
+                400u16 => {
+                    Err(
+                        Error::ErrorResponse(
+                            ResponseValue::from_response(response).await?,
+                        ),
+                    )
+                }
+                400u16..=499u16 => {
+                    Err(
+                        Error::ErrorResponse(
+                            ResponseValue::from_response(response).await?,
+                        ),
+                    )
+                }
+                401u16 => {
+                    Err(
+                        Error::ErrorResponse(
+                            ResponseValue::from_response(response).await?,
+                        ),
+                    )
+                }
+                402u16 => {
+                    Err(
+                        Error::ErrorResponse(
+                            ResponseValue::from_response(response).await?,
+                        ),
+                    )
+                }
+                403u16 => {
+                    Err(
+                        Error::ErrorResponse(
+                            ResponseValue::from_response(response).await?,
+                        ),
+                    )
+                }
+                404u16 => {
+                    Err(
+                        Error::ErrorResponse(
+                            ResponseValue::from_response(response).await?,
+                        ),
+                    )
+                }
+                409u16 => {
                     Err(
                         Error::ErrorResponse(
                             ResponseValue::from_response(response).await?,
@@ -13857,6 +27291,682 @@ pub mod builder {
             }
         }
     }
+    /**Builder for [`Client::upload_file`]
+
+[`Client::upload_file`]: super::Client::upload_file*/
+    #[derive(Debug, Clone)]
+    pub struct UploadFile<'a> {
+        client: &'a super::Client,
+        body: Result<types::builder::FileUploadRequest, String>,
+    }
+    impl<'a> UploadFile<'a> {
+        pub fn new(client: &'a super::Client) -> Self {
+            Self {
+                client: client,
+                body: Ok(::std::default::Default::default()),
+            }
+        }
+        pub fn body<V>(mut self, value: V) -> Self
+        where
+            V: std::convert::TryInto<types::FileUploadRequest>,
+            <V as std::convert::TryInto<
+                types::FileUploadRequest,
+            >>::Error: std::fmt::Display,
+        {
+            self.body = value
+                .try_into()
+                .map(From::from)
+                .map_err(|s| {
+                    format!("conversion to `FileUploadRequest` for body failed: {}", s)
+                });
+            self
+        }
+        pub fn body_map<F>(mut self, f: F) -> Self
+        where
+            F: std::ops::FnOnce(
+                types::builder::FileUploadRequest,
+            ) -> types::builder::FileUploadRequest,
+        {
+            self.body = self.body.map(f);
+            self
+        }
+        ///Sends a `POST` request to `/api/public/v1/files`
+        pub async fn send(
+            self,
+        ) -> Result<ResponseValue<types::FileUpload>, Error<types::ErrorResponse>> {
+            let Self { client, body } = self;
+            let body = body
+                .and_then(|v| {
+                    types::FileUploadRequest::try_from(v).map_err(|e| e.to_string())
+                })
+                .map_err(Error::InvalidRequest)?;
+            let url = format!("{}/api/public/v1/files", client.baseurl,);
+            let mut header_map = ::reqwest::header::HeaderMap::with_capacity(1usize);
+            header_map
+                .append(
+                    ::reqwest::header::HeaderName::from_static("api-version"),
+                    ::reqwest::header::HeaderValue::from_static(
+                        super::Client::api_version(),
+                    ),
+                );
+            #[allow(unused_mut)]
+            let mut request = client
+                .client
+                .post(url)
+                .header(
+                    ::reqwest::header::ACCEPT,
+                    ::reqwest::header::HeaderValue::from_static("application/json"),
+                )
+                .json(&body)
+                .headers(header_map)
+                .build()?;
+            let info = OperationInfo {
+                operation_id: "upload_file",
+            };
+            client.pre(&mut request, &info).await?;
+            let result = client.exec(request, &info).await;
+            client.post(&result, &info).await?;
+            let response = result?;
+            match response.status().as_u16() {
+                201u16 => ResponseValue::from_response(response).await,
+                400u16 => {
+                    Err(
+                        Error::ErrorResponse(
+                            ResponseValue::from_response(response).await?,
+                        ),
+                    )
+                }
+                400u16..=499u16 => {
+                    Err(
+                        Error::ErrorResponse(
+                            ResponseValue::from_response(response).await?,
+                        ),
+                    )
+                }
+                401u16 => {
+                    Err(
+                        Error::ErrorResponse(
+                            ResponseValue::from_response(response).await?,
+                        ),
+                    )
+                }
+                402u16 => {
+                    Err(
+                        Error::ErrorResponse(
+                            ResponseValue::from_response(response).await?,
+                        ),
+                    )
+                }
+                403u16 => {
+                    Err(
+                        Error::ErrorResponse(
+                            ResponseValue::from_response(response).await?,
+                        ),
+                    )
+                }
+                409u16 => {
+                    Err(
+                        Error::ErrorResponse(
+                            ResponseValue::from_response(response).await?,
+                        ),
+                    )
+                }
+                429u16 => {
+                    Err(
+                        Error::ErrorResponse(
+                            ResponseValue::from_response(response).await?,
+                        ),
+                    )
+                }
+                500u16 => {
+                    Err(
+                        Error::ErrorResponse(
+                            ResponseValue::from_response(response).await?,
+                        ),
+                    )
+                }
+                500u16..=599u16 => {
+                    Err(
+                        Error::ErrorResponse(
+                            ResponseValue::from_response(response).await?,
+                        ),
+                    )
+                }
+                503u16 => {
+                    Err(
+                        Error::ErrorResponse(
+                            ResponseValue::from_response(response).await?,
+                        ),
+                    )
+                }
+                _ => Err(Error::UnexpectedResponse(response)),
+            }
+        }
+    }
+    /**Builder for [`Client::import_file`]
+
+[`Client::import_file`]: super::Client::import_file*/
+    #[derive(Debug, Clone)]
+    pub struct ImportFile<'a> {
+        client: &'a super::Client,
+        body: Result<types::builder::FileImportRequest, String>,
+    }
+    impl<'a> ImportFile<'a> {
+        pub fn new(client: &'a super::Client) -> Self {
+            Self {
+                client: client,
+                body: Ok(::std::default::Default::default()),
+            }
+        }
+        pub fn body<V>(mut self, value: V) -> Self
+        where
+            V: std::convert::TryInto<types::FileImportRequest>,
+            <V as std::convert::TryInto<
+                types::FileImportRequest,
+            >>::Error: std::fmt::Display,
+        {
+            self.body = value
+                .try_into()
+                .map(From::from)
+                .map_err(|s| {
+                    format!("conversion to `FileImportRequest` for body failed: {}", s)
+                });
+            self
+        }
+        pub fn body_map<F>(mut self, f: F) -> Self
+        where
+            F: std::ops::FnOnce(
+                types::builder::FileImportRequest,
+            ) -> types::builder::FileImportRequest,
+        {
+            self.body = self.body.map(f);
+            self
+        }
+        ///Sends a `POST` request to `/api/public/v1/files/import`
+        pub async fn send(
+            self,
+        ) -> Result<ResponseValue<types::File>, Error<types::ErrorResponse>> {
+            let Self { client, body } = self;
+            let body = body
+                .and_then(|v| {
+                    types::FileImportRequest::try_from(v).map_err(|e| e.to_string())
+                })
+                .map_err(Error::InvalidRequest)?;
+            let url = format!("{}/api/public/v1/files/import", client.baseurl,);
+            let mut header_map = ::reqwest::header::HeaderMap::with_capacity(1usize);
+            header_map
+                .append(
+                    ::reqwest::header::HeaderName::from_static("api-version"),
+                    ::reqwest::header::HeaderValue::from_static(
+                        super::Client::api_version(),
+                    ),
+                );
+            #[allow(unused_mut)]
+            let mut request = client
+                .client
+                .post(url)
+                .header(
+                    ::reqwest::header::ACCEPT,
+                    ::reqwest::header::HeaderValue::from_static("application/json"),
+                )
+                .json(&body)
+                .headers(header_map)
+                .build()?;
+            let info = OperationInfo {
+                operation_id: "import_file",
+            };
+            client.pre(&mut request, &info).await?;
+            let result = client.exec(request, &info).await;
+            client.post(&result, &info).await?;
+            let response = result?;
+            match response.status().as_u16() {
+                201u16 => ResponseValue::from_response(response).await,
+                400u16 => {
+                    Err(
+                        Error::ErrorResponse(
+                            ResponseValue::from_response(response).await?,
+                        ),
+                    )
+                }
+                400u16..=499u16 => {
+                    Err(
+                        Error::ErrorResponse(
+                            ResponseValue::from_response(response).await?,
+                        ),
+                    )
+                }
+                401u16 => {
+                    Err(
+                        Error::ErrorResponse(
+                            ResponseValue::from_response(response).await?,
+                        ),
+                    )
+                }
+                402u16 => {
+                    Err(
+                        Error::ErrorResponse(
+                            ResponseValue::from_response(response).await?,
+                        ),
+                    )
+                }
+                403u16 => {
+                    Err(
+                        Error::ErrorResponse(
+                            ResponseValue::from_response(response).await?,
+                        ),
+                    )
+                }
+                409u16 => {
+                    Err(
+                        Error::ErrorResponse(
+                            ResponseValue::from_response(response).await?,
+                        ),
+                    )
+                }
+                422u16 => {
+                    Err(
+                        Error::ErrorResponse(
+                            ResponseValue::from_response(response).await?,
+                        ),
+                    )
+                }
+                429u16 => {
+                    Err(
+                        Error::ErrorResponse(
+                            ResponseValue::from_response(response).await?,
+                        ),
+                    )
+                }
+                500u16 => {
+                    Err(
+                        Error::ErrorResponse(
+                            ResponseValue::from_response(response).await?,
+                        ),
+                    )
+                }
+                500u16..=599u16 => {
+                    Err(
+                        Error::ErrorResponse(
+                            ResponseValue::from_response(response).await?,
+                        ),
+                    )
+                }
+                503u16 => {
+                    Err(
+                        Error::ErrorResponse(
+                            ResponseValue::from_response(response).await?,
+                        ),
+                    )
+                }
+                _ => Err(Error::UnexpectedResponse(response)),
+            }
+        }
+    }
+    /**Builder for [`Client::get_file`]
+
+[`Client::get_file`]: super::Client::get_file*/
+    #[derive(Debug, Clone)]
+    pub struct GetFile<'a> {
+        client: &'a super::Client,
+        id: Result<::uuid::Uuid, String>,
+    }
+    impl<'a> GetFile<'a> {
+        pub fn new(client: &'a super::Client) -> Self {
+            Self {
+                client: client,
+                id: Err("id was not initialized".to_string()),
+            }
+        }
+        pub fn id<V>(mut self, value: V) -> Self
+        where
+            V: std::convert::TryInto<::uuid::Uuid>,
+        {
+            self.id = value
+                .try_into()
+                .map_err(|_| {
+                    "conversion to `:: uuid :: Uuid` for id failed".to_string()
+                });
+            self
+        }
+        ///Sends a `GET` request to `/api/public/v1/files/{id}`
+        pub async fn send(
+            self,
+        ) -> Result<ResponseValue<types::File>, Error<types::ErrorResponse>> {
+            let Self { client, id } = self;
+            let id = id.map_err(Error::InvalidRequest)?;
+            let url = format!(
+                "{}/api/public/v1/files/{}", client.baseurl, encode_path(& id
+                .to_string()),
+            );
+            let mut header_map = ::reqwest::header::HeaderMap::with_capacity(1usize);
+            header_map
+                .append(
+                    ::reqwest::header::HeaderName::from_static("api-version"),
+                    ::reqwest::header::HeaderValue::from_static(
+                        super::Client::api_version(),
+                    ),
+                );
+            #[allow(unused_mut)]
+            let mut request = client
+                .client
+                .get(url)
+                .header(
+                    ::reqwest::header::ACCEPT,
+                    ::reqwest::header::HeaderValue::from_static("application/json"),
+                )
+                .headers(header_map)
+                .build()?;
+            let info = OperationInfo {
+                operation_id: "get_file",
+            };
+            client.pre(&mut request, &info).await?;
+            let result = client.exec(request, &info).await;
+            client.post(&result, &info).await?;
+            let response = result?;
+            match response.status().as_u16() {
+                200u16 => ResponseValue::from_response(response).await,
+                400u16 => {
+                    Err(
+                        Error::ErrorResponse(
+                            ResponseValue::from_response(response).await?,
+                        ),
+                    )
+                }
+                400u16..=499u16 => {
+                    Err(
+                        Error::ErrorResponse(
+                            ResponseValue::from_response(response).await?,
+                        ),
+                    )
+                }
+                401u16 => {
+                    Err(
+                        Error::ErrorResponse(
+                            ResponseValue::from_response(response).await?,
+                        ),
+                    )
+                }
+                402u16 => {
+                    Err(
+                        Error::ErrorResponse(
+                            ResponseValue::from_response(response).await?,
+                        ),
+                    )
+                }
+                403u16 => {
+                    Err(
+                        Error::ErrorResponse(
+                            ResponseValue::from_response(response).await?,
+                        ),
+                    )
+                }
+                404u16 => {
+                    Err(
+                        Error::ErrorResponse(
+                            ResponseValue::from_response(response).await?,
+                        ),
+                    )
+                }
+                429u16 => {
+                    Err(
+                        Error::ErrorResponse(
+                            ResponseValue::from_response(response).await?,
+                        ),
+                    )
+                }
+                500u16 => {
+                    Err(
+                        Error::ErrorResponse(
+                            ResponseValue::from_response(response).await?,
+                        ),
+                    )
+                }
+                500u16..=599u16 => {
+                    Err(
+                        Error::ErrorResponse(
+                            ResponseValue::from_response(response).await?,
+                        ),
+                    )
+                }
+                _ => Err(Error::UnexpectedResponse(response)),
+            }
+        }
+    }
+    /**Builder for [`Client::get_goals`]
+
+[`Client::get_goals`]: super::Client::get_goals*/
+    #[derive(Debug, Clone)]
+    pub struct GetGoals<'a> {
+        client: &'a super::Client,
+    }
+    impl<'a> GetGoals<'a> {
+        pub fn new(client: &'a super::Client) -> Self {
+            Self { client: client }
+        }
+        ///Sends a `GET` request to `/api/public/v1/goals`
+        pub async fn send(
+            self,
+        ) -> Result<ResponseValue<types::Goals>, Error<types::ErrorResponse>> {
+            let Self { client } = self;
+            let url = format!("{}/api/public/v1/goals", client.baseurl,);
+            let mut header_map = ::reqwest::header::HeaderMap::with_capacity(1usize);
+            header_map
+                .append(
+                    ::reqwest::header::HeaderName::from_static("api-version"),
+                    ::reqwest::header::HeaderValue::from_static(
+                        super::Client::api_version(),
+                    ),
+                );
+            #[allow(unused_mut)]
+            let mut request = client
+                .client
+                .get(url)
+                .header(
+                    ::reqwest::header::ACCEPT,
+                    ::reqwest::header::HeaderValue::from_static("application/json"),
+                )
+                .headers(header_map)
+                .build()?;
+            let info = OperationInfo {
+                operation_id: "get_goals",
+            };
+            client.pre(&mut request, &info).await?;
+            let result = client.exec(request, &info).await;
+            client.post(&result, &info).await?;
+            let response = result?;
+            match response.status().as_u16() {
+                200u16 => ResponseValue::from_response(response).await,
+                400u16..=499u16 => {
+                    Err(
+                        Error::ErrorResponse(
+                            ResponseValue::from_response(response).await?,
+                        ),
+                    )
+                }
+                401u16 => {
+                    Err(
+                        Error::ErrorResponse(
+                            ResponseValue::from_response(response).await?,
+                        ),
+                    )
+                }
+                402u16 => {
+                    Err(
+                        Error::ErrorResponse(
+                            ResponseValue::from_response(response).await?,
+                        ),
+                    )
+                }
+                429u16 => {
+                    Err(
+                        Error::ErrorResponse(
+                            ResponseValue::from_response(response).await?,
+                        ),
+                    )
+                }
+                500u16 => {
+                    Err(
+                        Error::ErrorResponse(
+                            ResponseValue::from_response(response).await?,
+                        ),
+                    )
+                }
+                500u16..=599u16 => {
+                    Err(
+                        Error::ErrorResponse(
+                            ResponseValue::from_response(response).await?,
+                        ),
+                    )
+                }
+                _ => Err(Error::UnexpectedResponse(response)),
+            }
+        }
+    }
+    /**Builder for [`Client::update_goals`]
+
+[`Client::update_goals`]: super::Client::update_goals*/
+    #[derive(Debug, Clone)]
+    pub struct UpdateGoals<'a> {
+        client: &'a super::Client,
+        body: Result<types::builder::GoalsUpdateRequest, String>,
+    }
+    impl<'a> UpdateGoals<'a> {
+        pub fn new(client: &'a super::Client) -> Self {
+            Self {
+                client: client,
+                body: Ok(::std::default::Default::default()),
+            }
+        }
+        pub fn body<V>(mut self, value: V) -> Self
+        where
+            V: std::convert::TryInto<types::GoalsUpdateRequest>,
+            <V as std::convert::TryInto<
+                types::GoalsUpdateRequest,
+            >>::Error: std::fmt::Display,
+        {
+            self.body = value
+                .try_into()
+                .map(From::from)
+                .map_err(|s| {
+                    format!("conversion to `GoalsUpdateRequest` for body failed: {}", s)
+                });
+            self
+        }
+        pub fn body_map<F>(mut self, f: F) -> Self
+        where
+            F: std::ops::FnOnce(
+                types::builder::GoalsUpdateRequest,
+            ) -> types::builder::GoalsUpdateRequest,
+        {
+            self.body = self.body.map(f);
+            self
+        }
+        ///Sends a `PATCH` request to `/api/public/v1/goals`
+        pub async fn send(
+            self,
+        ) -> Result<ResponseValue<types::Goals>, Error<types::ErrorResponse>> {
+            let Self { client, body } = self;
+            let body = body
+                .and_then(|v| {
+                    types::GoalsUpdateRequest::try_from(v).map_err(|e| e.to_string())
+                })
+                .map_err(Error::InvalidRequest)?;
+            let url = format!("{}/api/public/v1/goals", client.baseurl,);
+            let mut header_map = ::reqwest::header::HeaderMap::with_capacity(1usize);
+            header_map
+                .append(
+                    ::reqwest::header::HeaderName::from_static("api-version"),
+                    ::reqwest::header::HeaderValue::from_static(
+                        super::Client::api_version(),
+                    ),
+                );
+            #[allow(unused_mut)]
+            let mut request = client
+                .client
+                .patch(url)
+                .header(
+                    ::reqwest::header::ACCEPT,
+                    ::reqwest::header::HeaderValue::from_static("application/json"),
+                )
+                .json(&body)
+                .headers(header_map)
+                .build()?;
+            let info = OperationInfo {
+                operation_id: "update_goals",
+            };
+            client.pre(&mut request, &info).await?;
+            let result = client.exec(request, &info).await;
+            client.post(&result, &info).await?;
+            let response = result?;
+            match response.status().as_u16() {
+                200u16 => ResponseValue::from_response(response).await,
+                400u16 => {
+                    Err(
+                        Error::ErrorResponse(
+                            ResponseValue::from_response(response).await?,
+                        ),
+                    )
+                }
+                400u16..=499u16 => {
+                    Err(
+                        Error::ErrorResponse(
+                            ResponseValue::from_response(response).await?,
+                        ),
+                    )
+                }
+                401u16 => {
+                    Err(
+                        Error::ErrorResponse(
+                            ResponseValue::from_response(response).await?,
+                        ),
+                    )
+                }
+                402u16 => {
+                    Err(
+                        Error::ErrorResponse(
+                            ResponseValue::from_response(response).await?,
+                        ),
+                    )
+                }
+                403u16 => {
+                    Err(
+                        Error::ErrorResponse(
+                            ResponseValue::from_response(response).await?,
+                        ),
+                    )
+                }
+                422u16 => {
+                    Err(
+                        Error::ErrorResponse(
+                            ResponseValue::from_response(response).await?,
+                        ),
+                    )
+                }
+                429u16 => {
+                    Err(
+                        Error::ErrorResponse(
+                            ResponseValue::from_response(response).await?,
+                        ),
+                    )
+                }
+                500u16 => {
+                    Err(
+                        Error::ErrorResponse(
+                            ResponseValue::from_response(response).await?,
+                        ),
+                    )
+                }
+                500u16..=599u16 => {
+                    Err(
+                        Error::ErrorResponse(
+                            ResponseValue::from_response(response).await?,
+                        ),
+                    )
+                }
+                _ => Err(Error::UnexpectedResponse(response)),
+            }
+        }
+    }
     /**Builder for [`Client::list_items`]
 
 [`Client::list_items`]: super::Client::list_items*/
@@ -14183,6 +28293,738 @@ pub mod builder {
                     )
                 }
                 503u16 => {
+                    Err(
+                        Error::ErrorResponse(
+                            ResponseValue::from_response(response).await?,
+                        ),
+                    )
+                }
+                _ => Err(Error::UnexpectedResponse(response)),
+            }
+        }
+    }
+    /**Builder for [`Client::get_ai_analysis_settings`]
+
+[`Client::get_ai_analysis_settings`]: super::Client::get_ai_analysis_settings*/
+    #[derive(Debug, Clone)]
+    pub struct GetAiAnalysisSettings<'a> {
+        client: &'a super::Client,
+    }
+    impl<'a> GetAiAnalysisSettings<'a> {
+        pub fn new(client: &'a super::Client) -> Self {
+            Self { client: client }
+        }
+        ///Sends a `GET` request to `/api/public/v1/items/ai-analysis-settings`
+        pub async fn send(
+            self,
+        ) -> Result<
+            ResponseValue<types::AiAnalysisSettings>,
+            Error<types::ErrorResponse>,
+        > {
+            let Self { client } = self;
+            let url = format!(
+                "{}/api/public/v1/items/ai-analysis-settings", client.baseurl,
+            );
+            let mut header_map = ::reqwest::header::HeaderMap::with_capacity(1usize);
+            header_map
+                .append(
+                    ::reqwest::header::HeaderName::from_static("api-version"),
+                    ::reqwest::header::HeaderValue::from_static(
+                        super::Client::api_version(),
+                    ),
+                );
+            #[allow(unused_mut)]
+            let mut request = client
+                .client
+                .get(url)
+                .header(
+                    ::reqwest::header::ACCEPT,
+                    ::reqwest::header::HeaderValue::from_static("application/json"),
+                )
+                .headers(header_map)
+                .build()?;
+            let info = OperationInfo {
+                operation_id: "get_ai_analysis_settings",
+            };
+            client.pre(&mut request, &info).await?;
+            let result = client.exec(request, &info).await;
+            client.post(&result, &info).await?;
+            let response = result?;
+            match response.status().as_u16() {
+                200u16 => ResponseValue::from_response(response).await,
+                400u16..=499u16 => {
+                    Err(
+                        Error::ErrorResponse(
+                            ResponseValue::from_response(response).await?,
+                        ),
+                    )
+                }
+                401u16 => {
+                    Err(
+                        Error::ErrorResponse(
+                            ResponseValue::from_response(response).await?,
+                        ),
+                    )
+                }
+                402u16 => {
+                    Err(
+                        Error::ErrorResponse(
+                            ResponseValue::from_response(response).await?,
+                        ),
+                    )
+                }
+                429u16 => {
+                    Err(
+                        Error::ErrorResponse(
+                            ResponseValue::from_response(response).await?,
+                        ),
+                    )
+                }
+                500u16 => {
+                    Err(
+                        Error::ErrorResponse(
+                            ResponseValue::from_response(response).await?,
+                        ),
+                    )
+                }
+                500u16..=599u16 => {
+                    Err(
+                        Error::ErrorResponse(
+                            ResponseValue::from_response(response).await?,
+                        ),
+                    )
+                }
+                _ => Err(Error::UnexpectedResponse(response)),
+            }
+        }
+    }
+    /**Builder for [`Client::update_ai_analysis_settings`]
+
+[`Client::update_ai_analysis_settings`]: super::Client::update_ai_analysis_settings*/
+    #[derive(Debug, Clone)]
+    pub struct UpdateAiAnalysisSettings<'a> {
+        client: &'a super::Client,
+        body: Result<types::builder::AiAnalysisSettingsUpdateRequest, String>,
+    }
+    impl<'a> UpdateAiAnalysisSettings<'a> {
+        pub fn new(client: &'a super::Client) -> Self {
+            Self {
+                client: client,
+                body: Ok(::std::default::Default::default()),
+            }
+        }
+        pub fn body<V>(mut self, value: V) -> Self
+        where
+            V: std::convert::TryInto<types::AiAnalysisSettingsUpdateRequest>,
+            <V as std::convert::TryInto<
+                types::AiAnalysisSettingsUpdateRequest,
+            >>::Error: std::fmt::Display,
+        {
+            self.body = value
+                .try_into()
+                .map(From::from)
+                .map_err(|s| {
+                    format!(
+                        "conversion to `AiAnalysisSettingsUpdateRequest` for body failed: {}",
+                        s
+                    )
+                });
+            self
+        }
+        pub fn body_map<F>(mut self, f: F) -> Self
+        where
+            F: std::ops::FnOnce(
+                types::builder::AiAnalysisSettingsUpdateRequest,
+            ) -> types::builder::AiAnalysisSettingsUpdateRequest,
+        {
+            self.body = self.body.map(f);
+            self
+        }
+        ///Sends a `PUT` request to `/api/public/v1/items/ai-analysis-settings`
+        pub async fn send(
+            self,
+        ) -> Result<
+            ResponseValue<types::AiAnalysisSettings>,
+            Error<types::ErrorResponse>,
+        > {
+            let Self { client, body } = self;
+            let body = body
+                .and_then(|v| {
+                    types::AiAnalysisSettingsUpdateRequest::try_from(v)
+                        .map_err(|e| e.to_string())
+                })
+                .map_err(Error::InvalidRequest)?;
+            let url = format!(
+                "{}/api/public/v1/items/ai-analysis-settings", client.baseurl,
+            );
+            let mut header_map = ::reqwest::header::HeaderMap::with_capacity(1usize);
+            header_map
+                .append(
+                    ::reqwest::header::HeaderName::from_static("api-version"),
+                    ::reqwest::header::HeaderValue::from_static(
+                        super::Client::api_version(),
+                    ),
+                );
+            #[allow(unused_mut)]
+            let mut request = client
+                .client
+                .put(url)
+                .header(
+                    ::reqwest::header::ACCEPT,
+                    ::reqwest::header::HeaderValue::from_static("application/json"),
+                )
+                .json(&body)
+                .headers(header_map)
+                .build()?;
+            let info = OperationInfo {
+                operation_id: "update_ai_analysis_settings",
+            };
+            client.pre(&mut request, &info).await?;
+            let result = client.exec(request, &info).await;
+            client.post(&result, &info).await?;
+            let response = result?;
+            match response.status().as_u16() {
+                200u16 => ResponseValue::from_response(response).await,
+                400u16 => {
+                    Err(
+                        Error::ErrorResponse(
+                            ResponseValue::from_response(response).await?,
+                        ),
+                    )
+                }
+                400u16..=499u16 => {
+                    Err(
+                        Error::ErrorResponse(
+                            ResponseValue::from_response(response).await?,
+                        ),
+                    )
+                }
+                401u16 => {
+                    Err(
+                        Error::ErrorResponse(
+                            ResponseValue::from_response(response).await?,
+                        ),
+                    )
+                }
+                402u16 => {
+                    Err(
+                        Error::ErrorResponse(
+                            ResponseValue::from_response(response).await?,
+                        ),
+                    )
+                }
+                403u16 => {
+                    Err(
+                        Error::ErrorResponse(
+                            ResponseValue::from_response(response).await?,
+                        ),
+                    )
+                }
+                429u16 => {
+                    Err(
+                        Error::ErrorResponse(
+                            ResponseValue::from_response(response).await?,
+                        ),
+                    )
+                }
+                500u16 => {
+                    Err(
+                        Error::ErrorResponse(
+                            ResponseValue::from_response(response).await?,
+                        ),
+                    )
+                }
+                500u16..=599u16 => {
+                    Err(
+                        Error::ErrorResponse(
+                            ResponseValue::from_response(response).await?,
+                        ),
+                    )
+                }
+                _ => Err(Error::UnexpectedResponse(response)),
+            }
+        }
+    }
+    /**Builder for [`Client::create_item_from_photos`]
+
+[`Client::create_item_from_photos`]: super::Client::create_item_from_photos*/
+    #[derive(Debug, Clone)]
+    pub struct CreateItemFromPhotos<'a> {
+        client: &'a super::Client,
+        body: Result<types::builder::ItemFromPhotosRequest, String>,
+    }
+    impl<'a> CreateItemFromPhotos<'a> {
+        pub fn new(client: &'a super::Client) -> Self {
+            Self {
+                client: client,
+                body: Ok(::std::default::Default::default()),
+            }
+        }
+        pub fn body<V>(mut self, value: V) -> Self
+        where
+            V: std::convert::TryInto<types::ItemFromPhotosRequest>,
+            <V as std::convert::TryInto<
+                types::ItemFromPhotosRequest,
+            >>::Error: std::fmt::Display,
+        {
+            self.body = value
+                .try_into()
+                .map(From::from)
+                .map_err(|s| {
+                    format!(
+                        "conversion to `ItemFromPhotosRequest` for body failed: {}", s
+                    )
+                });
+            self
+        }
+        pub fn body_map<F>(mut self, f: F) -> Self
+        where
+            F: std::ops::FnOnce(
+                types::builder::ItemFromPhotosRequest,
+            ) -> types::builder::ItemFromPhotosRequest,
+        {
+            self.body = self.body.map(f);
+            self
+        }
+        ///Sends a `POST` request to `/api/public/v1/items/analysis`
+        pub async fn send(
+            self,
+        ) -> Result<ResponseValue<types::ItemAnalysis>, Error<types::ErrorResponse>> {
+            let Self { client, body } = self;
+            let body = body
+                .and_then(|v| {
+                    types::ItemFromPhotosRequest::try_from(v).map_err(|e| e.to_string())
+                })
+                .map_err(Error::InvalidRequest)?;
+            let url = format!("{}/api/public/v1/items/analysis", client.baseurl,);
+            let mut header_map = ::reqwest::header::HeaderMap::with_capacity(1usize);
+            header_map
+                .append(
+                    ::reqwest::header::HeaderName::from_static("api-version"),
+                    ::reqwest::header::HeaderValue::from_static(
+                        super::Client::api_version(),
+                    ),
+                );
+            #[allow(unused_mut)]
+            let mut request = client
+                .client
+                .post(url)
+                .header(
+                    ::reqwest::header::ACCEPT,
+                    ::reqwest::header::HeaderValue::from_static("application/json"),
+                )
+                .json(&body)
+                .headers(header_map)
+                .build()?;
+            let info = OperationInfo {
+                operation_id: "create_item_from_photos",
+            };
+            client.pre(&mut request, &info).await?;
+            let result = client.exec(request, &info).await;
+            client.post(&result, &info).await?;
+            let response = result?;
+            match response.status().as_u16() {
+                201u16 => ResponseValue::from_response(response).await,
+                400u16 => {
+                    Err(
+                        Error::ErrorResponse(
+                            ResponseValue::from_response(response).await?,
+                        ),
+                    )
+                }
+                400u16..=499u16 => {
+                    Err(
+                        Error::ErrorResponse(
+                            ResponseValue::from_response(response).await?,
+                        ),
+                    )
+                }
+                401u16 => {
+                    Err(
+                        Error::ErrorResponse(
+                            ResponseValue::from_response(response).await?,
+                        ),
+                    )
+                }
+                402u16 => {
+                    Err(
+                        Error::ErrorResponse(
+                            ResponseValue::from_response(response).await?,
+                        ),
+                    )
+                }
+                403u16 => {
+                    Err(
+                        Error::ErrorResponse(
+                            ResponseValue::from_response(response).await?,
+                        ),
+                    )
+                }
+                404u16 => {
+                    Err(
+                        Error::ErrorResponse(
+                            ResponseValue::from_response(response).await?,
+                        ),
+                    )
+                }
+                409u16 => {
+                    Err(
+                        Error::ErrorResponse(
+                            ResponseValue::from_response(response).await?,
+                        ),
+                    )
+                }
+                422u16 => {
+                    Err(
+                        Error::ErrorResponse(
+                            ResponseValue::from_response(response).await?,
+                        ),
+                    )
+                }
+                429u16 => {
+                    Err(
+                        Error::ErrorResponse(
+                            ResponseValue::from_response(response).await?,
+                        ),
+                    )
+                }
+                500u16 => {
+                    Err(
+                        Error::ErrorResponse(
+                            ResponseValue::from_response(response).await?,
+                        ),
+                    )
+                }
+                500u16..=599u16 => {
+                    Err(
+                        Error::ErrorResponse(
+                            ResponseValue::from_response(response).await?,
+                        ),
+                    )
+                }
+                503u16 => {
+                    Err(
+                        Error::ErrorResponse(
+                            ResponseValue::from_response(response).await?,
+                        ),
+                    )
+                }
+                _ => Err(Error::UnexpectedResponse(response)),
+            }
+        }
+    }
+    /**Builder for [`Client::apply_purchase_prices`]
+
+[`Client::apply_purchase_prices`]: super::Client::apply_purchase_prices*/
+    #[derive(Debug, Clone)]
+    pub struct ApplyPurchasePrices<'a> {
+        client: &'a super::Client,
+        body: Result<types::builder::PurchasePriceApplicationRequest, String>,
+    }
+    impl<'a> ApplyPurchasePrices<'a> {
+        pub fn new(client: &'a super::Client) -> Self {
+            Self {
+                client: client,
+                body: Ok(::std::default::Default::default()),
+            }
+        }
+        pub fn body<V>(mut self, value: V) -> Self
+        where
+            V: std::convert::TryInto<types::PurchasePriceApplicationRequest>,
+            <V as std::convert::TryInto<
+                types::PurchasePriceApplicationRequest,
+            >>::Error: std::fmt::Display,
+        {
+            self.body = value
+                .try_into()
+                .map(From::from)
+                .map_err(|s| {
+                    format!(
+                        "conversion to `PurchasePriceApplicationRequest` for body failed: {}",
+                        s
+                    )
+                });
+            self
+        }
+        pub fn body_map<F>(mut self, f: F) -> Self
+        where
+            F: std::ops::FnOnce(
+                types::builder::PurchasePriceApplicationRequest,
+            ) -> types::builder::PurchasePriceApplicationRequest,
+        {
+            self.body = self.body.map(f);
+            self
+        }
+        ///Sends a `POST` request to `/api/public/v1/items/purchase-prices/apply`
+        pub async fn send(
+            self,
+        ) -> Result<
+            ResponseValue<types::PurchasePriceApplication>,
+            Error<types::ErrorResponse>,
+        > {
+            let Self { client, body } = self;
+            let body = body
+                .and_then(|v| {
+                    types::PurchasePriceApplicationRequest::try_from(v)
+                        .map_err(|e| e.to_string())
+                })
+                .map_err(Error::InvalidRequest)?;
+            let url = format!(
+                "{}/api/public/v1/items/purchase-prices/apply", client.baseurl,
+            );
+            let mut header_map = ::reqwest::header::HeaderMap::with_capacity(1usize);
+            header_map
+                .append(
+                    ::reqwest::header::HeaderName::from_static("api-version"),
+                    ::reqwest::header::HeaderValue::from_static(
+                        super::Client::api_version(),
+                    ),
+                );
+            #[allow(unused_mut)]
+            let mut request = client
+                .client
+                .post(url)
+                .header(
+                    ::reqwest::header::ACCEPT,
+                    ::reqwest::header::HeaderValue::from_static("application/json"),
+                )
+                .json(&body)
+                .headers(header_map)
+                .build()?;
+            let info = OperationInfo {
+                operation_id: "apply_purchase_prices",
+            };
+            client.pre(&mut request, &info).await?;
+            let result = client.exec(request, &info).await;
+            client.post(&result, &info).await?;
+            let response = result?;
+            match response.status().as_u16() {
+                200u16 => ResponseValue::from_response(response).await,
+                400u16 => {
+                    Err(
+                        Error::ErrorResponse(
+                            ResponseValue::from_response(response).await?,
+                        ),
+                    )
+                }
+                400u16..=499u16 => {
+                    Err(
+                        Error::ErrorResponse(
+                            ResponseValue::from_response(response).await?,
+                        ),
+                    )
+                }
+                401u16 => {
+                    Err(
+                        Error::ErrorResponse(
+                            ResponseValue::from_response(response).await?,
+                        ),
+                    )
+                }
+                402u16 => {
+                    Err(
+                        Error::ErrorResponse(
+                            ResponseValue::from_response(response).await?,
+                        ),
+                    )
+                }
+                403u16 => {
+                    Err(
+                        Error::ErrorResponse(
+                            ResponseValue::from_response(response).await?,
+                        ),
+                    )
+                }
+                409u16 => {
+                    Err(
+                        Error::ErrorResponse(
+                            ResponseValue::from_response(response).await?,
+                        ),
+                    )
+                }
+                422u16 => {
+                    Err(
+                        Error::ErrorResponse(
+                            ResponseValue::from_response(response).await?,
+                        ),
+                    )
+                }
+                429u16 => {
+                    Err(
+                        Error::ErrorResponse(
+                            ResponseValue::from_response(response).await?,
+                        ),
+                    )
+                }
+                500u16 => {
+                    Err(
+                        Error::ErrorResponse(
+                            ResponseValue::from_response(response).await?,
+                        ),
+                    )
+                }
+                500u16..=599u16 => {
+                    Err(
+                        Error::ErrorResponse(
+                            ResponseValue::from_response(response).await?,
+                        ),
+                    )
+                }
+                503u16 => {
+                    Err(
+                        Error::ErrorResponse(
+                            ResponseValue::from_response(response).await?,
+                        ),
+                    )
+                }
+                _ => Err(Error::UnexpectedResponse(response)),
+            }
+        }
+    }
+    /**Builder for [`Client::simulate_purchase_prices`]
+
+[`Client::simulate_purchase_prices`]: super::Client::simulate_purchase_prices*/
+    #[derive(Debug, Clone)]
+    pub struct SimulatePurchasePrices<'a> {
+        client: &'a super::Client,
+        body: Result<types::builder::PurchasePriceSimulationRequest, String>,
+    }
+    impl<'a> SimulatePurchasePrices<'a> {
+        pub fn new(client: &'a super::Client) -> Self {
+            Self {
+                client: client,
+                body: Ok(::std::default::Default::default()),
+            }
+        }
+        pub fn body<V>(mut self, value: V) -> Self
+        where
+            V: std::convert::TryInto<types::PurchasePriceSimulationRequest>,
+            <V as std::convert::TryInto<
+                types::PurchasePriceSimulationRequest,
+            >>::Error: std::fmt::Display,
+        {
+            self.body = value
+                .try_into()
+                .map(From::from)
+                .map_err(|s| {
+                    format!(
+                        "conversion to `PurchasePriceSimulationRequest` for body failed: {}",
+                        s
+                    )
+                });
+            self
+        }
+        pub fn body_map<F>(mut self, f: F) -> Self
+        where
+            F: std::ops::FnOnce(
+                types::builder::PurchasePriceSimulationRequest,
+            ) -> types::builder::PurchasePriceSimulationRequest,
+        {
+            self.body = self.body.map(f);
+            self
+        }
+        ///Sends a `POST` request to `/api/public/v1/items/purchase-prices/simulate`
+        pub async fn send(
+            self,
+        ) -> Result<
+            ResponseValue<types::PurchasePriceSimulation>,
+            Error<types::ErrorResponse>,
+        > {
+            let Self { client, body } = self;
+            let body = body
+                .and_then(|v| {
+                    types::PurchasePriceSimulationRequest::try_from(v)
+                        .map_err(|e| e.to_string())
+                })
+                .map_err(Error::InvalidRequest)?;
+            let url = format!(
+                "{}/api/public/v1/items/purchase-prices/simulate", client.baseurl,
+            );
+            let mut header_map = ::reqwest::header::HeaderMap::with_capacity(1usize);
+            header_map
+                .append(
+                    ::reqwest::header::HeaderName::from_static("api-version"),
+                    ::reqwest::header::HeaderValue::from_static(
+                        super::Client::api_version(),
+                    ),
+                );
+            #[allow(unused_mut)]
+            let mut request = client
+                .client
+                .post(url)
+                .header(
+                    ::reqwest::header::ACCEPT,
+                    ::reqwest::header::HeaderValue::from_static("application/json"),
+                )
+                .json(&body)
+                .headers(header_map)
+                .build()?;
+            let info = OperationInfo {
+                operation_id: "simulate_purchase_prices",
+            };
+            client.pre(&mut request, &info).await?;
+            let result = client.exec(request, &info).await;
+            client.post(&result, &info).await?;
+            let response = result?;
+            match response.status().as_u16() {
+                200u16 => ResponseValue::from_response(response).await,
+                400u16 => {
+                    Err(
+                        Error::ErrorResponse(
+                            ResponseValue::from_response(response).await?,
+                        ),
+                    )
+                }
+                400u16..=499u16 => {
+                    Err(
+                        Error::ErrorResponse(
+                            ResponseValue::from_response(response).await?,
+                        ),
+                    )
+                }
+                401u16 => {
+                    Err(
+                        Error::ErrorResponse(
+                            ResponseValue::from_response(response).await?,
+                        ),
+                    )
+                }
+                402u16 => {
+                    Err(
+                        Error::ErrorResponse(
+                            ResponseValue::from_response(response).await?,
+                        ),
+                    )
+                }
+                403u16 => {
+                    Err(
+                        Error::ErrorResponse(
+                            ResponseValue::from_response(response).await?,
+                        ),
+                    )
+                }
+                422u16 => {
+                    Err(
+                        Error::ErrorResponse(
+                            ResponseValue::from_response(response).await?,
+                        ),
+                    )
+                }
+                429u16 => {
+                    Err(
+                        Error::ErrorResponse(
+                            ResponseValue::from_response(response).await?,
+                        ),
+                    )
+                }
+                500u16 => {
+                    Err(
+                        Error::ErrorResponse(
+                            ResponseValue::from_response(response).await?,
+                        ),
+                    )
+                }
+                500u16..=599u16 => {
                     Err(
                         Error::ErrorResponse(
                             ResponseValue::from_response(response).await?,
@@ -14623,6 +29465,489 @@ pub mod builder {
             }
         }
     }
+    /**Builder for [`Client::get_item_analysis`]
+
+[`Client::get_item_analysis`]: super::Client::get_item_analysis*/
+    #[derive(Debug, Clone)]
+    pub struct GetItemAnalysis<'a> {
+        client: &'a super::Client,
+        id: Result<i64, String>,
+    }
+    impl<'a> GetItemAnalysis<'a> {
+        pub fn new(client: &'a super::Client) -> Self {
+            Self {
+                client: client,
+                id: Err("id was not initialized".to_string()),
+            }
+        }
+        pub fn id<V>(mut self, value: V) -> Self
+        where
+            V: std::convert::TryInto<i64>,
+        {
+            self.id = value
+                .try_into()
+                .map_err(|_| "conversion to `i64` for id failed".to_string());
+            self
+        }
+        ///Sends a `GET` request to `/api/public/v1/items/{id}/analysis`
+        pub async fn send(
+            self,
+        ) -> Result<ResponseValue<types::ItemAnalysis>, Error<types::ErrorResponse>> {
+            let Self { client, id } = self;
+            let id = id.map_err(Error::InvalidRequest)?;
+            let url = format!(
+                "{}/api/public/v1/items/{}/analysis", client.baseurl, encode_path(& id
+                .to_string()),
+            );
+            let mut header_map = ::reqwest::header::HeaderMap::with_capacity(1usize);
+            header_map
+                .append(
+                    ::reqwest::header::HeaderName::from_static("api-version"),
+                    ::reqwest::header::HeaderValue::from_static(
+                        super::Client::api_version(),
+                    ),
+                );
+            #[allow(unused_mut)]
+            let mut request = client
+                .client
+                .get(url)
+                .header(
+                    ::reqwest::header::ACCEPT,
+                    ::reqwest::header::HeaderValue::from_static("application/json"),
+                )
+                .headers(header_map)
+                .build()?;
+            let info = OperationInfo {
+                operation_id: "get_item_analysis",
+            };
+            client.pre(&mut request, &info).await?;
+            let result = client.exec(request, &info).await;
+            client.post(&result, &info).await?;
+            let response = result?;
+            match response.status().as_u16() {
+                200u16 => ResponseValue::from_response(response).await,
+                400u16 => {
+                    Err(
+                        Error::ErrorResponse(
+                            ResponseValue::from_response(response).await?,
+                        ),
+                    )
+                }
+                400u16..=499u16 => {
+                    Err(
+                        Error::ErrorResponse(
+                            ResponseValue::from_response(response).await?,
+                        ),
+                    )
+                }
+                401u16 => {
+                    Err(
+                        Error::ErrorResponse(
+                            ResponseValue::from_response(response).await?,
+                        ),
+                    )
+                }
+                402u16 => {
+                    Err(
+                        Error::ErrorResponse(
+                            ResponseValue::from_response(response).await?,
+                        ),
+                    )
+                }
+                403u16 => {
+                    Err(
+                        Error::ErrorResponse(
+                            ResponseValue::from_response(response).await?,
+                        ),
+                    )
+                }
+                404u16 => {
+                    Err(
+                        Error::ErrorResponse(
+                            ResponseValue::from_response(response).await?,
+                        ),
+                    )
+                }
+                429u16 => {
+                    Err(
+                        Error::ErrorResponse(
+                            ResponseValue::from_response(response).await?,
+                        ),
+                    )
+                }
+                500u16 => {
+                    Err(
+                        Error::ErrorResponse(
+                            ResponseValue::from_response(response).await?,
+                        ),
+                    )
+                }
+                500u16..=599u16 => {
+                    Err(
+                        Error::ErrorResponse(
+                            ResponseValue::from_response(response).await?,
+                        ),
+                    )
+                }
+                _ => Err(Error::UnexpectedResponse(response)),
+            }
+        }
+    }
+    /**Builder for [`Client::analyze_item`]
+
+[`Client::analyze_item`]: super::Client::analyze_item*/
+    #[derive(Debug, Clone)]
+    pub struct AnalyzeItem<'a> {
+        client: &'a super::Client,
+        id: Result<i64, String>,
+        body: Result<types::builder::ItemAnalysisRequest, String>,
+    }
+    impl<'a> AnalyzeItem<'a> {
+        pub fn new(client: &'a super::Client) -> Self {
+            Self {
+                client: client,
+                id: Err("id was not initialized".to_string()),
+                body: Ok(::std::default::Default::default()),
+            }
+        }
+        pub fn id<V>(mut self, value: V) -> Self
+        where
+            V: std::convert::TryInto<i64>,
+        {
+            self.id = value
+                .try_into()
+                .map_err(|_| "conversion to `i64` for id failed".to_string());
+            self
+        }
+        pub fn body<V>(mut self, value: V) -> Self
+        where
+            V: std::convert::TryInto<types::ItemAnalysisRequest>,
+            <V as std::convert::TryInto<
+                types::ItemAnalysisRequest,
+            >>::Error: std::fmt::Display,
+        {
+            self.body = value
+                .try_into()
+                .map(From::from)
+                .map_err(|s| {
+                    format!("conversion to `ItemAnalysisRequest` for body failed: {}", s)
+                });
+            self
+        }
+        pub fn body_map<F>(mut self, f: F) -> Self
+        where
+            F: std::ops::FnOnce(
+                types::builder::ItemAnalysisRequest,
+            ) -> types::builder::ItemAnalysisRequest,
+        {
+            self.body = self.body.map(f);
+            self
+        }
+        ///Sends a `POST` request to `/api/public/v1/items/{id}/analysis`
+        pub async fn send(
+            self,
+        ) -> Result<ResponseValue<types::ItemAnalysis>, Error<types::ErrorResponse>> {
+            let Self { client, id, body } = self;
+            let id = id.map_err(Error::InvalidRequest)?;
+            let body = body
+                .and_then(|v| {
+                    types::ItemAnalysisRequest::try_from(v).map_err(|e| e.to_string())
+                })
+                .map_err(Error::InvalidRequest)?;
+            let url = format!(
+                "{}/api/public/v1/items/{}/analysis", client.baseurl, encode_path(& id
+                .to_string()),
+            );
+            let mut header_map = ::reqwest::header::HeaderMap::with_capacity(1usize);
+            header_map
+                .append(
+                    ::reqwest::header::HeaderName::from_static("api-version"),
+                    ::reqwest::header::HeaderValue::from_static(
+                        super::Client::api_version(),
+                    ),
+                );
+            #[allow(unused_mut)]
+            let mut request = client
+                .client
+                .post(url)
+                .header(
+                    ::reqwest::header::ACCEPT,
+                    ::reqwest::header::HeaderValue::from_static("application/json"),
+                )
+                .json(&body)
+                .headers(header_map)
+                .build()?;
+            let info = OperationInfo {
+                operation_id: "analyze_item",
+            };
+            client.pre(&mut request, &info).await?;
+            let result = client.exec(request, &info).await;
+            client.post(&result, &info).await?;
+            let response = result?;
+            match response.status().as_u16() {
+                202u16 => ResponseValue::from_response(response).await,
+                400u16 => {
+                    Err(
+                        Error::ErrorResponse(
+                            ResponseValue::from_response(response).await?,
+                        ),
+                    )
+                }
+                400u16..=499u16 => {
+                    Err(
+                        Error::ErrorResponse(
+                            ResponseValue::from_response(response).await?,
+                        ),
+                    )
+                }
+                401u16 => {
+                    Err(
+                        Error::ErrorResponse(
+                            ResponseValue::from_response(response).await?,
+                        ),
+                    )
+                }
+                402u16 => {
+                    Err(
+                        Error::ErrorResponse(
+                            ResponseValue::from_response(response).await?,
+                        ),
+                    )
+                }
+                403u16 => {
+                    Err(
+                        Error::ErrorResponse(
+                            ResponseValue::from_response(response).await?,
+                        ),
+                    )
+                }
+                404u16 => {
+                    Err(
+                        Error::ErrorResponse(
+                            ResponseValue::from_response(response).await?,
+                        ),
+                    )
+                }
+                409u16 => {
+                    Err(
+                        Error::ErrorResponse(
+                            ResponseValue::from_response(response).await?,
+                        ),
+                    )
+                }
+                422u16 => {
+                    Err(
+                        Error::ErrorResponse(
+                            ResponseValue::from_response(response).await?,
+                        ),
+                    )
+                }
+                429u16 => {
+                    Err(
+                        Error::ErrorResponse(
+                            ResponseValue::from_response(response).await?,
+                        ),
+                    )
+                }
+                500u16 => {
+                    Err(
+                        Error::ErrorResponse(
+                            ResponseValue::from_response(response).await?,
+                        ),
+                    )
+                }
+                500u16..=599u16 => {
+                    Err(
+                        Error::ErrorResponse(
+                            ResponseValue::from_response(response).await?,
+                        ),
+                    )
+                }
+                503u16 => {
+                    Err(
+                        Error::ErrorResponse(
+                            ResponseValue::from_response(response).await?,
+                        ),
+                    )
+                }
+                _ => Err(Error::UnexpectedResponse(response)),
+            }
+        }
+    }
+    /**Builder for [`Client::cancel_item_action`]
+
+[`Client::cancel_item_action`]: super::Client::cancel_item_action*/
+    #[derive(Debug, Clone)]
+    pub struct CancelItemAction<'a> {
+        client: &'a super::Client,
+        id: Result<i64, String>,
+        body: Result<types::builder::CancelActionRequest, String>,
+    }
+    impl<'a> CancelItemAction<'a> {
+        pub fn new(client: &'a super::Client) -> Self {
+            Self {
+                client: client,
+                id: Err("id was not initialized".to_string()),
+                body: Ok(::std::default::Default::default()),
+            }
+        }
+        pub fn id<V>(mut self, value: V) -> Self
+        where
+            V: std::convert::TryInto<i64>,
+        {
+            self.id = value
+                .try_into()
+                .map_err(|_| "conversion to `i64` for id failed".to_string());
+            self
+        }
+        pub fn body<V>(mut self, value: V) -> Self
+        where
+            V: std::convert::TryInto<types::CancelActionRequest>,
+            <V as std::convert::TryInto<
+                types::CancelActionRequest,
+            >>::Error: std::fmt::Display,
+        {
+            self.body = value
+                .try_into()
+                .map(From::from)
+                .map_err(|s| {
+                    format!("conversion to `CancelActionRequest` for body failed: {}", s)
+                });
+            self
+        }
+        pub fn body_map<F>(mut self, f: F) -> Self
+        where
+            F: std::ops::FnOnce(
+                types::builder::CancelActionRequest,
+            ) -> types::builder::CancelActionRequest,
+        {
+            self.body = self.body.map(f);
+            self
+        }
+        ///Sends a `POST` request to `/api/public/v1/items/{id}/cancel`
+        pub async fn send(
+            self,
+        ) -> Result<ResponseValue<types::CanceledAction>, Error<types::ErrorResponse>> {
+            let Self { client, id, body } = self;
+            let id = id.map_err(Error::InvalidRequest)?;
+            let body = body
+                .and_then(|v| {
+                    types::CancelActionRequest::try_from(v).map_err(|e| e.to_string())
+                })
+                .map_err(Error::InvalidRequest)?;
+            let url = format!(
+                "{}/api/public/v1/items/{}/cancel", client.baseurl, encode_path(& id
+                .to_string()),
+            );
+            let mut header_map = ::reqwest::header::HeaderMap::with_capacity(1usize);
+            header_map
+                .append(
+                    ::reqwest::header::HeaderName::from_static("api-version"),
+                    ::reqwest::header::HeaderValue::from_static(
+                        super::Client::api_version(),
+                    ),
+                );
+            #[allow(unused_mut)]
+            let mut request = client
+                .client
+                .post(url)
+                .header(
+                    ::reqwest::header::ACCEPT,
+                    ::reqwest::header::HeaderValue::from_static("application/json"),
+                )
+                .json(&body)
+                .headers(header_map)
+                .build()?;
+            let info = OperationInfo {
+                operation_id: "cancel_item_action",
+            };
+            client.pre(&mut request, &info).await?;
+            let result = client.exec(request, &info).await;
+            client.post(&result, &info).await?;
+            let response = result?;
+            match response.status().as_u16() {
+                200u16 => ResponseValue::from_response(response).await,
+                400u16 => {
+                    Err(
+                        Error::ErrorResponse(
+                            ResponseValue::from_response(response).await?,
+                        ),
+                    )
+                }
+                400u16..=499u16 => {
+                    Err(
+                        Error::ErrorResponse(
+                            ResponseValue::from_response(response).await?,
+                        ),
+                    )
+                }
+                401u16 => {
+                    Err(
+                        Error::ErrorResponse(
+                            ResponseValue::from_response(response).await?,
+                        ),
+                    )
+                }
+                402u16 => {
+                    Err(
+                        Error::ErrorResponse(
+                            ResponseValue::from_response(response).await?,
+                        ),
+                    )
+                }
+                403u16 => {
+                    Err(
+                        Error::ErrorResponse(
+                            ResponseValue::from_response(response).await?,
+                        ),
+                    )
+                }
+                404u16 => {
+                    Err(
+                        Error::ErrorResponse(
+                            ResponseValue::from_response(response).await?,
+                        ),
+                    )
+                }
+                409u16 => {
+                    Err(
+                        Error::ErrorResponse(
+                            ResponseValue::from_response(response).await?,
+                        ),
+                    )
+                }
+                429u16 => {
+                    Err(
+                        Error::ErrorResponse(
+                            ResponseValue::from_response(response).await?,
+                        ),
+                    )
+                }
+                500u16 => {
+                    Err(
+                        Error::ErrorResponse(
+                            ResponseValue::from_response(response).await?,
+                        ),
+                    )
+                }
+                500u16..=599u16 => {
+                    Err(
+                        Error::ErrorResponse(
+                            ResponseValue::from_response(response).await?,
+                        ),
+                    )
+                }
+                503u16 => {
+                    Err(
+                        Error::ErrorResponse(
+                            ResponseValue::from_response(response).await?,
+                        ),
+                    )
+                }
+                _ => Err(Error::UnexpectedResponse(response)),
+            }
+        }
+    }
     /**Builder for [`Client::list_item_favorites`]
 
 [`Client::list_item_favorites`]: super::Client::list_item_favorites*/
@@ -14745,6 +30070,168 @@ pub mod builder {
                 .build()?;
             let info = OperationInfo {
                 operation_id: "list_item_favorites",
+            };
+            client.pre(&mut request, &info).await?;
+            let result = client.exec(request, &info).await;
+            client.post(&result, &info).await?;
+            let response = result?;
+            match response.status().as_u16() {
+                200u16 => ResponseValue::from_response(response).await,
+                400u16 => {
+                    Err(
+                        Error::ErrorResponse(
+                            ResponseValue::from_response(response).await?,
+                        ),
+                    )
+                }
+                400u16..=499u16 => {
+                    Err(
+                        Error::ErrorResponse(
+                            ResponseValue::from_response(response).await?,
+                        ),
+                    )
+                }
+                401u16 => {
+                    Err(
+                        Error::ErrorResponse(
+                            ResponseValue::from_response(response).await?,
+                        ),
+                    )
+                }
+                402u16 => {
+                    Err(
+                        Error::ErrorResponse(
+                            ResponseValue::from_response(response).await?,
+                        ),
+                    )
+                }
+                403u16 => {
+                    Err(
+                        Error::ErrorResponse(
+                            ResponseValue::from_response(response).await?,
+                        ),
+                    )
+                }
+                404u16 => {
+                    Err(
+                        Error::ErrorResponse(
+                            ResponseValue::from_response(response).await?,
+                        ),
+                    )
+                }
+                429u16 => {
+                    Err(
+                        Error::ErrorResponse(
+                            ResponseValue::from_response(response).await?,
+                        ),
+                    )
+                }
+                500u16 => {
+                    Err(
+                        Error::ErrorResponse(
+                            ResponseValue::from_response(response).await?,
+                        ),
+                    )
+                }
+                500u16..=599u16 => {
+                    Err(
+                        Error::ErrorResponse(
+                            ResponseValue::from_response(response).await?,
+                        ),
+                    )
+                }
+                _ => Err(Error::UnexpectedResponse(response)),
+            }
+        }
+    }
+    /**Builder for [`Client::list_item_history`]
+
+[`Client::list_item_history`]: super::Client::list_item_history*/
+    #[derive(Debug, Clone)]
+    pub struct ListItemHistory<'a> {
+        client: &'a super::Client,
+        id: Result<i64, String>,
+        cursor: Result<Option<::std::string::String>, String>,
+        limit: Result<Option<::std::num::NonZeroU32>, String>,
+    }
+    impl<'a> ListItemHistory<'a> {
+        pub fn new(client: &'a super::Client) -> Self {
+            Self {
+                client: client,
+                id: Err("id was not initialized".to_string()),
+                cursor: Ok(None),
+                limit: Ok(None),
+            }
+        }
+        pub fn id<V>(mut self, value: V) -> Self
+        where
+            V: std::convert::TryInto<i64>,
+        {
+            self.id = value
+                .try_into()
+                .map_err(|_| "conversion to `i64` for id failed".to_string());
+            self
+        }
+        pub fn cursor<V>(mut self, value: V) -> Self
+        where
+            V: std::convert::TryInto<::std::string::String>,
+        {
+            self.cursor = value
+                .try_into()
+                .map(Some)
+                .map_err(|_| {
+                    "conversion to `:: std :: string :: String` for cursor failed"
+                        .to_string()
+                });
+            self
+        }
+        pub fn limit<V>(mut self, value: V) -> Self
+        where
+            V: std::convert::TryInto<::std::num::NonZeroU32>,
+        {
+            self.limit = value
+                .try_into()
+                .map(Some)
+                .map_err(|_| {
+                    "conversion to `:: std :: num :: NonZeroU32` for limit failed"
+                        .to_string()
+                });
+            self
+        }
+        ///Sends a `GET` request to `/api/public/v1/items/{id}/history`
+        pub async fn send(
+            self,
+        ) -> Result<ResponseValue<types::ItemHistoryPage>, Error<types::ErrorResponse>> {
+            let Self { client, id, cursor, limit } = self;
+            let id = id.map_err(Error::InvalidRequest)?;
+            let cursor = cursor.map_err(Error::InvalidRequest)?;
+            let limit = limit.map_err(Error::InvalidRequest)?;
+            let url = format!(
+                "{}/api/public/v1/items/{}/history", client.baseurl, encode_path(& id
+                .to_string()),
+            );
+            let mut header_map = ::reqwest::header::HeaderMap::with_capacity(1usize);
+            header_map
+                .append(
+                    ::reqwest::header::HeaderName::from_static("api-version"),
+                    ::reqwest::header::HeaderValue::from_static(
+                        super::Client::api_version(),
+                    ),
+                );
+            #[allow(unused_mut)]
+            let mut request = client
+                .client
+                .get(url)
+                .header(
+                    ::reqwest::header::ACCEPT,
+                    ::reqwest::header::HeaderValue::from_static("application/json"),
+                )
+                .query(&progenitor_client::QueryParam::new("cursor", &cursor))
+                .query(&progenitor_client::QueryParam::new("limit", &limit))
+                .headers(header_map)
+                .build()?;
+            let info = OperationInfo {
+                operation_id: "list_item_history",
             };
             client.pre(&mut request, &info).await?;
             let result = client.exec(request, &info).await;
@@ -14947,6 +30434,348 @@ pub mod builder {
             }
         }
     }
+    /**Builder for [`Client::delete_item_listing`]
+
+[`Client::delete_item_listing`]: super::Client::delete_item_listing*/
+    #[derive(Debug, Clone)]
+    pub struct DeleteItemListing<'a> {
+        client: &'a super::Client,
+        id: Result<i64, String>,
+        listing_id: Result<::uuid::Uuid, String>,
+    }
+    impl<'a> DeleteItemListing<'a> {
+        pub fn new(client: &'a super::Client) -> Self {
+            Self {
+                client: client,
+                id: Err("id was not initialized".to_string()),
+                listing_id: Err("listing_id was not initialized".to_string()),
+            }
+        }
+        pub fn id<V>(mut self, value: V) -> Self
+        where
+            V: std::convert::TryInto<i64>,
+        {
+            self.id = value
+                .try_into()
+                .map_err(|_| "conversion to `i64` for id failed".to_string());
+            self
+        }
+        pub fn listing_id<V>(mut self, value: V) -> Self
+        where
+            V: std::convert::TryInto<::uuid::Uuid>,
+        {
+            self.listing_id = value
+                .try_into()
+                .map_err(|_| {
+                    "conversion to `:: uuid :: Uuid` for listing_id failed".to_string()
+                });
+            self
+        }
+        ///Sends a `DELETE` request to `/api/public/v1/items/{id}/listings/{listingId}`
+        pub async fn send(
+            self,
+        ) -> Result<ResponseValue<types::ScheduledAction>, Error<types::ErrorResponse>> {
+            let Self { client, id, listing_id } = self;
+            let id = id.map_err(Error::InvalidRequest)?;
+            let listing_id = listing_id.map_err(Error::InvalidRequest)?;
+            let url = format!(
+                "{}/api/public/v1/items/{}/listings/{}", client.baseurl, encode_path(& id
+                .to_string()), encode_path(& listing_id.to_string()),
+            );
+            let mut header_map = ::reqwest::header::HeaderMap::with_capacity(1usize);
+            header_map
+                .append(
+                    ::reqwest::header::HeaderName::from_static("api-version"),
+                    ::reqwest::header::HeaderValue::from_static(
+                        super::Client::api_version(),
+                    ),
+                );
+            #[allow(unused_mut)]
+            let mut request = client
+                .client
+                .delete(url)
+                .header(
+                    ::reqwest::header::ACCEPT,
+                    ::reqwest::header::HeaderValue::from_static("application/json"),
+                )
+                .headers(header_map)
+                .build()?;
+            let info = OperationInfo {
+                operation_id: "delete_item_listing",
+            };
+            client.pre(&mut request, &info).await?;
+            let result = client.exec(request, &info).await;
+            client.post(&result, &info).await?;
+            let response = result?;
+            match response.status().as_u16() {
+                202u16 => ResponseValue::from_response(response).await,
+                400u16 => {
+                    Err(
+                        Error::ErrorResponse(
+                            ResponseValue::from_response(response).await?,
+                        ),
+                    )
+                }
+                400u16..=499u16 => {
+                    Err(
+                        Error::ErrorResponse(
+                            ResponseValue::from_response(response).await?,
+                        ),
+                    )
+                }
+                401u16 => {
+                    Err(
+                        Error::ErrorResponse(
+                            ResponseValue::from_response(response).await?,
+                        ),
+                    )
+                }
+                402u16 => {
+                    Err(
+                        Error::ErrorResponse(
+                            ResponseValue::from_response(response).await?,
+                        ),
+                    )
+                }
+                403u16 => {
+                    Err(
+                        Error::ErrorResponse(
+                            ResponseValue::from_response(response).await?,
+                        ),
+                    )
+                }
+                404u16 => {
+                    Err(
+                        Error::ErrorResponse(
+                            ResponseValue::from_response(response).await?,
+                        ),
+                    )
+                }
+                409u16 => {
+                    Err(
+                        Error::ErrorResponse(
+                            ResponseValue::from_response(response).await?,
+                        ),
+                    )
+                }
+                422u16 => {
+                    Err(
+                        Error::ErrorResponse(
+                            ResponseValue::from_response(response).await?,
+                        ),
+                    )
+                }
+                429u16 => {
+                    Err(
+                        Error::ErrorResponse(
+                            ResponseValue::from_response(response).await?,
+                        ),
+                    )
+                }
+                500u16 => {
+                    Err(
+                        Error::ErrorResponse(
+                            ResponseValue::from_response(response).await?,
+                        ),
+                    )
+                }
+                500u16..=599u16 => {
+                    Err(
+                        Error::ErrorResponse(
+                            ResponseValue::from_response(response).await?,
+                        ),
+                    )
+                }
+                _ => Err(Error::UnexpectedResponse(response)),
+            }
+        }
+    }
+    /**Builder for [`Client::update_platform_listing`]
+
+[`Client::update_platform_listing`]: super::Client::update_platform_listing*/
+    #[derive(Debug, Clone)]
+    pub struct UpdatePlatformListing<'a> {
+        client: &'a super::Client,
+        id: Result<i64, String>,
+        platform: Result<::std::string::String, String>,
+        body: Result<types::builder::PlatformListingUpdateRequest, String>,
+    }
+    impl<'a> UpdatePlatformListing<'a> {
+        pub fn new(client: &'a super::Client) -> Self {
+            Self {
+                client: client,
+                id: Err("id was not initialized".to_string()),
+                platform: Err("platform was not initialized".to_string()),
+                body: Ok(::std::default::Default::default()),
+            }
+        }
+        pub fn id<V>(mut self, value: V) -> Self
+        where
+            V: std::convert::TryInto<i64>,
+        {
+            self.id = value
+                .try_into()
+                .map_err(|_| "conversion to `i64` for id failed".to_string());
+            self
+        }
+        pub fn platform<V>(mut self, value: V) -> Self
+        where
+            V: std::convert::TryInto<::std::string::String>,
+        {
+            self.platform = value
+                .try_into()
+                .map_err(|_| {
+                    "conversion to `:: std :: string :: String` for platform failed"
+                        .to_string()
+                });
+            self
+        }
+        pub fn body<V>(mut self, value: V) -> Self
+        where
+            V: std::convert::TryInto<types::PlatformListingUpdateRequest>,
+            <V as std::convert::TryInto<
+                types::PlatformListingUpdateRequest,
+            >>::Error: std::fmt::Display,
+        {
+            self.body = value
+                .try_into()
+                .map(From::from)
+                .map_err(|s| {
+                    format!(
+                        "conversion to `PlatformListingUpdateRequest` for body failed: {}",
+                        s
+                    )
+                });
+            self
+        }
+        pub fn body_map<F>(mut self, f: F) -> Self
+        where
+            F: std::ops::FnOnce(
+                types::builder::PlatformListingUpdateRequest,
+            ) -> types::builder::PlatformListingUpdateRequest,
+        {
+            self.body = self.body.map(f);
+            self
+        }
+        ///Sends a `PATCH` request to `/api/public/v1/items/{id}/platform-listings/{platform}`
+        pub async fn send(
+            self,
+        ) -> Result<ResponseValue<types::PlatformListing>, Error<types::ErrorResponse>> {
+            let Self { client, id, platform, body } = self;
+            let id = id.map_err(Error::InvalidRequest)?;
+            let platform = platform.map_err(Error::InvalidRequest)?;
+            let body = body
+                .and_then(|v| {
+                    types::PlatformListingUpdateRequest::try_from(v)
+                        .map_err(|e| e.to_string())
+                })
+                .map_err(Error::InvalidRequest)?;
+            let url = format!(
+                "{}/api/public/v1/items/{}/platform-listings/{}", client.baseurl,
+                encode_path(& id.to_string()), encode_path(& platform.to_string()),
+            );
+            let mut header_map = ::reqwest::header::HeaderMap::with_capacity(1usize);
+            header_map
+                .append(
+                    ::reqwest::header::HeaderName::from_static("api-version"),
+                    ::reqwest::header::HeaderValue::from_static(
+                        super::Client::api_version(),
+                    ),
+                );
+            #[allow(unused_mut)]
+            let mut request = client
+                .client
+                .patch(url)
+                .header(
+                    ::reqwest::header::ACCEPT,
+                    ::reqwest::header::HeaderValue::from_static("application/json"),
+                )
+                .json(&body)
+                .headers(header_map)
+                .build()?;
+            let info = OperationInfo {
+                operation_id: "update_platform_listing",
+            };
+            client.pre(&mut request, &info).await?;
+            let result = client.exec(request, &info).await;
+            client.post(&result, &info).await?;
+            let response = result?;
+            match response.status().as_u16() {
+                200u16 => ResponseValue::from_response(response).await,
+                400u16 => {
+                    Err(
+                        Error::ErrorResponse(
+                            ResponseValue::from_response(response).await?,
+                        ),
+                    )
+                }
+                400u16..=499u16 => {
+                    Err(
+                        Error::ErrorResponse(
+                            ResponseValue::from_response(response).await?,
+                        ),
+                    )
+                }
+                401u16 => {
+                    Err(
+                        Error::ErrorResponse(
+                            ResponseValue::from_response(response).await?,
+                        ),
+                    )
+                }
+                402u16 => {
+                    Err(
+                        Error::ErrorResponse(
+                            ResponseValue::from_response(response).await?,
+                        ),
+                    )
+                }
+                403u16 => {
+                    Err(
+                        Error::ErrorResponse(
+                            ResponseValue::from_response(response).await?,
+                        ),
+                    )
+                }
+                404u16 => {
+                    Err(
+                        Error::ErrorResponse(
+                            ResponseValue::from_response(response).await?,
+                        ),
+                    )
+                }
+                422u16 => {
+                    Err(
+                        Error::ErrorResponse(
+                            ResponseValue::from_response(response).await?,
+                        ),
+                    )
+                }
+                429u16 => {
+                    Err(
+                        Error::ErrorResponse(
+                            ResponseValue::from_response(response).await?,
+                        ),
+                    )
+                }
+                500u16 => {
+                    Err(
+                        Error::ErrorResponse(
+                            ResponseValue::from_response(response).await?,
+                        ),
+                    )
+                }
+                500u16..=599u16 => {
+                    Err(
+                        Error::ErrorResponse(
+                            ResponseValue::from_response(response).await?,
+                        ),
+                    )
+                }
+                _ => Err(Error::UnexpectedResponse(response)),
+            }
+        }
+    }
     /**Builder for [`Client::drop_item_price`]
 
 [`Client::drop_item_price`]: super::Client::drop_item_price*/
@@ -15118,6 +30947,311 @@ pub mod builder {
                     )
                 }
                 503u16 => {
+                    Err(
+                        Error::ErrorResponse(
+                            ResponseValue::from_response(response).await?,
+                        ),
+                    )
+                }
+                _ => Err(Error::UnexpectedResponse(response)),
+            }
+        }
+    }
+    /**Builder for [`Client::get_item_price_estimation`]
+
+[`Client::get_item_price_estimation`]: super::Client::get_item_price_estimation*/
+    #[derive(Debug, Clone)]
+    pub struct GetItemPriceEstimation<'a> {
+        client: &'a super::Client,
+        id: Result<i64, String>,
+    }
+    impl<'a> GetItemPriceEstimation<'a> {
+        pub fn new(client: &'a super::Client) -> Self {
+            Self {
+                client: client,
+                id: Err("id was not initialized".to_string()),
+            }
+        }
+        pub fn id<V>(mut self, value: V) -> Self
+        where
+            V: std::convert::TryInto<i64>,
+        {
+            self.id = value
+                .try_into()
+                .map_err(|_| "conversion to `i64` for id failed".to_string());
+            self
+        }
+        ///Sends a `GET` request to `/api/public/v1/items/{id}/price-estimation`
+        pub async fn send(
+            self,
+        ) -> Result<
+            ResponseValue<types::ItemPriceEstimation>,
+            Error<types::ErrorResponse>,
+        > {
+            let Self { client, id } = self;
+            let id = id.map_err(Error::InvalidRequest)?;
+            let url = format!(
+                "{}/api/public/v1/items/{}/price-estimation", client.baseurl,
+                encode_path(& id.to_string()),
+            );
+            let mut header_map = ::reqwest::header::HeaderMap::with_capacity(1usize);
+            header_map
+                .append(
+                    ::reqwest::header::HeaderName::from_static("api-version"),
+                    ::reqwest::header::HeaderValue::from_static(
+                        super::Client::api_version(),
+                    ),
+                );
+            #[allow(unused_mut)]
+            let mut request = client
+                .client
+                .get(url)
+                .header(
+                    ::reqwest::header::ACCEPT,
+                    ::reqwest::header::HeaderValue::from_static("application/json"),
+                )
+                .headers(header_map)
+                .build()?;
+            let info = OperationInfo {
+                operation_id: "get_item_price_estimation",
+            };
+            client.pre(&mut request, &info).await?;
+            let result = client.exec(request, &info).await;
+            client.post(&result, &info).await?;
+            let response = result?;
+            match response.status().as_u16() {
+                200u16 => ResponseValue::from_response(response).await,
+                400u16 => {
+                    Err(
+                        Error::ErrorResponse(
+                            ResponseValue::from_response(response).await?,
+                        ),
+                    )
+                }
+                400u16..=499u16 => {
+                    Err(
+                        Error::ErrorResponse(
+                            ResponseValue::from_response(response).await?,
+                        ),
+                    )
+                }
+                401u16 => {
+                    Err(
+                        Error::ErrorResponse(
+                            ResponseValue::from_response(response).await?,
+                        ),
+                    )
+                }
+                402u16 => {
+                    Err(
+                        Error::ErrorResponse(
+                            ResponseValue::from_response(response).await?,
+                        ),
+                    )
+                }
+                403u16 => {
+                    Err(
+                        Error::ErrorResponse(
+                            ResponseValue::from_response(response).await?,
+                        ),
+                    )
+                }
+                404u16 => {
+                    Err(
+                        Error::ErrorResponse(
+                            ResponseValue::from_response(response).await?,
+                        ),
+                    )
+                }
+                429u16 => {
+                    Err(
+                        Error::ErrorResponse(
+                            ResponseValue::from_response(response).await?,
+                        ),
+                    )
+                }
+                500u16 => {
+                    Err(
+                        Error::ErrorResponse(
+                            ResponseValue::from_response(response).await?,
+                        ),
+                    )
+                }
+                500u16..=599u16 => {
+                    Err(
+                        Error::ErrorResponse(
+                            ResponseValue::from_response(response).await?,
+                        ),
+                    )
+                }
+                _ => Err(Error::UnexpectedResponse(response)),
+            }
+        }
+    }
+    /**Builder for [`Client::simulate_item_price_estimation`]
+
+[`Client::simulate_item_price_estimation`]: super::Client::simulate_item_price_estimation*/
+    #[derive(Debug, Clone)]
+    pub struct SimulateItemPriceEstimation<'a> {
+        client: &'a super::Client,
+        id: Result<i64, String>,
+        body: Result<types::builder::ItemPriceSimulationRequest, String>,
+    }
+    impl<'a> SimulateItemPriceEstimation<'a> {
+        pub fn new(client: &'a super::Client) -> Self {
+            Self {
+                client: client,
+                id: Err("id was not initialized".to_string()),
+                body: Ok(::std::default::Default::default()),
+            }
+        }
+        pub fn id<V>(mut self, value: V) -> Self
+        where
+            V: std::convert::TryInto<i64>,
+        {
+            self.id = value
+                .try_into()
+                .map_err(|_| "conversion to `i64` for id failed".to_string());
+            self
+        }
+        pub fn body<V>(mut self, value: V) -> Self
+        where
+            V: std::convert::TryInto<types::ItemPriceSimulationRequest>,
+            <V as std::convert::TryInto<
+                types::ItemPriceSimulationRequest,
+            >>::Error: std::fmt::Display,
+        {
+            self.body = value
+                .try_into()
+                .map(From::from)
+                .map_err(|s| {
+                    format!(
+                        "conversion to `ItemPriceSimulationRequest` for body failed: {}",
+                        s
+                    )
+                });
+            self
+        }
+        pub fn body_map<F>(mut self, f: F) -> Self
+        where
+            F: std::ops::FnOnce(
+                types::builder::ItemPriceSimulationRequest,
+            ) -> types::builder::ItemPriceSimulationRequest,
+        {
+            self.body = self.body.map(f);
+            self
+        }
+        ///Sends a `POST` request to `/api/public/v1/items/{id}/price-estimation/simulate`
+        pub async fn send(
+            self,
+        ) -> Result<
+            ResponseValue<types::ItemPriceEstimation>,
+            Error<types::ErrorResponse>,
+        > {
+            let Self { client, id, body } = self;
+            let id = id.map_err(Error::InvalidRequest)?;
+            let body = body
+                .and_then(|v| {
+                    types::ItemPriceSimulationRequest::try_from(v)
+                        .map_err(|e| e.to_string())
+                })
+                .map_err(Error::InvalidRequest)?;
+            let url = format!(
+                "{}/api/public/v1/items/{}/price-estimation/simulate", client.baseurl,
+                encode_path(& id.to_string()),
+            );
+            let mut header_map = ::reqwest::header::HeaderMap::with_capacity(1usize);
+            header_map
+                .append(
+                    ::reqwest::header::HeaderName::from_static("api-version"),
+                    ::reqwest::header::HeaderValue::from_static(
+                        super::Client::api_version(),
+                    ),
+                );
+            #[allow(unused_mut)]
+            let mut request = client
+                .client
+                .post(url)
+                .header(
+                    ::reqwest::header::ACCEPT,
+                    ::reqwest::header::HeaderValue::from_static("application/json"),
+                )
+                .json(&body)
+                .headers(header_map)
+                .build()?;
+            let info = OperationInfo {
+                operation_id: "simulate_item_price_estimation",
+            };
+            client.pre(&mut request, &info).await?;
+            let result = client.exec(request, &info).await;
+            client.post(&result, &info).await?;
+            let response = result?;
+            match response.status().as_u16() {
+                200u16 => ResponseValue::from_response(response).await,
+                400u16 => {
+                    Err(
+                        Error::ErrorResponse(
+                            ResponseValue::from_response(response).await?,
+                        ),
+                    )
+                }
+                400u16..=499u16 => {
+                    Err(
+                        Error::ErrorResponse(
+                            ResponseValue::from_response(response).await?,
+                        ),
+                    )
+                }
+                401u16 => {
+                    Err(
+                        Error::ErrorResponse(
+                            ResponseValue::from_response(response).await?,
+                        ),
+                    )
+                }
+                402u16 => {
+                    Err(
+                        Error::ErrorResponse(
+                            ResponseValue::from_response(response).await?,
+                        ),
+                    )
+                }
+                403u16 => {
+                    Err(
+                        Error::ErrorResponse(
+                            ResponseValue::from_response(response).await?,
+                        ),
+                    )
+                }
+                404u16 => {
+                    Err(
+                        Error::ErrorResponse(
+                            ResponseValue::from_response(response).await?,
+                        ),
+                    )
+                }
+                422u16 => {
+                    Err(
+                        Error::ErrorResponse(
+                            ResponseValue::from_response(response).await?,
+                        ),
+                    )
+                }
+                429u16 => {
+                    Err(
+                        Error::ErrorResponse(
+                            ResponseValue::from_response(response).await?,
+                        ),
+                    )
+                }
+                500u16 => {
+                    Err(
+                        Error::ErrorResponse(
+                            ResponseValue::from_response(response).await?,
+                        ),
+                    )
+                }
+                500u16..=599u16 => {
                     Err(
                         Error::ErrorResponse(
                             ResponseValue::from_response(response).await?,
@@ -15490,6 +31624,189 @@ pub mod builder {
             }
         }
     }
+    /**Builder for [`Client::update_item_listings`]
+
+[`Client::update_item_listings`]: super::Client::update_item_listings*/
+    #[derive(Debug, Clone)]
+    pub struct UpdateItemListings<'a> {
+        client: &'a super::Client,
+        id: Result<i64, String>,
+        body: Result<types::builder::UpdateListingsRequest, String>,
+    }
+    impl<'a> UpdateItemListings<'a> {
+        pub fn new(client: &'a super::Client) -> Self {
+            Self {
+                client: client,
+                id: Err("id was not initialized".to_string()),
+                body: Ok(::std::default::Default::default()),
+            }
+        }
+        pub fn id<V>(mut self, value: V) -> Self
+        where
+            V: std::convert::TryInto<i64>,
+        {
+            self.id = value
+                .try_into()
+                .map_err(|_| "conversion to `i64` for id failed".to_string());
+            self
+        }
+        pub fn body<V>(mut self, value: V) -> Self
+        where
+            V: std::convert::TryInto<types::UpdateListingsRequest>,
+            <V as std::convert::TryInto<
+                types::UpdateListingsRequest,
+            >>::Error: std::fmt::Display,
+        {
+            self.body = value
+                .try_into()
+                .map(From::from)
+                .map_err(|s| {
+                    format!(
+                        "conversion to `UpdateListingsRequest` for body failed: {}", s
+                    )
+                });
+            self
+        }
+        pub fn body_map<F>(mut self, f: F) -> Self
+        where
+            F: std::ops::FnOnce(
+                types::builder::UpdateListingsRequest,
+            ) -> types::builder::UpdateListingsRequest,
+        {
+            self.body = self.body.map(f);
+            self
+        }
+        ///Sends a `POST` request to `/api/public/v1/items/{id}/update-listings`
+        pub async fn send(
+            self,
+        ) -> Result<ResponseValue<types::ScheduledAction>, Error<types::ErrorResponse>> {
+            let Self { client, id, body } = self;
+            let id = id.map_err(Error::InvalidRequest)?;
+            let body = body
+                .and_then(|v| {
+                    types::UpdateListingsRequest::try_from(v).map_err(|e| e.to_string())
+                })
+                .map_err(Error::InvalidRequest)?;
+            let url = format!(
+                "{}/api/public/v1/items/{}/update-listings", client.baseurl,
+                encode_path(& id.to_string()),
+            );
+            let mut header_map = ::reqwest::header::HeaderMap::with_capacity(1usize);
+            header_map
+                .append(
+                    ::reqwest::header::HeaderName::from_static("api-version"),
+                    ::reqwest::header::HeaderValue::from_static(
+                        super::Client::api_version(),
+                    ),
+                );
+            #[allow(unused_mut)]
+            let mut request = client
+                .client
+                .post(url)
+                .header(
+                    ::reqwest::header::ACCEPT,
+                    ::reqwest::header::HeaderValue::from_static("application/json"),
+                )
+                .json(&body)
+                .headers(header_map)
+                .build()?;
+            let info = OperationInfo {
+                operation_id: "update_item_listings",
+            };
+            client.pre(&mut request, &info).await?;
+            let result = client.exec(request, &info).await;
+            client.post(&result, &info).await?;
+            let response = result?;
+            match response.status().as_u16() {
+                202u16 => ResponseValue::from_response(response).await,
+                400u16 => {
+                    Err(
+                        Error::ErrorResponse(
+                            ResponseValue::from_response(response).await?,
+                        ),
+                    )
+                }
+                400u16..=499u16 => {
+                    Err(
+                        Error::ErrorResponse(
+                            ResponseValue::from_response(response).await?,
+                        ),
+                    )
+                }
+                401u16 => {
+                    Err(
+                        Error::ErrorResponse(
+                            ResponseValue::from_response(response).await?,
+                        ),
+                    )
+                }
+                402u16 => {
+                    Err(
+                        Error::ErrorResponse(
+                            ResponseValue::from_response(response).await?,
+                        ),
+                    )
+                }
+                403u16 => {
+                    Err(
+                        Error::ErrorResponse(
+                            ResponseValue::from_response(response).await?,
+                        ),
+                    )
+                }
+                404u16 => {
+                    Err(
+                        Error::ErrorResponse(
+                            ResponseValue::from_response(response).await?,
+                        ),
+                    )
+                }
+                409u16 => {
+                    Err(
+                        Error::ErrorResponse(
+                            ResponseValue::from_response(response).await?,
+                        ),
+                    )
+                }
+                422u16 => {
+                    Err(
+                        Error::ErrorResponse(
+                            ResponseValue::from_response(response).await?,
+                        ),
+                    )
+                }
+                429u16 => {
+                    Err(
+                        Error::ErrorResponse(
+                            ResponseValue::from_response(response).await?,
+                        ),
+                    )
+                }
+                500u16 => {
+                    Err(
+                        Error::ErrorResponse(
+                            ResponseValue::from_response(response).await?,
+                        ),
+                    )
+                }
+                500u16..=599u16 => {
+                    Err(
+                        Error::ErrorResponse(
+                            ResponseValue::from_response(response).await?,
+                        ),
+                    )
+                }
+                503u16 => {
+                    Err(
+                        Error::ErrorResponse(
+                            ResponseValue::from_response(response).await?,
+                        ),
+                    )
+                }
+                _ => Err(Error::UnexpectedResponse(response)),
+            }
+        }
+    }
     /**Builder for [`Client::get_me`]
 
 [`Client::get_me`]: super::Client::get_me*/
@@ -15542,6 +31859,393 @@ pub mod builder {
                     )
                 }
                 401u16 => {
+                    Err(
+                        Error::ErrorResponse(
+                            ResponseValue::from_response(response).await?,
+                        ),
+                    )
+                }
+                429u16 => {
+                    Err(
+                        Error::ErrorResponse(
+                            ResponseValue::from_response(response).await?,
+                        ),
+                    )
+                }
+                500u16 => {
+                    Err(
+                        Error::ErrorResponse(
+                            ResponseValue::from_response(response).await?,
+                        ),
+                    )
+                }
+                500u16..=599u16 => {
+                    Err(
+                        Error::ErrorResponse(
+                            ResponseValue::from_response(response).await?,
+                        ),
+                    )
+                }
+                _ => Err(Error::UnexpectedResponse(response)),
+            }
+        }
+    }
+    /**Builder for [`Client::update_me`]
+
+[`Client::update_me`]: super::Client::update_me*/
+    #[derive(Debug, Clone)]
+    pub struct UpdateMe<'a> {
+        client: &'a super::Client,
+        body: Result<types::builder::MeUpdateRequest, String>,
+    }
+    impl<'a> UpdateMe<'a> {
+        pub fn new(client: &'a super::Client) -> Self {
+            Self {
+                client: client,
+                body: Ok(::std::default::Default::default()),
+            }
+        }
+        pub fn body<V>(mut self, value: V) -> Self
+        where
+            V: std::convert::TryInto<types::MeUpdateRequest>,
+            <V as std::convert::TryInto<
+                types::MeUpdateRequest,
+            >>::Error: std::fmt::Display,
+        {
+            self.body = value
+                .try_into()
+                .map(From::from)
+                .map_err(|s| {
+                    format!("conversion to `MeUpdateRequest` for body failed: {}", s)
+                });
+            self
+        }
+        pub fn body_map<F>(mut self, f: F) -> Self
+        where
+            F: std::ops::FnOnce(
+                types::builder::MeUpdateRequest,
+            ) -> types::builder::MeUpdateRequest,
+        {
+            self.body = self.body.map(f);
+            self
+        }
+        ///Sends a `PATCH` request to `/api/public/v1/me`
+        pub async fn send(
+            self,
+        ) -> Result<ResponseValue<types::Me>, Error<types::ErrorResponse>> {
+            let Self { client, body } = self;
+            let body = body
+                .and_then(|v| {
+                    types::MeUpdateRequest::try_from(v).map_err(|e| e.to_string())
+                })
+                .map_err(Error::InvalidRequest)?;
+            let url = format!("{}/api/public/v1/me", client.baseurl,);
+            let mut header_map = ::reqwest::header::HeaderMap::with_capacity(1usize);
+            header_map
+                .append(
+                    ::reqwest::header::HeaderName::from_static("api-version"),
+                    ::reqwest::header::HeaderValue::from_static(
+                        super::Client::api_version(),
+                    ),
+                );
+            #[allow(unused_mut)]
+            let mut request = client
+                .client
+                .patch(url)
+                .header(
+                    ::reqwest::header::ACCEPT,
+                    ::reqwest::header::HeaderValue::from_static("application/json"),
+                )
+                .json(&body)
+                .headers(header_map)
+                .build()?;
+            let info = OperationInfo {
+                operation_id: "update_me",
+            };
+            client.pre(&mut request, &info).await?;
+            let result = client.exec(request, &info).await;
+            client.post(&result, &info).await?;
+            let response = result?;
+            match response.status().as_u16() {
+                200u16 => ResponseValue::from_response(response).await,
+                400u16 => {
+                    Err(
+                        Error::ErrorResponse(
+                            ResponseValue::from_response(response).await?,
+                        ),
+                    )
+                }
+                400u16..=499u16 => {
+                    Err(
+                        Error::ErrorResponse(
+                            ResponseValue::from_response(response).await?,
+                        ),
+                    )
+                }
+                401u16 => {
+                    Err(
+                        Error::ErrorResponse(
+                            ResponseValue::from_response(response).await?,
+                        ),
+                    )
+                }
+                402u16 => {
+                    Err(
+                        Error::ErrorResponse(
+                            ResponseValue::from_response(response).await?,
+                        ),
+                    )
+                }
+                403u16 => {
+                    Err(
+                        Error::ErrorResponse(
+                            ResponseValue::from_response(response).await?,
+                        ),
+                    )
+                }
+                429u16 => {
+                    Err(
+                        Error::ErrorResponse(
+                            ResponseValue::from_response(response).await?,
+                        ),
+                    )
+                }
+                500u16 => {
+                    Err(
+                        Error::ErrorResponse(
+                            ResponseValue::from_response(response).await?,
+                        ),
+                    )
+                }
+                500u16..=599u16 => {
+                    Err(
+                        Error::ErrorResponse(
+                            ResponseValue::from_response(response).await?,
+                        ),
+                    )
+                }
+                _ => Err(Error::UnexpectedResponse(response)),
+            }
+        }
+    }
+    /**Builder for [`Client::get_notification_settings`]
+
+[`Client::get_notification_settings`]: super::Client::get_notification_settings*/
+    #[derive(Debug, Clone)]
+    pub struct GetNotificationSettings<'a> {
+        client: &'a super::Client,
+    }
+    impl<'a> GetNotificationSettings<'a> {
+        pub fn new(client: &'a super::Client) -> Self {
+            Self { client: client }
+        }
+        ///Sends a `GET` request to `/api/public/v1/notifications/settings`
+        pub async fn send(
+            self,
+        ) -> Result<
+            ResponseValue<types::NotificationSettings>,
+            Error<types::ErrorResponse>,
+        > {
+            let Self { client } = self;
+            let url = format!(
+                "{}/api/public/v1/notifications/settings", client.baseurl,
+            );
+            let mut header_map = ::reqwest::header::HeaderMap::with_capacity(1usize);
+            header_map
+                .append(
+                    ::reqwest::header::HeaderName::from_static("api-version"),
+                    ::reqwest::header::HeaderValue::from_static(
+                        super::Client::api_version(),
+                    ),
+                );
+            #[allow(unused_mut)]
+            let mut request = client
+                .client
+                .get(url)
+                .header(
+                    ::reqwest::header::ACCEPT,
+                    ::reqwest::header::HeaderValue::from_static("application/json"),
+                )
+                .headers(header_map)
+                .build()?;
+            let info = OperationInfo {
+                operation_id: "get_notification_settings",
+            };
+            client.pre(&mut request, &info).await?;
+            let result = client.exec(request, &info).await;
+            client.post(&result, &info).await?;
+            let response = result?;
+            match response.status().as_u16() {
+                200u16 => ResponseValue::from_response(response).await,
+                400u16..=499u16 => {
+                    Err(
+                        Error::ErrorResponse(
+                            ResponseValue::from_response(response).await?,
+                        ),
+                    )
+                }
+                401u16 => {
+                    Err(
+                        Error::ErrorResponse(
+                            ResponseValue::from_response(response).await?,
+                        ),
+                    )
+                }
+                402u16 => {
+                    Err(
+                        Error::ErrorResponse(
+                            ResponseValue::from_response(response).await?,
+                        ),
+                    )
+                }
+                429u16 => {
+                    Err(
+                        Error::ErrorResponse(
+                            ResponseValue::from_response(response).await?,
+                        ),
+                    )
+                }
+                500u16 => {
+                    Err(
+                        Error::ErrorResponse(
+                            ResponseValue::from_response(response).await?,
+                        ),
+                    )
+                }
+                500u16..=599u16 => {
+                    Err(
+                        Error::ErrorResponse(
+                            ResponseValue::from_response(response).await?,
+                        ),
+                    )
+                }
+                _ => Err(Error::UnexpectedResponse(response)),
+            }
+        }
+    }
+    /**Builder for [`Client::update_notification_settings`]
+
+[`Client::update_notification_settings`]: super::Client::update_notification_settings*/
+    #[derive(Debug, Clone)]
+    pub struct UpdateNotificationSettings<'a> {
+        client: &'a super::Client,
+        body: Result<types::builder::NotificationSettingsUpdateRequest, String>,
+    }
+    impl<'a> UpdateNotificationSettings<'a> {
+        pub fn new(client: &'a super::Client) -> Self {
+            Self {
+                client: client,
+                body: Ok(::std::default::Default::default()),
+            }
+        }
+        pub fn body<V>(mut self, value: V) -> Self
+        where
+            V: std::convert::TryInto<types::NotificationSettingsUpdateRequest>,
+            <V as std::convert::TryInto<
+                types::NotificationSettingsUpdateRequest,
+            >>::Error: std::fmt::Display,
+        {
+            self.body = value
+                .try_into()
+                .map(From::from)
+                .map_err(|s| {
+                    format!(
+                        "conversion to `NotificationSettingsUpdateRequest` for body failed: {}",
+                        s
+                    )
+                });
+            self
+        }
+        pub fn body_map<F>(mut self, f: F) -> Self
+        where
+            F: std::ops::FnOnce(
+                types::builder::NotificationSettingsUpdateRequest,
+            ) -> types::builder::NotificationSettingsUpdateRequest,
+        {
+            self.body = self.body.map(f);
+            self
+        }
+        ///Sends a `PATCH` request to `/api/public/v1/notifications/settings`
+        pub async fn send(
+            self,
+        ) -> Result<
+            ResponseValue<types::NotificationSettings>,
+            Error<types::ErrorResponse>,
+        > {
+            let Self { client, body } = self;
+            let body = body
+                .and_then(|v| {
+                    types::NotificationSettingsUpdateRequest::try_from(v)
+                        .map_err(|e| e.to_string())
+                })
+                .map_err(Error::InvalidRequest)?;
+            let url = format!(
+                "{}/api/public/v1/notifications/settings", client.baseurl,
+            );
+            let mut header_map = ::reqwest::header::HeaderMap::with_capacity(1usize);
+            header_map
+                .append(
+                    ::reqwest::header::HeaderName::from_static("api-version"),
+                    ::reqwest::header::HeaderValue::from_static(
+                        super::Client::api_version(),
+                    ),
+                );
+            #[allow(unused_mut)]
+            let mut request = client
+                .client
+                .patch(url)
+                .header(
+                    ::reqwest::header::ACCEPT,
+                    ::reqwest::header::HeaderValue::from_static("application/json"),
+                )
+                .json(&body)
+                .headers(header_map)
+                .build()?;
+            let info = OperationInfo {
+                operation_id: "update_notification_settings",
+            };
+            client.pre(&mut request, &info).await?;
+            let result = client.exec(request, &info).await;
+            client.post(&result, &info).await?;
+            let response = result?;
+            match response.status().as_u16() {
+                200u16 => ResponseValue::from_response(response).await,
+                400u16 => {
+                    Err(
+                        Error::ErrorResponse(
+                            ResponseValue::from_response(response).await?,
+                        ),
+                    )
+                }
+                400u16..=499u16 => {
+                    Err(
+                        Error::ErrorResponse(
+                            ResponseValue::from_response(response).await?,
+                        ),
+                    )
+                }
+                401u16 => {
+                    Err(
+                        Error::ErrorResponse(
+                            ResponseValue::from_response(response).await?,
+                        ),
+                    )
+                }
+                402u16 => {
+                    Err(
+                        Error::ErrorResponse(
+                            ResponseValue::from_response(response).await?,
+                        ),
+                    )
+                }
+                403u16 => {
+                    Err(
+                        Error::ErrorResponse(
+                            ResponseValue::from_response(response).await?,
+                        ),
+                    )
+                }
+                404u16 => {
                     Err(
                         Error::ErrorResponse(
                             ResponseValue::from_response(response).await?,
@@ -15730,6 +32434,238 @@ pub mod builder {
                 .build()?;
             let info = OperationInfo {
                 operation_id: "list_orders",
+            };
+            client.pre(&mut request, &info).await?;
+            let result = client.exec(request, &info).await;
+            client.post(&result, &info).await?;
+            let response = result?;
+            match response.status().as_u16() {
+                200u16 => ResponseValue::from_response(response).await,
+                400u16 => {
+                    Err(
+                        Error::ErrorResponse(
+                            ResponseValue::from_response(response).await?,
+                        ),
+                    )
+                }
+                400u16..=499u16 => {
+                    Err(
+                        Error::ErrorResponse(
+                            ResponseValue::from_response(response).await?,
+                        ),
+                    )
+                }
+                401u16 => {
+                    Err(
+                        Error::ErrorResponse(
+                            ResponseValue::from_response(response).await?,
+                        ),
+                    )
+                }
+                402u16 => {
+                    Err(
+                        Error::ErrorResponse(
+                            ResponseValue::from_response(response).await?,
+                        ),
+                    )
+                }
+                403u16 => {
+                    Err(
+                        Error::ErrorResponse(
+                            ResponseValue::from_response(response).await?,
+                        ),
+                    )
+                }
+                429u16 => {
+                    Err(
+                        Error::ErrorResponse(
+                            ResponseValue::from_response(response).await?,
+                        ),
+                    )
+                }
+                500u16 => {
+                    Err(
+                        Error::ErrorResponse(
+                            ResponseValue::from_response(response).await?,
+                        ),
+                    )
+                }
+                500u16..=599u16 => {
+                    Err(
+                        Error::ErrorResponse(
+                            ResponseValue::from_response(response).await?,
+                        ),
+                    )
+                }
+                _ => Err(Error::UnexpectedResponse(response)),
+            }
+        }
+    }
+    /**Builder for [`Client::get_label_settings`]
+
+[`Client::get_label_settings`]: super::Client::get_label_settings*/
+    #[derive(Debug, Clone)]
+    pub struct GetLabelSettings<'a> {
+        client: &'a super::Client,
+    }
+    impl<'a> GetLabelSettings<'a> {
+        pub fn new(client: &'a super::Client) -> Self {
+            Self { client: client }
+        }
+        ///Sends a `GET` request to `/api/public/v1/orders/label-settings`
+        pub async fn send(
+            self,
+        ) -> Result<ResponseValue<types::LabelSettings>, Error<types::ErrorResponse>> {
+            let Self { client } = self;
+            let url = format!("{}/api/public/v1/orders/label-settings", client.baseurl,);
+            let mut header_map = ::reqwest::header::HeaderMap::with_capacity(1usize);
+            header_map
+                .append(
+                    ::reqwest::header::HeaderName::from_static("api-version"),
+                    ::reqwest::header::HeaderValue::from_static(
+                        super::Client::api_version(),
+                    ),
+                );
+            #[allow(unused_mut)]
+            let mut request = client
+                .client
+                .get(url)
+                .header(
+                    ::reqwest::header::ACCEPT,
+                    ::reqwest::header::HeaderValue::from_static("application/json"),
+                )
+                .headers(header_map)
+                .build()?;
+            let info = OperationInfo {
+                operation_id: "get_label_settings",
+            };
+            client.pre(&mut request, &info).await?;
+            let result = client.exec(request, &info).await;
+            client.post(&result, &info).await?;
+            let response = result?;
+            match response.status().as_u16() {
+                200u16 => ResponseValue::from_response(response).await,
+                400u16..=499u16 => {
+                    Err(
+                        Error::ErrorResponse(
+                            ResponseValue::from_response(response).await?,
+                        ),
+                    )
+                }
+                401u16 => {
+                    Err(
+                        Error::ErrorResponse(
+                            ResponseValue::from_response(response).await?,
+                        ),
+                    )
+                }
+                402u16 => {
+                    Err(
+                        Error::ErrorResponse(
+                            ResponseValue::from_response(response).await?,
+                        ),
+                    )
+                }
+                429u16 => {
+                    Err(
+                        Error::ErrorResponse(
+                            ResponseValue::from_response(response).await?,
+                        ),
+                    )
+                }
+                500u16 => {
+                    Err(
+                        Error::ErrorResponse(
+                            ResponseValue::from_response(response).await?,
+                        ),
+                    )
+                }
+                500u16..=599u16 => {
+                    Err(
+                        Error::ErrorResponse(
+                            ResponseValue::from_response(response).await?,
+                        ),
+                    )
+                }
+                _ => Err(Error::UnexpectedResponse(response)),
+            }
+        }
+    }
+    /**Builder for [`Client::update_label_settings`]
+
+[`Client::update_label_settings`]: super::Client::update_label_settings*/
+    #[derive(Debug, Clone)]
+    pub struct UpdateLabelSettings<'a> {
+        client: &'a super::Client,
+        body: Result<types::builder::LabelSettingsUpdateRequest, String>,
+    }
+    impl<'a> UpdateLabelSettings<'a> {
+        pub fn new(client: &'a super::Client) -> Self {
+            Self {
+                client: client,
+                body: Ok(::std::default::Default::default()),
+            }
+        }
+        pub fn body<V>(mut self, value: V) -> Self
+        where
+            V: std::convert::TryInto<types::LabelSettingsUpdateRequest>,
+            <V as std::convert::TryInto<
+                types::LabelSettingsUpdateRequest,
+            >>::Error: std::fmt::Display,
+        {
+            self.body = value
+                .try_into()
+                .map(From::from)
+                .map_err(|s| {
+                    format!(
+                        "conversion to `LabelSettingsUpdateRequest` for body failed: {}",
+                        s
+                    )
+                });
+            self
+        }
+        pub fn body_map<F>(mut self, f: F) -> Self
+        where
+            F: std::ops::FnOnce(
+                types::builder::LabelSettingsUpdateRequest,
+            ) -> types::builder::LabelSettingsUpdateRequest,
+        {
+            self.body = self.body.map(f);
+            self
+        }
+        ///Sends a `PUT` request to `/api/public/v1/orders/label-settings`
+        pub async fn send(
+            self,
+        ) -> Result<ResponseValue<types::LabelSettings>, Error<types::ErrorResponse>> {
+            let Self { client, body } = self;
+            let body = body
+                .and_then(|v| {
+                    types::LabelSettingsUpdateRequest::try_from(v)
+                        .map_err(|e| e.to_string())
+                })
+                .map_err(Error::InvalidRequest)?;
+            let url = format!("{}/api/public/v1/orders/label-settings", client.baseurl,);
+            let mut header_map = ::reqwest::header::HeaderMap::with_capacity(1usize);
+            header_map
+                .append(
+                    ::reqwest::header::HeaderName::from_static("api-version"),
+                    ::reqwest::header::HeaderValue::from_static(
+                        super::Client::api_version(),
+                    ),
+                );
+            #[allow(unused_mut)]
+            let mut request = client
+                .client
+                .put(url)
+                .header(
+                    ::reqwest::header::ACCEPT,
+                    ::reqwest::header::HeaderValue::from_static("application/json"),
+                )
+                .json(&body)
+                .headers(header_map)
+                .build()?;
+            let info = OperationInfo {
+                operation_id: "update_label_settings",
             };
             client.pre(&mut request, &info).await?;
             let result = client.exec(request, &info).await;
@@ -16067,6 +33003,157 @@ pub mod builder {
             }
         }
     }
+    /**Builder for [`Client::make_order_invoice`]
+
+[`Client::make_order_invoice`]: super::Client::make_order_invoice*/
+    #[derive(Debug, Clone)]
+    pub struct MakeOrderInvoice<'a> {
+        client: &'a super::Client,
+        id: Result<::uuid::Uuid, String>,
+    }
+    impl<'a> MakeOrderInvoice<'a> {
+        pub fn new(client: &'a super::Client) -> Self {
+            Self {
+                client: client,
+                id: Err("id was not initialized".to_string()),
+            }
+        }
+        pub fn id<V>(mut self, value: V) -> Self
+        where
+            V: std::convert::TryInto<::uuid::Uuid>,
+        {
+            self.id = value
+                .try_into()
+                .map_err(|_| {
+                    "conversion to `:: uuid :: Uuid` for id failed".to_string()
+                });
+            self
+        }
+        ///Sends a `POST` request to `/api/public/v1/orders/{id}/invoice`
+        pub async fn send(
+            self,
+        ) -> Result<ResponseValue<types::OrderInvoice>, Error<types::ErrorResponse>> {
+            let Self { client, id } = self;
+            let id = id.map_err(Error::InvalidRequest)?;
+            let url = format!(
+                "{}/api/public/v1/orders/{}/invoice", client.baseurl, encode_path(& id
+                .to_string()),
+            );
+            let mut header_map = ::reqwest::header::HeaderMap::with_capacity(1usize);
+            header_map
+                .append(
+                    ::reqwest::header::HeaderName::from_static("api-version"),
+                    ::reqwest::header::HeaderValue::from_static(
+                        super::Client::api_version(),
+                    ),
+                );
+            #[allow(unused_mut)]
+            let mut request = client
+                .client
+                .post(url)
+                .header(
+                    ::reqwest::header::ACCEPT,
+                    ::reqwest::header::HeaderValue::from_static("application/json"),
+                )
+                .headers(header_map)
+                .build()?;
+            let info = OperationInfo {
+                operation_id: "make_order_invoice",
+            };
+            client.pre(&mut request, &info).await?;
+            let result = client.exec(request, &info).await;
+            client.post(&result, &info).await?;
+            let response = result?;
+            match response.status().as_u16() {
+                200u16 => ResponseValue::from_response(response).await,
+                400u16 => {
+                    Err(
+                        Error::ErrorResponse(
+                            ResponseValue::from_response(response).await?,
+                        ),
+                    )
+                }
+                400u16..=499u16 => {
+                    Err(
+                        Error::ErrorResponse(
+                            ResponseValue::from_response(response).await?,
+                        ),
+                    )
+                }
+                401u16 => {
+                    Err(
+                        Error::ErrorResponse(
+                            ResponseValue::from_response(response).await?,
+                        ),
+                    )
+                }
+                402u16 => {
+                    Err(
+                        Error::ErrorResponse(
+                            ResponseValue::from_response(response).await?,
+                        ),
+                    )
+                }
+                403u16 => {
+                    Err(
+                        Error::ErrorResponse(
+                            ResponseValue::from_response(response).await?,
+                        ),
+                    )
+                }
+                404u16 => {
+                    Err(
+                        Error::ErrorResponse(
+                            ResponseValue::from_response(response).await?,
+                        ),
+                    )
+                }
+                409u16 => {
+                    Err(
+                        Error::ErrorResponse(
+                            ResponseValue::from_response(response).await?,
+                        ),
+                    )
+                }
+                422u16 => {
+                    Err(
+                        Error::ErrorResponse(
+                            ResponseValue::from_response(response).await?,
+                        ),
+                    )
+                }
+                429u16 => {
+                    Err(
+                        Error::ErrorResponse(
+                            ResponseValue::from_response(response).await?,
+                        ),
+                    )
+                }
+                500u16 => {
+                    Err(
+                        Error::ErrorResponse(
+                            ResponseValue::from_response(response).await?,
+                        ),
+                    )
+                }
+                500u16..=599u16 => {
+                    Err(
+                        Error::ErrorResponse(
+                            ResponseValue::from_response(response).await?,
+                        ),
+                    )
+                }
+                503u16 => {
+                    Err(
+                        Error::ErrorResponse(
+                            ResponseValue::from_response(response).await?,
+                        ),
+                    )
+                }
+                _ => Err(Error::UnexpectedResponse(response)),
+            }
+        }
+    }
     /**Builder for [`Client::list_order_labels`]
 
 [`Client::list_order_labels`]: super::Client::list_order_labels*/
@@ -16187,6 +33274,1258 @@ pub mod builder {
                     )
                 }
                 500u16..=599u16 => {
+                    Err(
+                        Error::ErrorResponse(
+                            ResponseValue::from_response(response).await?,
+                        ),
+                    )
+                }
+                _ => Err(Error::UnexpectedResponse(response)),
+            }
+        }
+    }
+    /**Builder for [`Client::list_saved_filters`]
+
+[`Client::list_saved_filters`]: super::Client::list_saved_filters*/
+    #[derive(Debug, Clone)]
+    pub struct ListSavedFilters<'a> {
+        client: &'a super::Client,
+        cursor: Result<Option<::std::string::String>, String>,
+        limit: Result<Option<::std::num::NonZeroU32>, String>,
+    }
+    impl<'a> ListSavedFilters<'a> {
+        pub fn new(client: &'a super::Client) -> Self {
+            Self {
+                client: client,
+                cursor: Ok(None),
+                limit: Ok(None),
+            }
+        }
+        pub fn cursor<V>(mut self, value: V) -> Self
+        where
+            V: std::convert::TryInto<::std::string::String>,
+        {
+            self.cursor = value
+                .try_into()
+                .map(Some)
+                .map_err(|_| {
+                    "conversion to `:: std :: string :: String` for cursor failed"
+                        .to_string()
+                });
+            self
+        }
+        pub fn limit<V>(mut self, value: V) -> Self
+        where
+            V: std::convert::TryInto<::std::num::NonZeroU32>,
+        {
+            self.limit = value
+                .try_into()
+                .map(Some)
+                .map_err(|_| {
+                    "conversion to `:: std :: num :: NonZeroU32` for limit failed"
+                        .to_string()
+                });
+            self
+        }
+        ///Sends a `GET` request to `/api/public/v1/saved-filters`
+        pub async fn send(
+            self,
+        ) -> Result<ResponseValue<types::SavedFilterPage>, Error<types::ErrorResponse>> {
+            let Self { client, cursor, limit } = self;
+            let cursor = cursor.map_err(Error::InvalidRequest)?;
+            let limit = limit.map_err(Error::InvalidRequest)?;
+            let url = format!("{}/api/public/v1/saved-filters", client.baseurl,);
+            let mut header_map = ::reqwest::header::HeaderMap::with_capacity(1usize);
+            header_map
+                .append(
+                    ::reqwest::header::HeaderName::from_static("api-version"),
+                    ::reqwest::header::HeaderValue::from_static(
+                        super::Client::api_version(),
+                    ),
+                );
+            #[allow(unused_mut)]
+            let mut request = client
+                .client
+                .get(url)
+                .header(
+                    ::reqwest::header::ACCEPT,
+                    ::reqwest::header::HeaderValue::from_static("application/json"),
+                )
+                .query(&progenitor_client::QueryParam::new("cursor", &cursor))
+                .query(&progenitor_client::QueryParam::new("limit", &limit))
+                .headers(header_map)
+                .build()?;
+            let info = OperationInfo {
+                operation_id: "list_saved_filters",
+            };
+            client.pre(&mut request, &info).await?;
+            let result = client.exec(request, &info).await;
+            client.post(&result, &info).await?;
+            let response = result?;
+            match response.status().as_u16() {
+                200u16 => ResponseValue::from_response(response).await,
+                400u16 => {
+                    Err(
+                        Error::ErrorResponse(
+                            ResponseValue::from_response(response).await?,
+                        ),
+                    )
+                }
+                400u16..=499u16 => {
+                    Err(
+                        Error::ErrorResponse(
+                            ResponseValue::from_response(response).await?,
+                        ),
+                    )
+                }
+                401u16 => {
+                    Err(
+                        Error::ErrorResponse(
+                            ResponseValue::from_response(response).await?,
+                        ),
+                    )
+                }
+                402u16 => {
+                    Err(
+                        Error::ErrorResponse(
+                            ResponseValue::from_response(response).await?,
+                        ),
+                    )
+                }
+                403u16 => {
+                    Err(
+                        Error::ErrorResponse(
+                            ResponseValue::from_response(response).await?,
+                        ),
+                    )
+                }
+                429u16 => {
+                    Err(
+                        Error::ErrorResponse(
+                            ResponseValue::from_response(response).await?,
+                        ),
+                    )
+                }
+                500u16 => {
+                    Err(
+                        Error::ErrorResponse(
+                            ResponseValue::from_response(response).await?,
+                        ),
+                    )
+                }
+                500u16..=599u16 => {
+                    Err(
+                        Error::ErrorResponse(
+                            ResponseValue::from_response(response).await?,
+                        ),
+                    )
+                }
+                _ => Err(Error::UnexpectedResponse(response)),
+            }
+        }
+    }
+    /**Builder for [`Client::create_saved_filter`]
+
+[`Client::create_saved_filter`]: super::Client::create_saved_filter*/
+    #[derive(Debug, Clone)]
+    pub struct CreateSavedFilter<'a> {
+        client: &'a super::Client,
+        body: Result<types::builder::SavedFilterCreateRequest, String>,
+    }
+    impl<'a> CreateSavedFilter<'a> {
+        pub fn new(client: &'a super::Client) -> Self {
+            Self {
+                client: client,
+                body: Ok(::std::default::Default::default()),
+            }
+        }
+        pub fn body<V>(mut self, value: V) -> Self
+        where
+            V: std::convert::TryInto<types::SavedFilterCreateRequest>,
+            <V as std::convert::TryInto<
+                types::SavedFilterCreateRequest,
+            >>::Error: std::fmt::Display,
+        {
+            self.body = value
+                .try_into()
+                .map(From::from)
+                .map_err(|s| {
+                    format!(
+                        "conversion to `SavedFilterCreateRequest` for body failed: {}", s
+                    )
+                });
+            self
+        }
+        pub fn body_map<F>(mut self, f: F) -> Self
+        where
+            F: std::ops::FnOnce(
+                types::builder::SavedFilterCreateRequest,
+            ) -> types::builder::SavedFilterCreateRequest,
+        {
+            self.body = self.body.map(f);
+            self
+        }
+        ///Sends a `POST` request to `/api/public/v1/saved-filters`
+        pub async fn send(
+            self,
+        ) -> Result<ResponseValue<types::SavedFilter>, Error<types::ErrorResponse>> {
+            let Self { client, body } = self;
+            let body = body
+                .and_then(|v| {
+                    types::SavedFilterCreateRequest::try_from(v)
+                        .map_err(|e| e.to_string())
+                })
+                .map_err(Error::InvalidRequest)?;
+            let url = format!("{}/api/public/v1/saved-filters", client.baseurl,);
+            let mut header_map = ::reqwest::header::HeaderMap::with_capacity(1usize);
+            header_map
+                .append(
+                    ::reqwest::header::HeaderName::from_static("api-version"),
+                    ::reqwest::header::HeaderValue::from_static(
+                        super::Client::api_version(),
+                    ),
+                );
+            #[allow(unused_mut)]
+            let mut request = client
+                .client
+                .post(url)
+                .header(
+                    ::reqwest::header::ACCEPT,
+                    ::reqwest::header::HeaderValue::from_static("application/json"),
+                )
+                .json(&body)
+                .headers(header_map)
+                .build()?;
+            let info = OperationInfo {
+                operation_id: "create_saved_filter",
+            };
+            client.pre(&mut request, &info).await?;
+            let result = client.exec(request, &info).await;
+            client.post(&result, &info).await?;
+            let response = result?;
+            match response.status().as_u16() {
+                201u16 => ResponseValue::from_response(response).await,
+                400u16 => {
+                    Err(
+                        Error::ErrorResponse(
+                            ResponseValue::from_response(response).await?,
+                        ),
+                    )
+                }
+                400u16..=499u16 => {
+                    Err(
+                        Error::ErrorResponse(
+                            ResponseValue::from_response(response).await?,
+                        ),
+                    )
+                }
+                401u16 => {
+                    Err(
+                        Error::ErrorResponse(
+                            ResponseValue::from_response(response).await?,
+                        ),
+                    )
+                }
+                402u16 => {
+                    Err(
+                        Error::ErrorResponse(
+                            ResponseValue::from_response(response).await?,
+                        ),
+                    )
+                }
+                403u16 => {
+                    Err(
+                        Error::ErrorResponse(
+                            ResponseValue::from_response(response).await?,
+                        ),
+                    )
+                }
+                404u16 => {
+                    Err(
+                        Error::ErrorResponse(
+                            ResponseValue::from_response(response).await?,
+                        ),
+                    )
+                }
+                409u16 => {
+                    Err(
+                        Error::ErrorResponse(
+                            ResponseValue::from_response(response).await?,
+                        ),
+                    )
+                }
+                422u16 => {
+                    Err(
+                        Error::ErrorResponse(
+                            ResponseValue::from_response(response).await?,
+                        ),
+                    )
+                }
+                429u16 => {
+                    Err(
+                        Error::ErrorResponse(
+                            ResponseValue::from_response(response).await?,
+                        ),
+                    )
+                }
+                500u16 => {
+                    Err(
+                        Error::ErrorResponse(
+                            ResponseValue::from_response(response).await?,
+                        ),
+                    )
+                }
+                500u16..=599u16 => {
+                    Err(
+                        Error::ErrorResponse(
+                            ResponseValue::from_response(response).await?,
+                        ),
+                    )
+                }
+                503u16 => {
+                    Err(
+                        Error::ErrorResponse(
+                            ResponseValue::from_response(response).await?,
+                        ),
+                    )
+                }
+                _ => Err(Error::UnexpectedResponse(response)),
+            }
+        }
+    }
+    /**Builder for [`Client::update_saved_filter`]
+
+[`Client::update_saved_filter`]: super::Client::update_saved_filter*/
+    #[derive(Debug, Clone)]
+    pub struct UpdateSavedFilter<'a> {
+        client: &'a super::Client,
+        id: Result<::uuid::Uuid, String>,
+        body: Result<types::builder::SavedFilterUpdateRequest, String>,
+    }
+    impl<'a> UpdateSavedFilter<'a> {
+        pub fn new(client: &'a super::Client) -> Self {
+            Self {
+                client: client,
+                id: Err("id was not initialized".to_string()),
+                body: Ok(::std::default::Default::default()),
+            }
+        }
+        pub fn id<V>(mut self, value: V) -> Self
+        where
+            V: std::convert::TryInto<::uuid::Uuid>,
+        {
+            self.id = value
+                .try_into()
+                .map_err(|_| {
+                    "conversion to `:: uuid :: Uuid` for id failed".to_string()
+                });
+            self
+        }
+        pub fn body<V>(mut self, value: V) -> Self
+        where
+            V: std::convert::TryInto<types::SavedFilterUpdateRequest>,
+            <V as std::convert::TryInto<
+                types::SavedFilterUpdateRequest,
+            >>::Error: std::fmt::Display,
+        {
+            self.body = value
+                .try_into()
+                .map(From::from)
+                .map_err(|s| {
+                    format!(
+                        "conversion to `SavedFilterUpdateRequest` for body failed: {}", s
+                    )
+                });
+            self
+        }
+        pub fn body_map<F>(mut self, f: F) -> Self
+        where
+            F: std::ops::FnOnce(
+                types::builder::SavedFilterUpdateRequest,
+            ) -> types::builder::SavedFilterUpdateRequest,
+        {
+            self.body = self.body.map(f);
+            self
+        }
+        ///Sends a `PUT` request to `/api/public/v1/saved-filters/{id}`
+        pub async fn send(
+            self,
+        ) -> Result<ResponseValue<types::SavedFilter>, Error<types::ErrorResponse>> {
+            let Self { client, id, body } = self;
+            let id = id.map_err(Error::InvalidRequest)?;
+            let body = body
+                .and_then(|v| {
+                    types::SavedFilterUpdateRequest::try_from(v)
+                        .map_err(|e| e.to_string())
+                })
+                .map_err(Error::InvalidRequest)?;
+            let url = format!(
+                "{}/api/public/v1/saved-filters/{}", client.baseurl, encode_path(& id
+                .to_string()),
+            );
+            let mut header_map = ::reqwest::header::HeaderMap::with_capacity(1usize);
+            header_map
+                .append(
+                    ::reqwest::header::HeaderName::from_static("api-version"),
+                    ::reqwest::header::HeaderValue::from_static(
+                        super::Client::api_version(),
+                    ),
+                );
+            #[allow(unused_mut)]
+            let mut request = client
+                .client
+                .put(url)
+                .header(
+                    ::reqwest::header::ACCEPT,
+                    ::reqwest::header::HeaderValue::from_static("application/json"),
+                )
+                .json(&body)
+                .headers(header_map)
+                .build()?;
+            let info = OperationInfo {
+                operation_id: "update_saved_filter",
+            };
+            client.pre(&mut request, &info).await?;
+            let result = client.exec(request, &info).await;
+            client.post(&result, &info).await?;
+            let response = result?;
+            match response.status().as_u16() {
+                200u16 => ResponseValue::from_response(response).await,
+                400u16 => {
+                    Err(
+                        Error::ErrorResponse(
+                            ResponseValue::from_response(response).await?,
+                        ),
+                    )
+                }
+                400u16..=499u16 => {
+                    Err(
+                        Error::ErrorResponse(
+                            ResponseValue::from_response(response).await?,
+                        ),
+                    )
+                }
+                401u16 => {
+                    Err(
+                        Error::ErrorResponse(
+                            ResponseValue::from_response(response).await?,
+                        ),
+                    )
+                }
+                402u16 => {
+                    Err(
+                        Error::ErrorResponse(
+                            ResponseValue::from_response(response).await?,
+                        ),
+                    )
+                }
+                403u16 => {
+                    Err(
+                        Error::ErrorResponse(
+                            ResponseValue::from_response(response).await?,
+                        ),
+                    )
+                }
+                404u16 => {
+                    Err(
+                        Error::ErrorResponse(
+                            ResponseValue::from_response(response).await?,
+                        ),
+                    )
+                }
+                422u16 => {
+                    Err(
+                        Error::ErrorResponse(
+                            ResponseValue::from_response(response).await?,
+                        ),
+                    )
+                }
+                429u16 => {
+                    Err(
+                        Error::ErrorResponse(
+                            ResponseValue::from_response(response).await?,
+                        ),
+                    )
+                }
+                500u16 => {
+                    Err(
+                        Error::ErrorResponse(
+                            ResponseValue::from_response(response).await?,
+                        ),
+                    )
+                }
+                500u16..=599u16 => {
+                    Err(
+                        Error::ErrorResponse(
+                            ResponseValue::from_response(response).await?,
+                        ),
+                    )
+                }
+                _ => Err(Error::UnexpectedResponse(response)),
+            }
+        }
+    }
+    /**Builder for [`Client::delete_saved_filter`]
+
+[`Client::delete_saved_filter`]: super::Client::delete_saved_filter*/
+    #[derive(Debug, Clone)]
+    pub struct DeleteSavedFilter<'a> {
+        client: &'a super::Client,
+        id: Result<::uuid::Uuid, String>,
+    }
+    impl<'a> DeleteSavedFilter<'a> {
+        pub fn new(client: &'a super::Client) -> Self {
+            Self {
+                client: client,
+                id: Err("id was not initialized".to_string()),
+            }
+        }
+        pub fn id<V>(mut self, value: V) -> Self
+        where
+            V: std::convert::TryInto<::uuid::Uuid>,
+        {
+            self.id = value
+                .try_into()
+                .map_err(|_| {
+                    "conversion to `:: uuid :: Uuid` for id failed".to_string()
+                });
+            self
+        }
+        ///Sends a `DELETE` request to `/api/public/v1/saved-filters/{id}`
+        pub async fn send(
+            self,
+        ) -> Result<ResponseValue<()>, Error<types::ErrorResponse>> {
+            let Self { client, id } = self;
+            let id = id.map_err(Error::InvalidRequest)?;
+            let url = format!(
+                "{}/api/public/v1/saved-filters/{}", client.baseurl, encode_path(& id
+                .to_string()),
+            );
+            let mut header_map = ::reqwest::header::HeaderMap::with_capacity(1usize);
+            header_map
+                .append(
+                    ::reqwest::header::HeaderName::from_static("api-version"),
+                    ::reqwest::header::HeaderValue::from_static(
+                        super::Client::api_version(),
+                    ),
+                );
+            #[allow(unused_mut)]
+            let mut request = client
+                .client
+                .delete(url)
+                .header(
+                    ::reqwest::header::ACCEPT,
+                    ::reqwest::header::HeaderValue::from_static("application/json"),
+                )
+                .headers(header_map)
+                .build()?;
+            let info = OperationInfo {
+                operation_id: "delete_saved_filter",
+            };
+            client.pre(&mut request, &info).await?;
+            let result = client.exec(request, &info).await;
+            client.post(&result, &info).await?;
+            let response = result?;
+            match response.status().as_u16() {
+                204u16 => Ok(ResponseValue::empty(response)),
+                400u16 => {
+                    Err(
+                        Error::ErrorResponse(
+                            ResponseValue::from_response(response).await?,
+                        ),
+                    )
+                }
+                400u16..=499u16 => {
+                    Err(
+                        Error::ErrorResponse(
+                            ResponseValue::from_response(response).await?,
+                        ),
+                    )
+                }
+                401u16 => {
+                    Err(
+                        Error::ErrorResponse(
+                            ResponseValue::from_response(response).await?,
+                        ),
+                    )
+                }
+                402u16 => {
+                    Err(
+                        Error::ErrorResponse(
+                            ResponseValue::from_response(response).await?,
+                        ),
+                    )
+                }
+                403u16 => {
+                    Err(
+                        Error::ErrorResponse(
+                            ResponseValue::from_response(response).await?,
+                        ),
+                    )
+                }
+                404u16 => {
+                    Err(
+                        Error::ErrorResponse(
+                            ResponseValue::from_response(response).await?,
+                        ),
+                    )
+                }
+                429u16 => {
+                    Err(
+                        Error::ErrorResponse(
+                            ResponseValue::from_response(response).await?,
+                        ),
+                    )
+                }
+                500u16 => {
+                    Err(
+                        Error::ErrorResponse(
+                            ResponseValue::from_response(response).await?,
+                        ),
+                    )
+                }
+                500u16..=599u16 => {
+                    Err(
+                        Error::ErrorResponse(
+                            ResponseValue::from_response(response).await?,
+                        ),
+                    )
+                }
+                _ => Err(Error::UnexpectedResponse(response)),
+            }
+        }
+    }
+    /**Builder for [`Client::get_subscription`]
+
+[`Client::get_subscription`]: super::Client::get_subscription*/
+    #[derive(Debug, Clone)]
+    pub struct GetSubscription<'a> {
+        client: &'a super::Client,
+    }
+    impl<'a> GetSubscription<'a> {
+        pub fn new(client: &'a super::Client) -> Self {
+            Self { client: client }
+        }
+        ///Sends a `GET` request to `/api/public/v1/subscription`
+        pub async fn send(
+            self,
+        ) -> Result<ResponseValue<types::Subscription>, Error<types::ErrorResponse>> {
+            let Self { client } = self;
+            let url = format!("{}/api/public/v1/subscription", client.baseurl,);
+            let mut header_map = ::reqwest::header::HeaderMap::with_capacity(1usize);
+            header_map
+                .append(
+                    ::reqwest::header::HeaderName::from_static("api-version"),
+                    ::reqwest::header::HeaderValue::from_static(
+                        super::Client::api_version(),
+                    ),
+                );
+            #[allow(unused_mut)]
+            let mut request = client
+                .client
+                .get(url)
+                .header(
+                    ::reqwest::header::ACCEPT,
+                    ::reqwest::header::HeaderValue::from_static("application/json"),
+                )
+                .headers(header_map)
+                .build()?;
+            let info = OperationInfo {
+                operation_id: "get_subscription",
+            };
+            client.pre(&mut request, &info).await?;
+            let result = client.exec(request, &info).await;
+            client.post(&result, &info).await?;
+            let response = result?;
+            match response.status().as_u16() {
+                200u16 => ResponseValue::from_response(response).await,
+                400u16..=499u16 => {
+                    Err(
+                        Error::ErrorResponse(
+                            ResponseValue::from_response(response).await?,
+                        ),
+                    )
+                }
+                401u16 => {
+                    Err(
+                        Error::ErrorResponse(
+                            ResponseValue::from_response(response).await?,
+                        ),
+                    )
+                }
+                402u16 => {
+                    Err(
+                        Error::ErrorResponse(
+                            ResponseValue::from_response(response).await?,
+                        ),
+                    )
+                }
+                429u16 => {
+                    Err(
+                        Error::ErrorResponse(
+                            ResponseValue::from_response(response).await?,
+                        ),
+                    )
+                }
+                500u16 => {
+                    Err(
+                        Error::ErrorResponse(
+                            ResponseValue::from_response(response).await?,
+                        ),
+                    )
+                }
+                500u16..=599u16 => {
+                    Err(
+                        Error::ErrorResponse(
+                            ResponseValue::from_response(response).await?,
+                        ),
+                    )
+                }
+                _ => Err(Error::UnexpectedResponse(response)),
+            }
+        }
+    }
+    /**Builder for [`Client::cancel_subscription`]
+
+[`Client::cancel_subscription`]: super::Client::cancel_subscription*/
+    #[derive(Debug, Clone)]
+    pub struct CancelSubscription<'a> {
+        client: &'a super::Client,
+        body: Result<types::builder::SubscriptionCancellationRequest, String>,
+    }
+    impl<'a> CancelSubscription<'a> {
+        pub fn new(client: &'a super::Client) -> Self {
+            Self {
+                client: client,
+                body: Ok(::std::default::Default::default()),
+            }
+        }
+        pub fn body<V>(mut self, value: V) -> Self
+        where
+            V: std::convert::TryInto<types::SubscriptionCancellationRequest>,
+            <V as std::convert::TryInto<
+                types::SubscriptionCancellationRequest,
+            >>::Error: std::fmt::Display,
+        {
+            self.body = value
+                .try_into()
+                .map(From::from)
+                .map_err(|s| {
+                    format!(
+                        "conversion to `SubscriptionCancellationRequest` for body failed: {}",
+                        s
+                    )
+                });
+            self
+        }
+        pub fn body_map<F>(mut self, f: F) -> Self
+        where
+            F: std::ops::FnOnce(
+                types::builder::SubscriptionCancellationRequest,
+            ) -> types::builder::SubscriptionCancellationRequest,
+        {
+            self.body = self.body.map(f);
+            self
+        }
+        ///Sends a `PUT` request to `/api/public/v1/subscription/cancellation`
+        pub async fn send(
+            self,
+        ) -> Result<ResponseValue<types::Subscription>, Error<types::ErrorResponse>> {
+            let Self { client, body } = self;
+            let body = body
+                .and_then(|v| {
+                    types::SubscriptionCancellationRequest::try_from(v)
+                        .map_err(|e| e.to_string())
+                })
+                .map_err(Error::InvalidRequest)?;
+            let url = format!(
+                "{}/api/public/v1/subscription/cancellation", client.baseurl,
+            );
+            let mut header_map = ::reqwest::header::HeaderMap::with_capacity(1usize);
+            header_map
+                .append(
+                    ::reqwest::header::HeaderName::from_static("api-version"),
+                    ::reqwest::header::HeaderValue::from_static(
+                        super::Client::api_version(),
+                    ),
+                );
+            #[allow(unused_mut)]
+            let mut request = client
+                .client
+                .put(url)
+                .header(
+                    ::reqwest::header::ACCEPT,
+                    ::reqwest::header::HeaderValue::from_static("application/json"),
+                )
+                .json(&body)
+                .headers(header_map)
+                .build()?;
+            let info = OperationInfo {
+                operation_id: "cancel_subscription",
+            };
+            client.pre(&mut request, &info).await?;
+            let result = client.exec(request, &info).await;
+            client.post(&result, &info).await?;
+            let response = result?;
+            match response.status().as_u16() {
+                200u16 => ResponseValue::from_response(response).await,
+                400u16 => {
+                    Err(
+                        Error::ErrorResponse(
+                            ResponseValue::from_response(response).await?,
+                        ),
+                    )
+                }
+                400u16..=499u16 => {
+                    Err(
+                        Error::ErrorResponse(
+                            ResponseValue::from_response(response).await?,
+                        ),
+                    )
+                }
+                401u16 => {
+                    Err(
+                        Error::ErrorResponse(
+                            ResponseValue::from_response(response).await?,
+                        ),
+                    )
+                }
+                402u16 => {
+                    Err(
+                        Error::ErrorResponse(
+                            ResponseValue::from_response(response).await?,
+                        ),
+                    )
+                }
+                403u16 => {
+                    Err(
+                        Error::ErrorResponse(
+                            ResponseValue::from_response(response).await?,
+                        ),
+                    )
+                }
+                409u16 => {
+                    Err(
+                        Error::ErrorResponse(
+                            ResponseValue::from_response(response).await?,
+                        ),
+                    )
+                }
+                429u16 => {
+                    Err(
+                        Error::ErrorResponse(
+                            ResponseValue::from_response(response).await?,
+                        ),
+                    )
+                }
+                500u16 => {
+                    Err(
+                        Error::ErrorResponse(
+                            ResponseValue::from_response(response).await?,
+                        ),
+                    )
+                }
+                500u16..=599u16 => {
+                    Err(
+                        Error::ErrorResponse(
+                            ResponseValue::from_response(response).await?,
+                        ),
+                    )
+                }
+                503u16 => {
+                    Err(
+                        Error::ErrorResponse(
+                            ResponseValue::from_response(response).await?,
+                        ),
+                    )
+                }
+                _ => Err(Error::UnexpectedResponse(response)),
+            }
+        }
+    }
+    /**Builder for [`Client::undo_subscription_cancellation`]
+
+[`Client::undo_subscription_cancellation`]: super::Client::undo_subscription_cancellation*/
+    #[derive(Debug, Clone)]
+    pub struct UndoSubscriptionCancellation<'a> {
+        client: &'a super::Client,
+    }
+    impl<'a> UndoSubscriptionCancellation<'a> {
+        pub fn new(client: &'a super::Client) -> Self {
+            Self { client: client }
+        }
+        ///Sends a `DELETE` request to `/api/public/v1/subscription/cancellation`
+        pub async fn send(
+            self,
+        ) -> Result<ResponseValue<types::Subscription>, Error<types::ErrorResponse>> {
+            let Self { client } = self;
+            let url = format!(
+                "{}/api/public/v1/subscription/cancellation", client.baseurl,
+            );
+            let mut header_map = ::reqwest::header::HeaderMap::with_capacity(1usize);
+            header_map
+                .append(
+                    ::reqwest::header::HeaderName::from_static("api-version"),
+                    ::reqwest::header::HeaderValue::from_static(
+                        super::Client::api_version(),
+                    ),
+                );
+            #[allow(unused_mut)]
+            let mut request = client
+                .client
+                .delete(url)
+                .header(
+                    ::reqwest::header::ACCEPT,
+                    ::reqwest::header::HeaderValue::from_static("application/json"),
+                )
+                .headers(header_map)
+                .build()?;
+            let info = OperationInfo {
+                operation_id: "undo_subscription_cancellation",
+            };
+            client.pre(&mut request, &info).await?;
+            let result = client.exec(request, &info).await;
+            client.post(&result, &info).await?;
+            let response = result?;
+            match response.status().as_u16() {
+                200u16 => ResponseValue::from_response(response).await,
+                400u16 => {
+                    Err(
+                        Error::ErrorResponse(
+                            ResponseValue::from_response(response).await?,
+                        ),
+                    )
+                }
+                400u16..=499u16 => {
+                    Err(
+                        Error::ErrorResponse(
+                            ResponseValue::from_response(response).await?,
+                        ),
+                    )
+                }
+                401u16 => {
+                    Err(
+                        Error::ErrorResponse(
+                            ResponseValue::from_response(response).await?,
+                        ),
+                    )
+                }
+                402u16 => {
+                    Err(
+                        Error::ErrorResponse(
+                            ResponseValue::from_response(response).await?,
+                        ),
+                    )
+                }
+                403u16 => {
+                    Err(
+                        Error::ErrorResponse(
+                            ResponseValue::from_response(response).await?,
+                        ),
+                    )
+                }
+                409u16 => {
+                    Err(
+                        Error::ErrorResponse(
+                            ResponseValue::from_response(response).await?,
+                        ),
+                    )
+                }
+                429u16 => {
+                    Err(
+                        Error::ErrorResponse(
+                            ResponseValue::from_response(response).await?,
+                        ),
+                    )
+                }
+                500u16 => {
+                    Err(
+                        Error::ErrorResponse(
+                            ResponseValue::from_response(response).await?,
+                        ),
+                    )
+                }
+                500u16..=599u16 => {
+                    Err(
+                        Error::ErrorResponse(
+                            ResponseValue::from_response(response).await?,
+                        ),
+                    )
+                }
+                503u16 => {
+                    Err(
+                        Error::ErrorResponse(
+                            ResponseValue::from_response(response).await?,
+                        ),
+                    )
+                }
+                _ => Err(Error::UnexpectedResponse(response)),
+            }
+        }
+    }
+    /**Builder for [`Client::pause_subscription`]
+
+[`Client::pause_subscription`]: super::Client::pause_subscription*/
+    #[derive(Debug, Clone)]
+    pub struct PauseSubscription<'a> {
+        client: &'a super::Client,
+        body: Result<types::builder::SubscriptionPauseRequest, String>,
+    }
+    impl<'a> PauseSubscription<'a> {
+        pub fn new(client: &'a super::Client) -> Self {
+            Self {
+                client: client,
+                body: Ok(::std::default::Default::default()),
+            }
+        }
+        pub fn body<V>(mut self, value: V) -> Self
+        where
+            V: std::convert::TryInto<types::SubscriptionPauseRequest>,
+            <V as std::convert::TryInto<
+                types::SubscriptionPauseRequest,
+            >>::Error: std::fmt::Display,
+        {
+            self.body = value
+                .try_into()
+                .map(From::from)
+                .map_err(|s| {
+                    format!(
+                        "conversion to `SubscriptionPauseRequest` for body failed: {}", s
+                    )
+                });
+            self
+        }
+        pub fn body_map<F>(mut self, f: F) -> Self
+        where
+            F: std::ops::FnOnce(
+                types::builder::SubscriptionPauseRequest,
+            ) -> types::builder::SubscriptionPauseRequest,
+        {
+            self.body = self.body.map(f);
+            self
+        }
+        ///Sends a `PUT` request to `/api/public/v1/subscription/pause`
+        pub async fn send(
+            self,
+        ) -> Result<ResponseValue<types::Subscription>, Error<types::ErrorResponse>> {
+            let Self { client, body } = self;
+            let body = body
+                .and_then(|v| {
+                    types::SubscriptionPauseRequest::try_from(v)
+                        .map_err(|e| e.to_string())
+                })
+                .map_err(Error::InvalidRequest)?;
+            let url = format!("{}/api/public/v1/subscription/pause", client.baseurl,);
+            let mut header_map = ::reqwest::header::HeaderMap::with_capacity(1usize);
+            header_map
+                .append(
+                    ::reqwest::header::HeaderName::from_static("api-version"),
+                    ::reqwest::header::HeaderValue::from_static(
+                        super::Client::api_version(),
+                    ),
+                );
+            #[allow(unused_mut)]
+            let mut request = client
+                .client
+                .put(url)
+                .header(
+                    ::reqwest::header::ACCEPT,
+                    ::reqwest::header::HeaderValue::from_static("application/json"),
+                )
+                .json(&body)
+                .headers(header_map)
+                .build()?;
+            let info = OperationInfo {
+                operation_id: "pause_subscription",
+            };
+            client.pre(&mut request, &info).await?;
+            let result = client.exec(request, &info).await;
+            client.post(&result, &info).await?;
+            let response = result?;
+            match response.status().as_u16() {
+                200u16 => ResponseValue::from_response(response).await,
+                400u16 => {
+                    Err(
+                        Error::ErrorResponse(
+                            ResponseValue::from_response(response).await?,
+                        ),
+                    )
+                }
+                400u16..=499u16 => {
+                    Err(
+                        Error::ErrorResponse(
+                            ResponseValue::from_response(response).await?,
+                        ),
+                    )
+                }
+                401u16 => {
+                    Err(
+                        Error::ErrorResponse(
+                            ResponseValue::from_response(response).await?,
+                        ),
+                    )
+                }
+                402u16 => {
+                    Err(
+                        Error::ErrorResponse(
+                            ResponseValue::from_response(response).await?,
+                        ),
+                    )
+                }
+                403u16 => {
+                    Err(
+                        Error::ErrorResponse(
+                            ResponseValue::from_response(response).await?,
+                        ),
+                    )
+                }
+                409u16 => {
+                    Err(
+                        Error::ErrorResponse(
+                            ResponseValue::from_response(response).await?,
+                        ),
+                    )
+                }
+                429u16 => {
+                    Err(
+                        Error::ErrorResponse(
+                            ResponseValue::from_response(response).await?,
+                        ),
+                    )
+                }
+                500u16 => {
+                    Err(
+                        Error::ErrorResponse(
+                            ResponseValue::from_response(response).await?,
+                        ),
+                    )
+                }
+                500u16..=599u16 => {
+                    Err(
+                        Error::ErrorResponse(
+                            ResponseValue::from_response(response).await?,
+                        ),
+                    )
+                }
+                503u16 => {
+                    Err(
+                        Error::ErrorResponse(
+                            ResponseValue::from_response(response).await?,
+                        ),
+                    )
+                }
+                _ => Err(Error::UnexpectedResponse(response)),
+            }
+        }
+    }
+    /**Builder for [`Client::resume_subscription`]
+
+[`Client::resume_subscription`]: super::Client::resume_subscription*/
+    #[derive(Debug, Clone)]
+    pub struct ResumeSubscription<'a> {
+        client: &'a super::Client,
+    }
+    impl<'a> ResumeSubscription<'a> {
+        pub fn new(client: &'a super::Client) -> Self {
+            Self { client: client }
+        }
+        ///Sends a `DELETE` request to `/api/public/v1/subscription/pause`
+        pub async fn send(
+            self,
+        ) -> Result<ResponseValue<types::Subscription>, Error<types::ErrorResponse>> {
+            let Self { client } = self;
+            let url = format!("{}/api/public/v1/subscription/pause", client.baseurl,);
+            let mut header_map = ::reqwest::header::HeaderMap::with_capacity(1usize);
+            header_map
+                .append(
+                    ::reqwest::header::HeaderName::from_static("api-version"),
+                    ::reqwest::header::HeaderValue::from_static(
+                        super::Client::api_version(),
+                    ),
+                );
+            #[allow(unused_mut)]
+            let mut request = client
+                .client
+                .delete(url)
+                .header(
+                    ::reqwest::header::ACCEPT,
+                    ::reqwest::header::HeaderValue::from_static("application/json"),
+                )
+                .headers(header_map)
+                .build()?;
+            let info = OperationInfo {
+                operation_id: "resume_subscription",
+            };
+            client.pre(&mut request, &info).await?;
+            let result = client.exec(request, &info).await;
+            client.post(&result, &info).await?;
+            let response = result?;
+            match response.status().as_u16() {
+                200u16 => ResponseValue::from_response(response).await,
+                400u16 => {
+                    Err(
+                        Error::ErrorResponse(
+                            ResponseValue::from_response(response).await?,
+                        ),
+                    )
+                }
+                400u16..=499u16 => {
+                    Err(
+                        Error::ErrorResponse(
+                            ResponseValue::from_response(response).await?,
+                        ),
+                    )
+                }
+                401u16 => {
+                    Err(
+                        Error::ErrorResponse(
+                            ResponseValue::from_response(response).await?,
+                        ),
+                    )
+                }
+                402u16 => {
+                    Err(
+                        Error::ErrorResponse(
+                            ResponseValue::from_response(response).await?,
+                        ),
+                    )
+                }
+                403u16 => {
+                    Err(
+                        Error::ErrorResponse(
+                            ResponseValue::from_response(response).await?,
+                        ),
+                    )
+                }
+                409u16 => {
+                    Err(
+                        Error::ErrorResponse(
+                            ResponseValue::from_response(response).await?,
+                        ),
+                    )
+                }
+                429u16 => {
+                    Err(
+                        Error::ErrorResponse(
+                            ResponseValue::from_response(response).await?,
+                        ),
+                    )
+                }
+                500u16 => {
+                    Err(
+                        Error::ErrorResponse(
+                            ResponseValue::from_response(response).await?,
+                        ),
+                    )
+                }
+                500u16..=599u16 => {
+                    Err(
+                        Error::ErrorResponse(
+                            ResponseValue::from_response(response).await?,
+                        ),
+                    )
+                }
+                503u16 => {
                     Err(
                         Error::ErrorResponse(
                             ResponseValue::from_response(response).await?,

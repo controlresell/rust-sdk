@@ -1,6 +1,6 @@
 [package]
 name = "controlresell-sdk"
-version = "1.0.0"
+version = "1.2.0"
 edition = "2021"
 description = "Rust SDK for the ControlResell public API"
 license = "Apache-2.0"

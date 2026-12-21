@@ -67,7 +67,8 @@ Built in:
 - **Idempotency**: every `POST` carries an `Idempotency-Key` (UUID v4), the same on each retry of the call.
 - **Pagination**: `list_all_...(|request| ...)` returns a `Stream` that reads the pages one after another, with the same
   filters; `list_...()` reads one page (`data`, `next_cursor`). `list_all_item_favorites(|r| r.id(42))` and
-  `list_all_conversation_messages(|r| r.id(...))` take the resource identifier the same way.
+  `list_all_conversation_messages(|r| r.id(...))` take the resource identifier the same way. The history of an item, the
+  activity, the saved filters, the AI photos and their republication backgrounds have their `list_all_...` too.
 - **Typed errors**: `controlresell::Error` converts from any call's error (`?` does it in a function that returns
   `controlresell::Result`). `Error::Api(ApiError)` has `status`, `code` (an open string), `message`, `params`,
   `request_id`, `retry_after` and `kind()` (`ErrorKind::NotFound`, `RateLimit`, `Server`...); `Error::Connection` when the

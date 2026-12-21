@@ -508,3 +508,95 @@ async fn a_merge_patch_can_send_null_and_is_retried_without_a_key() {
     let failure = client(&refusing).update_item_json(1, json!({ "state": 0 })).await.unwrap_err();
     assert_eq!(failure.kind(), Some(ErrorKind::UnprocessableEntity));
 }
+
+#[tokio::test]
+async fn the_new_lists_follow_their_cursor_on_their_own_route() {
+    let uuid = "11111111-1111-4111-8111-111111111111";
+    let history = json!({ "id": uuid, "itemId": 42, "type": "PUBLISH", "createdAt": "2026-10-01T10:00:00Z" });
+    let activity = json!({ "id": "e1", "kind": "PUBLICATION", "status": "done", "at": "2026-10-01T10:00:00Z" });
+    let filter = json!({ "id": uuid, "criteria": {} });
+    let photo = json!({
+        "id": uuid, "sourceFileId": uuid, "type": "background", "credits": 1, "status": "done",
+        "aiGenerated": true, "conditionChecked": false, "createdAt": "2026-10-01T10:00:00Z"
+    });
+    let background = json!({ "id": "b1", "name": "Studio", "imageUrl": "https://example.test/b1.jpg" });
+    let server = MockServer::start().await;
+    for (route, entry) in [
+        ("/api/public/v1/items/42/history", &history),
+        ("/api/public/v1/activity", &activity),
+        ("/api/public/v1/saved-filters", &filter),
+        ("/api/public/v1/ai-photos", &photo),
+        ("/api/public/v1/ai-photos/republication-backgrounds", &background),
+    ] {
+        Mock::given(path(route))
+            .and(query_param("cursor", "c2"))
+            .respond_with(ResponseTemplate::new(200).set_body_json(page(vec![entry.clone()], None)))
+            .expect(1)
+            .mount(&server)
+            .await;
+        Mock::given(path(route))
+            .and(wiremock::matchers::query_param_is_missing("cursor"))
+            .respond_with(ResponseTemplate::new(200).set_body_json(page(vec![entry.clone()], Some("c2"))))
+            .expect(1)
+            .mount(&server)
+            .await;
+    }
+    let client = client(&server);
+    let history: Vec<_> = client.list_all_item_history(|r| r.id(42).limit(1u32)).try_collect().await.unwrap();
+    assert_eq!(history.len(), 2);
+    let activity: Vec<_> = client.list_all_activity(|r| r).try_collect().await.unwrap();
+    assert_eq!(activity.len(), 2);
+    let filters: Vec<_> = client.list_all_saved_filters(|r| r).try_collect().await.unwrap();
+    assert_eq!(filters.len(), 2);
+    let photos: Vec<_> = client.list_all_ai_photos(|r| r.item_id(42)).try_collect().await.unwrap();
+    assert_eq!(photos.len(), 2);
+    let names: Vec<String> = client
+        .list_all_ai_republication_backgrounds(|r| r)
+        .map_ok(|background| background.name)
+        .try_collect()
+        .await
+        .unwrap();
+    assert_eq!(names, ["Studio", "Studio"]);
+}
+
+#[tokio::test]
+async fn a_new_write_keeps_its_key_across_retries_and_a_new_delete_is_typed() {
+    let server = MockServer::start().await;
+    let (responder, calls) = flaky(
+        1,
+        ResponseTemplate::new(503).set_body_json(error("unavailable")),
+        ResponseTemplate::new(201)
+            .set_body_json(json!({ "id": "11111111-1111-4111-8111-111111111111", "criteria": {} })),
+    );
+    Mock::given(method("POST")).and(path("/api/public/v1/saved-filters")).respond_with(responder).mount(&server).await;
+    Mock::given(method("DELETE"))
+        .and(path("/api/public/v1/saved-filters/11111111-1111-4111-8111-111111111111"))
+        .respond_with(ResponseTemplate::new(404).set_body_json(error("saved_filter_not_found")))
+        .mount(&server)
+        .await;
+    let client = client(&server);
+    client
+        .create_saved_filter()
+        .body_map(|body| body.criteria(controlresell::types::SavedFilterCriteria::builder()))
+        .send()
+        .await
+        .unwrap();
+    assert_eq!(calls.load(Ordering::SeqCst), 2);
+    let keys: Vec<String> = server
+        .received_requests()
+        .await
+        .unwrap()
+        .iter()
+        .map(|r| r.headers.get("idempotency-key").unwrap().to_str().unwrap().to_owned())
+        .collect();
+    assert_eq!(keys.len(), 2);
+    assert_eq!(keys[0], keys[1]);
+    let error = client
+        .delete_saved_filter()
+        .id("11111111-1111-4111-8111-111111111111".parse::<uuid::Uuid>().unwrap())
+        .send()
+        .await
+        .map_err(Error::from)
+        .unwrap_err();
+    assert_eq!(error.kind(), Some(ErrorKind::NotFound));
+}
